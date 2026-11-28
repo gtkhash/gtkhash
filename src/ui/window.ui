@@ -412,7 +412,7 @@
                                 <property name="input-hints">no-emoji|no-spellcheck</property>
                                 <property name="max-length">256</property>
                                 <property name="primary-icon-name">edit-paste-symbolic</property>
-                                <property name="primary-icon-tooltip-text" translatable="yes">Paste digest from clipboard</property>
+                                <property name="primary-icon-tooltip-text" translatable="yes">Paste checksum</property>
                                 <property name="secondary-icon-activatable">False</property>
                                 <property name="truncate-multiline">True</property>
                                 <property name="visible">True</property>
@@ -431,7 +431,7 @@
                                 <property name="input-hints">no-emoji|no-spellcheck</property>
                                 <property name="max-length">256</property>
                                 <property name="primary-icon-name">edit-paste-symbolic</property>
-                                <property name="primary-icon-tooltip-text" translatable="yes">Paste digest from clipboard</property>
+                                <property name="primary-icon-tooltip-text" translatable="yes">Paste checksum</property>
                                 <property name="secondary-icon-activatable">False</property>
                                 <property name="truncate-multiline">True</property>
                                 <property name="visible">True</property>
