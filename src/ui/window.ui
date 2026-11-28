@@ -989,7 +989,7 @@
             <property name="visible">True</property>
             <child>
               <object class="GtkLabel">
-                <property name="label" translatable="yes">Digest Format:</property>
+                <property name="label" translatable="yes">Output Format:</property>
                 <property name="visible">True</property>
                 <attributes>
                   <attribute name="weight" value="bold"/>
