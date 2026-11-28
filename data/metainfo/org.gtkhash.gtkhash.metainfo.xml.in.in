@@ -5,7 +5,7 @@
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-2.0+</project_license>
   <name>GtkHash</name>
-  <summary>Calculate message digests or checksums</summary>
+  <summary>Compute and verify file checksums</summary>
   <description>
     <p>
       GtkHash is an application for computing file checksums, or message
