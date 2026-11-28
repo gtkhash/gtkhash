@@ -1,7 +1,7 @@
 [Caja Extension]
 Icon=org.gtkhash.gtkhash
 Name=Checksums
-Description=Calculate message digests or checksums
+Description=Compute and verify file checksums
 Author=Tristan Heaven <tristan@tristanheaven.net>
 Copyright=
 Version=@VERSION@

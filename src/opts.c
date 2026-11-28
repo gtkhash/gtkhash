@@ -98,7 +98,7 @@ void opts_preinit(char **argv)
 		},
 		{
 			"check-file", 'C', 0, G_OPTION_ARG_STRING_ARRAY, &opts.check_files,
-			C_(PACKAGE " --help", "Check digests or checksums from the specified file"),
+			C_(PACKAGE " --help", "Read and verify checksums from the specified file"),
 			C_(PACKAGE " --help", "FILE|URI")
 		},
 		{

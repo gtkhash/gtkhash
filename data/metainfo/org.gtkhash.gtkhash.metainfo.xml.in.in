@@ -4,17 +4,11 @@
   <launchable type="desktop-id">org.gtkhash.gtkhash.desktop</launchable>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-2.0+</project_license>
-  <name>GtkHash</name>
-  <summary>Calculate message digests or checksums</summary>
+  <name translate="no">GtkHash</name>
+  <summary>Compute and verify file checksums</summary>
   <description>
-    <p>
-      GtkHash is an application for computing file checksums, or message
-      digests. It's designed to be an easy to use, graphical alternative to
-      command-line programs such as md5sum.
-    </p>
-    <p>
-      Supported hash functions include MD5, SHA1, SHA256, SHA512 and CRC32.
-    </p>
+    <p>GtkHash is a desktop utility for computing and verifying file checksums.</p>
+    <p>Most well-known hash functions are supported, including MD5, SHA1, SHA256, SHA512, SHA3 and BLAKE2.</p>
   </description>
   <screenshots>
     <screenshot type="default" environment="gnome">

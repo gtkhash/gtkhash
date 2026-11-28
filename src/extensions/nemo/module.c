@@ -69,7 +69,7 @@ static void gtkhash_properties_pp_iface_init(NemoPropertyPageProviderIface *ifac
 
 static GList *gtkhash_properties_get_name_desc(G_GNUC_UNUSED NemoNameAndDescProvider *provider)
 {
-	char *nd = g_strdup_printf("GtkHash:::%s", _("Calculate message digests or checksums"));
+	char *nd = g_strdup_printf("GtkHash:::%s", _("Compute and verify file checksums"));
 	return g_list_append(NULL, nd);
 }
 

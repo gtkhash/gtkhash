@@ -94,9 +94,7 @@
             </child>
             <child>
               <object class="GtkLabel" id="label_menuitem_treeview_clear">
-                <property name="label" translatable="yes">_Clear</property>
-                <property name="mnemonic-widget">menuitem_treeview_clear</property>
-                <property name="use-underline">True</property>
+                <property name="label" translatable="yes">Clear</property>
                 <property name="visible">True</property>
               </object>
             </child>
@@ -126,7 +124,7 @@
             </child>
             <child>
               <object class="GtkLabel" id="label_menuitem_treeview_copy">
-                <property name="label" translatable="yes">Copy _Digest</property>
+                <property name="label" translatable="yes">_Copy</property>
                 <property name="mnemonic-widget">menuitem_treeview_copy</property>
                 <property name="use-underline">True</property>
                 <property name="visible">True</property>
@@ -147,12 +145,12 @@
       <item>
         <attribute name="action">menu.open</attribute>
         <attribute name="icon">document-open-symbolic</attribute>
-        <attribute name="label" translatable="yes" context="menu">_Open Digest File…</attribute>
+        <attribute name="label" translatable="yes" context="menu">_Open Checksum File…</attribute>
       </item>
       <item>
         <attribute name="action">menu.save-as</attribute>
         <attribute name="icon">document-save-as-symbolic</attribute>
-        <attribute name="label" translatable="yes" context="menu">_Save Digest File…</attribute>
+        <attribute name="label" translatable="yes" context="menu">_Save Checksum File…</attribute>
       </item>
     </section>
     <section>
@@ -414,7 +412,7 @@
                                 <property name="input-hints">no-emoji|no-spellcheck</property>
                                 <property name="max-length">256</property>
                                 <property name="primary-icon-name">edit-paste-symbolic</property>
-                                <property name="primary-icon-tooltip-text" translatable="yes">Paste digest from clipboard</property>
+                                <property name="primary-icon-tooltip-text" translatable="yes">Paste checksum</property>
                                 <property name="secondary-icon-activatable">False</property>
                                 <property name="truncate-multiline">True</property>
                                 <property name="visible">True</property>
@@ -433,7 +431,7 @@
                                 <property name="input-hints">no-emoji|no-spellcheck</property>
                                 <property name="max-length">256</property>
                                 <property name="primary-icon-name">edit-paste-symbolic</property>
-                                <property name="primary-icon-tooltip-text" translatable="yes">Paste digest from clipboard</property>
+                                <property name="primary-icon-tooltip-text" translatable="yes">Paste checksum</property>
                                 <property name="secondary-icon-activatable">False</property>
                                 <property name="truncate-multiline">True</property>
                                 <property name="visible">True</property>
@@ -989,7 +987,7 @@
             <property name="visible">True</property>
             <child>
               <object class="GtkLabel">
-                <property name="label" translatable="yes">Digest Format:</property>
+                <property name="label" translatable="yes">Output Format:</property>
                 <property name="visible">True</property>
                 <attributes>
                   <attribute name="weight" value="bold"/>
