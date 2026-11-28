@@ -94,9 +94,7 @@
             </child>
             <child>
               <object class="GtkLabel" id="label_menuitem_treeview_clear">
-                <property name="label" translatable="yes">_Clear</property>
-                <property name="mnemonic-widget">menuitem_treeview_clear</property>
-                <property name="use-underline">True</property>
+                <property name="label" translatable="yes">Clear</property>
                 <property name="visible">True</property>
               </object>
             </child>
@@ -126,7 +124,7 @@
             </child>
             <child>
               <object class="GtkLabel" id="label_menuitem_treeview_copy">
-                <property name="label" translatable="yes">Copy _Digest</property>
+                <property name="label" translatable="yes">_Copy</property>
                 <property name="mnemonic-widget">menuitem_treeview_copy</property>
                 <property name="use-underline">True</property>
                 <property name="visible">True</property>
