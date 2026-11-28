@@ -161,7 +161,6 @@ static void on_action_about(void)
 			gui.window,
 			"artists", artists,
 			"authors", authors,
-			"comments", _("A desktop utility for computing message digests or checksums"),
 			"license-type", GTK_LICENSE_GPL_2_0,
 			"logo-icon-name", APPLICATION_ID,
 			"program-name", PACKAGE_NAME,
