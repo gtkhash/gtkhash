@@ -147,12 +147,12 @@
       <item>
         <attribute name="action">menu.open</attribute>
         <attribute name="icon">document-open-symbolic</attribute>
-        <attribute name="label" translatable="yes" context="menu">_Open Digest File…</attribute>
+        <attribute name="label" translatable="yes" context="menu">_Open Checksum File…</attribute>
       </item>
       <item>
         <attribute name="action">menu.save-as</attribute>
         <attribute name="icon">document-save-as-symbolic</attribute>
-        <attribute name="label" translatable="yes" context="menu">_Save Digest File…</attribute>
+        <attribute name="label" translatable="yes" context="menu">_Save Checksum File…</attribute>
       </item>
     </section>
     <section>

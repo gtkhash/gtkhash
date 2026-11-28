@@ -49,7 +49,7 @@ static gboolean on_window_delete_event(void)
 static void on_action_open(void)
 {
 	GtkFileChooser *chooser = GTK_FILE_CHOOSER(gtk_file_chooser_dialog_new(
-		_("Open Digest File"), gui.window, GTK_FILE_CHOOSER_ACTION_OPEN,
+		_("Open Checksum File"), gui.window, GTK_FILE_CHOOSER_ACTION_OPEN,
 		_("_Cancel"), GTK_RESPONSE_CANCEL,
 		_("_Open"), GTK_RESPONSE_ACCEPT,
 		NULL));
@@ -60,7 +60,7 @@ static void on_action_open(void)
 	GtkFileFilter *filter = NULL;
 
 	filter = gtk_file_filter_new();
-	gtk_file_filter_set_name(filter, _("Digest/Checksum Files (*.sha1, *.md5, *.sfv, …)"));
+	gtk_file_filter_set_name(filter, _("Checksum Files (*.sha256, *.sfv, …)"));
 	check_file_add_filters(filter);
 	gtk_file_chooser_add_filter(chooser, filter);
 
@@ -99,7 +99,7 @@ static void on_action_open(void)
 static void on_action_save_as(void)
 {
 	GtkFileChooser *chooser = GTK_FILE_CHOOSER(gtk_file_chooser_dialog_new(
-		_("Save Digest File"), gui.window, GTK_FILE_CHOOSER_ACTION_SAVE,
+		_("Save Checksum File"), gui.window, GTK_FILE_CHOOSER_ACTION_SAVE,
 		_("_Cancel"), GTK_RESPONSE_CANCEL,
 		_("_Save"), GTK_RESPONSE_ACCEPT,
 		NULL));
