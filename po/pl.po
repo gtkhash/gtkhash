@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: gtkhash\n"
 "Report-Msgid-Bugs-To: https://hosted.weblate.org/projects/gtkhash/translations/\n"
 "POT-Creation-Date: 2026-11-28 21:54+0100\n"
-"PO-Revision-Date: 2026-11-25 23:51+0000\n"
+"PO-Revision-Date: 2026-11-28 22:51+0000\n"
 "Last-Translator: Matthaiks <kityn@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Polish <https://hosted.weblate.org/projects/gtkhash/translations/pl/>\n"
 "Language: pl\n"
@@ -32,11 +32,11 @@ msgstr "Kalkulator sum kontrolnych"
 #: data/metainfo/org.gtkhash.gtkhash.metainfo.xml.in.in:8
 #: src/extensions/nemo/module.c:72
 msgid "Compute and verify file checksums"
-msgstr ""
+msgstr "Oblicz i zweryfikuj sumy kontrolne plików"
 
 #: data/applications/org.gtkhash.gtkhash.desktop.in:5
 msgid "hash;checksum;digest;verify;md5;sha1;sha256;sha512;sha3;blake2;crc32;sfv;"
-msgstr ""
+msgstr "hash;suma kontrolna;skrót;weryfikacja;md5;sha1;sha256;sha512;sha3;blake2;crc32;sfv;"
 
 #: data/extensions/caja/libgtkhash-caja.desktop.in.in:3
 #: src/extensions/caja/module.c:58 src/extensions/nautilus/properties.c:160
@@ -57,11 +57,11 @@ msgstr "Wyświetl sumy kontrolne we właściwościach pliku"
 
 #: data/metainfo/org.gtkhash.gtkhash.metainfo.xml.in.in:10
 msgid "GtkHash is a desktop utility for computing and verifying file checksums."
-msgstr ""
+msgstr "GtkHash to narzędzie komputerowe służące do obliczania i weryfikowania sum kontrolnych plików."
 
 #: data/metainfo/org.gtkhash.gtkhash.metainfo.xml.in.in:11
 msgid "Most well-known hash functions are supported, including MD5, SHA1, SHA256, SHA512, SHA3 and BLAKE2."
-msgstr ""
+msgstr "Obsługiwana jest większość znanych funkcji skrótu, w tym MD5, SHA1, SHA256, SHA512, SHA3 oraz BLAKE2."
 
 #: data/metainfo/org.gtkhash.nautilus.metainfo.xml.in.in:7
 msgid "GtkHash for Nautilus"
@@ -77,7 +77,7 @@ msgstr "GtkHash dla Thunara"
 
 #: src/callbacks.c:52
 msgid "Open Checksum File"
-msgstr ""
+msgstr "Otwórz plik sumy kontrolnej"
 
 #: src/callbacks.c:53 src/callbacks.c:103 src/callbacks.c:194
 msgid "_Cancel"
@@ -89,7 +89,7 @@ msgstr "_Otwórz"
 
 #: src/callbacks.c:63
 msgid "Checksum Files (*.sha256, *.sfv, …)"
-msgstr ""
+msgstr "Pliki sum kontrolnych (*.sha256, *.sfv, …)"
 
 #: src/callbacks.c:68
 msgid "All Files"
@@ -97,7 +97,7 @@ msgstr "Wszystkie pliki"
 
 #: src/callbacks.c:102
 msgid "Save Checksum File"
-msgstr ""
+msgstr "Zapisz plik sumy kontrolnej"
 
 #: src/callbacks.c:104
 msgid "_Save"
@@ -132,11 +132,11 @@ msgstr[2] "%s: zignorowano %lu niepoprawnych wierszy"
 
 #: src/extensions/common/ui/properties.ui:12 src/ui/window.ui:127
 msgid "_Copy"
-msgstr ""
+msgstr "_Skopiuj"
 
 #: src/extensions/common/ui/properties.ui:27
 msgid "Show _disabled hash functions"
-msgstr ""
+msgstr "Pokaż _wyłączone funkcje skrótu"
 
 #: src/extensions/common/ui/properties.ui:84
 msgid "Hash Function"
@@ -153,7 +153,7 @@ msgstr "Sprawdzanie:"
 #: src/extensions/common/ui/properties.ui:152 src/ui/window.ui:415
 #: src/ui/window.ui:434
 msgid "Paste checksum"
-msgstr ""
+msgstr "Wklej sumę kontrolną"
 
 #: src/extensions/common/ui/properties.ui:181 src/ui/window.ui:451
 #: src/ui/window.ui:476
@@ -215,7 +215,7 @@ msgstr "SKRÓT"
 #: src/opts.c:101
 msgctxt " --help"
 msgid "Read and verify checksums from the specified file"
-msgstr ""
+msgstr "Odczytaj i zweryfikuj sumy kontrolne z określonego pliku"
 
 #: src/opts.c:102
 msgctxt " --help"
@@ -270,17 +270,17 @@ msgstr "_Usuń"
 
 #: src/ui/window.ui:97
 msgid "Clear"
-msgstr ""
+msgstr "Wyczyść"
 
 #: src/ui/window.ui:148
 msgctxt "menu"
 msgid "_Open Checksum File…"
-msgstr ""
+msgstr "_Otwórz plik sumy kontrolnej…"
 
 #: src/ui/window.ui:153
 msgctxt "menu"
 msgid "_Save Checksum File…"
-msgstr ""
+msgstr "_Zapisz plik sumy kontrolnej…"
 
 #: src/ui/window.ui:160
 msgid "_Preferences"
@@ -328,7 +328,7 @@ msgstr "Funkcje MAC"
 
 #: src/ui/window.ui:990
 msgid "Output Format:"
-msgstr ""
+msgstr "Format wyjściowy:"
 
 #: src/util/util.c:38
 #, c-format
