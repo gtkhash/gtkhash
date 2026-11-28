@@ -48,18 +48,11 @@ static gboolean on_window_delete_event(void)
 
 static void on_action_open(void)
 {
-#if ENABLE_NATIVE_FILE_CHOOSER
-	GtkFileChooser *chooser = GTK_FILE_CHOOSER(gtk_file_chooser_native_new(
+	GtkFileChooser *chooser = GTK_FILE_CHOOSER(gtk_file_chooser_dialog_new(
 		_("Open Digest File"), gui.window, GTK_FILE_CHOOSER_ACTION_OPEN,
-		_("_Open"), _("_Cancel")));
-#else
-	GtkFileChooser *chooser = GTK_FILE_CHOOSER(
-		gtk_file_chooser_dialog_new(_("Open Digest File"), gui.window,
-			GTK_FILE_CHOOSER_ACTION_OPEN,
-			_("_Cancel"), GTK_RESPONSE_CANCEL,
-			_("_Open"), GTK_RESPONSE_ACCEPT,
-			NULL));
-#endif
+		_("_Cancel"), GTK_RESPONSE_CANCEL,
+		_("_Open"), GTK_RESPONSE_ACCEPT,
+		NULL));
 
 	gtk_file_chooser_set_select_multiple(chooser, true);
 	gtk_file_chooser_set_local_only(chooser, false);
@@ -67,8 +60,7 @@ static void on_action_open(void)
 	GtkFileFilter *filter = NULL;
 
 	filter = gtk_file_filter_new();
-	gtk_file_filter_set_name(filter,
-		_("Digest/Checksum Files (*.sha1, *.md5, *.sfv, …)"));
+	gtk_file_filter_set_name(filter, _("Digest/Checksum Files (*.sha1, *.md5, *.sfv, …)"));
 	check_file_add_filters(filter);
 	gtk_file_chooser_add_filter(chooser, filter);
 
@@ -77,11 +69,7 @@ static void on_action_open(void)
 	gtk_file_filter_add_pattern(filter, "*");
 	gtk_file_chooser_add_filter(chooser, filter);
 
-#if ENABLE_NATIVE_FILE_CHOOSER
-	if (gtk_native_dialog_run(GTK_NATIVE_DIALOG(chooser)) == GTK_RESPONSE_ACCEPT) {
-#else
 	if (gtk_dialog_run(GTK_DIALOG(chooser)) == GTK_RESPONSE_ACCEPT) {
-#endif
 		GSList *files = gtk_file_chooser_get_files(chooser);
 		GSList *ud_list = NULL;
 		GPtrArray *warnings = g_ptr_array_new_with_free_func(g_free);
@@ -105,47 +93,28 @@ static void on_action_open(void)
 		g_slist_free_full(files, g_object_unref);
 	}
 
-#if ENABLE_NATIVE_FILE_CHOOSER
-	g_object_unref(chooser);
-#else
 	gtk_widget_destroy(GTK_WIDGET(chooser));
-#endif
 }
 
 static void on_action_save_as(void)
 {
-#if ENABLE_NATIVE_FILE_CHOOSER
-	GtkFileChooser *chooser = GTK_FILE_CHOOSER(gtk_file_chooser_native_new(
+	GtkFileChooser *chooser = GTK_FILE_CHOOSER(gtk_file_chooser_dialog_new(
 		_("Save Digest File"), gui.window, GTK_FILE_CHOOSER_ACTION_SAVE,
-		_("_Save"), _("_Cancel")));
-#else
-	GtkFileChooser *chooser = GTK_FILE_CHOOSER(
-		gtk_file_chooser_dialog_new(_("Save Digest File"), gui.window,
-			GTK_FILE_CHOOSER_ACTION_SAVE,
-			_("_Cancel"), GTK_RESPONSE_CANCEL,
-			_("_Save"), GTK_RESPONSE_ACCEPT,
-			NULL));
-#endif
+		_("_Cancel"), GTK_RESPONSE_CANCEL,
+		_("_Save"), GTK_RESPONSE_ACCEPT,
+		NULL));
 
 	gtk_file_chooser_set_select_multiple(chooser, false);
 	gtk_file_chooser_set_local_only(chooser, true); // TODO
 	gtk_file_chooser_set_do_overwrite_confirmation(chooser, true);
 
-#if ENABLE_NATIVE_FILE_CHOOSER
-	if (gtk_native_dialog_run(GTK_NATIVE_DIALOG(chooser)) == GTK_RESPONSE_ACCEPT) {
-#else
 	if (gtk_dialog_run(GTK_DIALOG(chooser)) == GTK_RESPONSE_ACCEPT) {
-#endif
 		char *filename = gtk_file_chooser_get_filename(chooser);
 		check_file_save(filename);
 		g_free(filename);
 	}
 
-#if ENABLE_NATIVE_FILE_CHOOSER
-	g_object_unref(chooser);
-#else
 	gtk_widget_destroy(GTK_WIDGET(chooser));
-#endif
 }
 
 static void on_action_prefs(void)
@@ -221,27 +190,16 @@ static void on_button_add_clicked(void)
 {
 	g_assert(gui.view == GUI_VIEW_FILE_LIST);
 
-#if ENABLE_NATIVE_FILE_CHOOSER
-	GtkFileChooser *chooser = GTK_FILE_CHOOSER(gtk_file_chooser_native_new(
+	GtkFileChooser *chooser = GTK_FILE_CHOOSER(gtk_file_chooser_dialog_new(
 		_("Select Files"), gui.window, GTK_FILE_CHOOSER_ACTION_OPEN,
-		_("_Open"), _("_Cancel")));
-#else
-	GtkFileChooser *chooser = GTK_FILE_CHOOSER(
-		gtk_file_chooser_dialog_new(title, gui.window,
-			GTK_FILE_CHOOSER_ACTION_OPEN,
-			_("_Cancel"), GTK_RESPONSE_CANCEL,
-			_("_Open"), GTK_RESPONSE_ACCEPT,
-			NULL));
-#endif
+		_("_Cancel"), GTK_RESPONSE_CANCEL,
+		_("_Open"), GTK_RESPONSE_ACCEPT,
+		NULL));
 
 	gtk_file_chooser_set_select_multiple(chooser, true);
 	gtk_file_chooser_set_local_only(chooser, false);
 
-#if ENABLE_NATIVE_FILE_CHOOSER
-	if (gtk_native_dialog_run(GTK_NATIVE_DIALOG(chooser)) == GTK_RESPONSE_ACCEPT) {
-#else
 	if (gtk_dialog_run(GTK_DIALOG(chooser)) == GTK_RESPONSE_ACCEPT) {
-#endif
 		GSList *uris = gtk_file_chooser_get_uris(chooser);
 		GSList *ud_list = uri_digest_list_from_uri_list(uris);
 
@@ -253,11 +211,7 @@ static void on_button_add_clicked(void)
 		g_slist_free_full(uris, g_free);
 	}
 
-#if ENABLE_NATIVE_FILE_CHOOSER
-	g_object_unref(chooser);
-#else
 	gtk_widget_destroy(GTK_WIDGET(chooser));
-#endif
 }
 
 static void on_treeselection_changed(GtkTreeSelection *treeselection, G_GNUC_UNUSED void *data)

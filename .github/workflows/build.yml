@@ -116,7 +116,6 @@ jobs:
             -Dnettle=true \
             -Dxxhash=true \
             -Dzlib=true \
-            -Dnative-file-chooser=true \
             -Dappstream=true \
             -Dbuild-gtkhash=true \
             -Dbuild-caja=true \
