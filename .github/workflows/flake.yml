@@ -22,8 +22,8 @@ jobs:
         channel:
           - name: nixos-unstable
             build: nix build --print-build-logs
-          - name: nixos-26.05
-            build: nix build --print-build-logs --override-input nixpkgs github:NixOS/nixpkgs/nixos-26.05
+          - name: nixos-26.11
+            build: nix build --print-build-logs --override-input nixpkgs github:NixOS/nixpkgs/nixos-26.11
         arch:
           - name: x86_64
             runner: ubuntu-26.04
