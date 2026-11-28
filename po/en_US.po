@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: https://hosted.weblate.org/projects/gtkhash/translations/\n"
 "POT-Creation-Date: 2026-11-28 21:54+0100\n"
-"PO-Revision-Date: 2026-11-25 22:12+0000\n"
+"PO-Revision-Date: 2026-11-28 21:01+0000\n"
 "Last-Translator: Tristan Heaven <tristan@tristanheaven.net>\n"
 "Language-Team: English (United States) <https://hosted.weblate.org/projects/gtkhash/translations/en_US/>\n"
 "Language: en_US\n"
@@ -29,11 +29,11 @@ msgstr "Checksum Calculator"
 #: data/metainfo/org.gtkhash.gtkhash.metainfo.xml.in.in:8
 #: src/extensions/nemo/module.c:72
 msgid "Compute and verify file checksums"
-msgstr ""
+msgstr "Compute and verify file checksums"
 
 #: data/applications/org.gtkhash.gtkhash.desktop.in:5
 msgid "hash;checksum;digest;verify;md5;sha1;sha256;sha512;sha3;blake2;crc32;sfv;"
-msgstr ""
+msgstr "hash;checksum;digest;verify;md5;sha1;sha256;sha512;sha3;blake2;crc32;sfv;"
 
 #: data/extensions/caja/libgtkhash-caja.desktop.in.in:3
 #: src/extensions/caja/module.c:58 src/extensions/nautilus/properties.c:160
@@ -54,11 +54,11 @@ msgstr "Show checksums in file properties"
 
 #: data/metainfo/org.gtkhash.gtkhash.metainfo.xml.in.in:10
 msgid "GtkHash is a desktop utility for computing and verifying file checksums."
-msgstr ""
+msgstr "GtkHash is a desktop utility for computing and verifying file checksums."
 
 #: data/metainfo/org.gtkhash.gtkhash.metainfo.xml.in.in:11
 msgid "Most well-known hash functions are supported, including MD5, SHA1, SHA256, SHA512, SHA3 and BLAKE2."
-msgstr ""
+msgstr "Most well-known hash functions are supported, including MD5, SHA1, SHA256, SHA512, SHA3 and BLAKE2."
 
 #: data/metainfo/org.gtkhash.nautilus.metainfo.xml.in.in:7
 msgid "GtkHash for Nautilus"
@@ -74,7 +74,7 @@ msgstr "GtkHash for Thunar"
 
 #: src/callbacks.c:52
 msgid "Open Checksum File"
-msgstr ""
+msgstr "Open Checksum File"
 
 #: src/callbacks.c:53 src/callbacks.c:103 src/callbacks.c:194
 msgid "_Cancel"
@@ -86,7 +86,7 @@ msgstr "_Open"
 
 #: src/callbacks.c:63
 msgid "Checksum Files (*.sha256, *.sfv, …)"
-msgstr ""
+msgstr "Checksum Files (*.sha256, *.sfv, …)"
 
 #: src/callbacks.c:68
 msgid "All Files"
@@ -94,7 +94,7 @@ msgstr "All Files"
 
 #: src/callbacks.c:102
 msgid "Save Checksum File"
-msgstr ""
+msgstr "Save Checksum File"
 
 #: src/callbacks.c:104
 msgid "_Save"
@@ -126,11 +126,11 @@ msgstr[1] "%s: Ignored %lu invalid lines"
 
 #: src/extensions/common/ui/properties.ui:12 src/ui/window.ui:127
 msgid "_Copy"
-msgstr ""
+msgstr "_Copy"
 
 #: src/extensions/common/ui/properties.ui:27
 msgid "Show _disabled hash functions"
-msgstr ""
+msgstr "Show _disabled hash functions"
 
 #: src/extensions/common/ui/properties.ui:84
 msgid "Hash Function"
@@ -147,7 +147,7 @@ msgstr "Check:"
 #: src/extensions/common/ui/properties.ui:152 src/ui/window.ui:415
 #: src/ui/window.ui:434
 msgid "Paste checksum"
-msgstr ""
+msgstr "Paste checksum"
 
 #: src/extensions/common/ui/properties.ui:181 src/ui/window.ui:451
 #: src/ui/window.ui:476
@@ -209,7 +209,7 @@ msgstr "DIGEST"
 #: src/opts.c:101
 msgctxt " --help"
 msgid "Read and verify checksums from the specified file"
-msgstr ""
+msgstr "Read and verify checksums from the specified file"
 
 #: src/opts.c:102
 msgctxt " --help"
@@ -264,17 +264,17 @@ msgstr "_Remove"
 
 #: src/ui/window.ui:97
 msgid "Clear"
-msgstr ""
+msgstr "Clear"
 
 #: src/ui/window.ui:148
 msgctxt "menu"
 msgid "_Open Checksum File…"
-msgstr ""
+msgstr "_Open Checksum File…"
 
 #: src/ui/window.ui:153
 msgctxt "menu"
 msgid "_Save Checksum File…"
-msgstr ""
+msgstr "_Save Checksum File…"
 
 #: src/ui/window.ui:160
 msgid "_Preferences"
@@ -322,7 +322,7 @@ msgstr "MAC Functions"
 
 #: src/ui/window.ui:990
 msgid "Output Format:"
-msgstr ""
+msgstr "Output Format:"
 
 #: src/util/util.c:38
 #, c-format
