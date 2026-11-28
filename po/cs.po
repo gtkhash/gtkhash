@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gtkhash\n"
 "Report-Msgid-Bugs-To: https://hosted.weblate.org/projects/gtkhash/translations/\n"
-"POT-Creation-Date: 2026-11-28 18:28+0100\n"
+"POT-Creation-Date: 2026-11-28 21:54+0100\n"
 "PO-Revision-Date: 2026-11-16 13:59+0000\n"
 "Last-Translator: Pavel Borecki <pavelbo@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/gtkhash/translations/cs/>\n"
@@ -22,7 +22,6 @@ msgstr ""
 "X-Launchpad-Export-Date: 2012-07-14 06:30+0000\n"
 
 #: data/applications/org.gtkhash.gtkhash.desktop.in:2
-#: data/metainfo/org.gtkhash.gtkhash.metainfo.xml.in.in:7
 msgid "GtkHash"
 msgstr "GtkHash"
 
@@ -33,12 +32,12 @@ msgstr "Kalkulátor kontrolního součtu"
 #: data/applications/org.gtkhash.gtkhash.desktop.in:4
 #: data/metainfo/org.gtkhash.gtkhash.metainfo.xml.in.in:8
 #: src/extensions/nemo/module.c:72
-msgid "Calculate message digests or checksums"
-msgstr "Vypočítává digest zpráv nebo kontrolní součty"
+msgid "Compute and verify file checksums"
+msgstr ""
 
 #: data/applications/org.gtkhash.gtkhash.desktop.in:5
-msgid "hash;checksum;digest;md5;sha1;sha256;crc32;"
-msgstr "otisk;kontrolní součet;výtah;md5;sha1;sha256;crc32;"
+msgid "hash;checksum;digest;verify;md5;sha1;sha256;sha512;sha3;blake2;crc32;sfv;"
+msgstr ""
 
 #: data/extensions/caja/libgtkhash-caja.desktop.in.in:3
 #: src/extensions/caja/module.c:58 src/extensions/nautilus/properties.c:160
@@ -58,12 +57,12 @@ msgid "Show checksums in file properties"
 msgstr "Zobrazovat kontrolní součty ve vlastnostech souborů"
 
 #: data/metainfo/org.gtkhash.gtkhash.metainfo.xml.in.in:10
-msgid "GtkHash is an application for computing file checksums, or message digests. It's designed to be an easy to use, graphical alternative to command-line programs such as md5sum."
-msgstr "GtkHash je aplikace pro vypočítávání kontrolních součtů pro soubory, nebo digesty zpráv. Je navržena jako snadno použitelná, grafická alternativa k programům pro příkazový řádek, jako například md5sum."
+msgid "GtkHash is a desktop utility for computing and verifying file checksums."
+msgstr ""
 
-#: data/metainfo/org.gtkhash.gtkhash.metainfo.xml.in.in:15
-msgid "Supported hash functions include MD5, SHA1, SHA256, SHA512 and CRC32."
-msgstr "Mezi podporované funkce pro vytváření otisků patří MD5, SHA1, SHA256, SHA512 a CRC32."
+#: data/metainfo/org.gtkhash.gtkhash.metainfo.xml.in.in:11
+msgid "Most well-known hash functions are supported, including MD5, SHA1, SHA256, SHA512, SHA3 and BLAKE2."
+msgstr ""
 
 #: data/metainfo/org.gtkhash.nautilus.metainfo.xml.in.in:7
 msgid "GtkHash for Nautilus"
@@ -78,38 +77,34 @@ msgid "GtkHash for Thunar"
 msgstr "GtkHash pro Thunar"
 
 #: src/callbacks.c:52
-msgid "Open Digest File"
-msgstr "Otevřít soubor s digestem"
+msgid "Open Checksum File"
+msgstr ""
 
-#: src/callbacks.c:53 src/callbacks.c:103 src/callbacks.c:195
+#: src/callbacks.c:53 src/callbacks.c:103 src/callbacks.c:194
 msgid "_Cancel"
 msgstr "_Storno"
 
-#: src/callbacks.c:54 src/callbacks.c:196
+#: src/callbacks.c:54 src/callbacks.c:195
 msgid "_Open"
 msgstr "_Otevřít"
 
 #: src/callbacks.c:63
-msgid "Digest/Checksum Files (*.sha1, *.md5, *.sfv, …)"
-msgstr "Soubory s digestem / kontrolním součtem (*.sha1, *.md5, *.sfv, …)"
+msgid "Checksum Files (*.sha256, *.sfv, …)"
+msgstr ""
 
 #: src/callbacks.c:68
 msgid "All Files"
 msgstr "Všechny soubory"
 
 #: src/callbacks.c:102
-msgid "Save Digest File"
-msgstr "Uložit soubor s digestem"
+msgid "Save Checksum File"
+msgstr ""
 
 #: src/callbacks.c:104
 msgid "_Save"
 msgstr "_Uložit"
 
-#: src/callbacks.c:164
-msgid "A desktop utility for computing message digests or checksums"
-msgstr "Nástroj pro výpočet digestu zpráv nebo kontrolních součtů"
-
-#: src/callbacks.c:168
+#: src/callbacks.c:167
 msgid "translator-credits"
 msgstr ""
 "Jakub Žáček https://launchpad.net/~dawon\n"
@@ -117,11 +112,11 @@ msgstr ""
 "Martin \"sachy\" Šácha https://launchpad.net/~sachy\n"
 "Zbyněk Schwarz https://launchpad.net/~tsbook"
 
-#: src/callbacks.c:194
+#: src/callbacks.c:193
 msgid "Select Files"
 msgstr "Vyberte soubory"
 
-#: src/callbacks.c:462 src/extensions/common/properties.c:239
+#: src/callbacks.c:461 src/extensions/common/properties.c:239
 msgid "_Show HMAC Key"
 msgstr "_Zobrazit HMAC klíč"
 
@@ -138,13 +133,13 @@ msgstr[0] "%s: ignorován %lu neplatný řádek"
 msgstr[1] "%s: ignorovány %lu neplatné řádky"
 msgstr[2] "%s: ignorováno %lu neplatných řádků"
 
-#: src/extensions/common/ui/properties.ui:12
-msgid "_Copy Digest"
-msgstr "_Zkopírovat digest"
+#: src/extensions/common/ui/properties.ui:12 src/ui/window.ui:127
+msgid "_Copy"
+msgstr ""
 
 #: src/extensions/common/ui/properties.ui:27
-msgid "Show _Disabled Hash Functions"
-msgstr "Zobrazit vypnuté funkce pro vytváření otisku"
+msgid "Show _disabled hash functions"
+msgstr ""
 
 #: src/extensions/common/ui/properties.ui:84
 msgid "Hash Function"
@@ -154,25 +149,25 @@ msgstr "Funkce pro vytváření otisku"
 msgid "Digest"
 msgstr "Digest"
 
-#: src/extensions/common/ui/properties.ui:137 src/ui/window.ui:365
+#: src/extensions/common/ui/properties.ui:137 src/ui/window.ui:363
 msgid "Check:"
 msgstr "Kontrola:"
 
-#: src/extensions/common/ui/properties.ui:152 src/ui/window.ui:417
-#: src/ui/window.ui:436
-msgid "Paste digest from clipboard"
-msgstr "Vložit digest ze schránky"
+#: src/extensions/common/ui/properties.ui:152 src/ui/window.ui:415
+#: src/ui/window.ui:434
+msgid "Paste checksum"
+msgstr ""
 
-#: src/extensions/common/ui/properties.ui:181 src/ui/window.ui:453
-#: src/ui/window.ui:478
+#: src/extensions/common/ui/properties.ui:181 src/ui/window.ui:451
+#: src/ui/window.ui:476
 msgid "HMAC Key:"
 msgstr "HMAC klíč:"
 
-#: src/extensions/common/ui/properties.ui:276 src/ui/window.ui:853
+#: src/extensions/common/ui/properties.ui:276 src/ui/window.ui:851
 msgid "_Stop"
 msgstr "Za_stavit"
 
-#: src/extensions/common/ui/properties.ui:315 src/ui/window.ui:818
+#: src/extensions/common/ui/properties.ui:315 src/ui/window.ui:816
 msgid "_Hash"
 msgstr "_Otisk"
 
@@ -222,8 +217,8 @@ msgstr "DIGEST"
 
 #: src/opts.c:101
 msgctxt " --help"
-msgid "Check digests or checksums from the specified file"
-msgstr "Zkontrolovat digesty nebo kontrolní součty ze zadaného souboru"
+msgid "Read and verify checksums from the specified file"
+msgstr ""
 
 #: src/opts.c:102
 msgctxt " --help"
@@ -277,70 +272,66 @@ msgid "_Remove"
 msgstr "Odeb_rat"
 
 #: src/ui/window.ui:97
-msgid "_Clear"
-msgstr "_Vyčistit"
+msgid "Clear"
+msgstr ""
 
-#: src/ui/window.ui:129
-msgid "Copy _Digest"
-msgstr "Zkopírovat _digest"
-
-#: src/ui/window.ui:150
+#: src/ui/window.ui:148
 msgctxt "menu"
-msgid "_Open Digest File…"
-msgstr "_Otevřít soubor s digestem…"
+msgid "_Open Checksum File…"
+msgstr ""
 
-#: src/ui/window.ui:155
+#: src/ui/window.ui:153
 msgctxt "menu"
-msgid "_Save Digest File…"
-msgstr "_Uložit soubor s digestem…"
+msgid "_Save Checksum File…"
+msgstr ""
 
-#: src/ui/window.ui:162
+#: src/ui/window.ui:160
 msgid "_Preferences"
 msgstr "_Předvolby"
 
-#: src/ui/window.ui:167
+#: src/ui/window.ui:165
 msgid "_About"
 msgstr "O _aplikaci"
 
-#: src/ui/window.ui:262 src/ui/window.ui:648
+#: src/ui/window.ui:260 src/ui/window.ui:646
 msgid "File"
 msgstr "Soubor"
 
-#: src/ui/window.ui:275
+#: src/ui/window.ui:273
 msgid "File List"
 msgstr "Seznam souborů"
 
-#: src/ui/window.ui:288
+#: src/ui/window.ui:286
 msgid "Text"
 msgstr "Text"
 
-#: src/ui/window.ui:341
+#: src/ui/window.ui:339
 msgid "File:"
 msgstr "Soubor:"
 
-#: src/ui/window.ui:353
+#: src/ui/window.ui:351
 msgid "Text:"
 msgstr "Text:"
 
-#: src/ui/window.ui:897
+#: src/ui/window.ui:895
 msgid "Preferences"
 msgstr "Předvolby"
 
-#: src/ui/window.ui:912
+#: src/ui/window.ui:910
 msgid "_Close"
 msgstr "_Zavřít"
 
-#: src/ui/window.ui:944
+#: src/ui/window.ui:942
 msgid "Hash Functions"
 msgstr "Funkce pro vytváření otisku"
 
-#: src/ui/window.ui:972
+#: src/ui/window.ui:970
 msgid "MAC Functions"
 msgstr "MAC funkce"
 
-#: src/ui/window.ui:992
-msgid "Digest Format:"
-msgstr "Formát digestu:"
+#: src/ui/window.ui:990
+msgid "Output Format:"
+msgstr ""
 
 #: src/util/util.c:38
 #, c-format
