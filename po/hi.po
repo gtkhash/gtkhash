@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gtkhash 1.4\n"
 "Report-Msgid-Bugs-To: https://hosted.weblate.org/projects/gtkhash/translations/\n"
-"POT-Creation-Date: 2026-11-27 17:12+0100\n"
+"POT-Creation-Date: 2026-11-28 18:28+0100\n"
 "PO-Revision-Date: 2026-11-04 17:53+0000\n"
 "Last-Translator: Tristan Heaven <tristan@tristanheaven.net>\n"
 "Language-Team: Hindi <https://hosted.weblate.org/projects/gtkhash/translations/hi/>\n"
@@ -74,49 +74,47 @@ msgstr ""
 msgid "GtkHash for Thunar"
 msgstr ""
 
-#: src/callbacks.c:53 src/callbacks.c:57
+#: src/callbacks.c:52
 msgid "Open Digest File"
 msgstr "डाइजेस्ट फाइल खोलें"
 
-#: src/callbacks.c:54 src/callbacks.c:60 src/callbacks.c:227
-#: src/callbacks.c:233
-msgid "_Open"
-msgstr "खोलें (_O)"
-
-#: src/callbacks.c:54 src/callbacks.c:59 src/callbacks.c:120
-#: src/callbacks.c:125 src/callbacks.c:227 src/callbacks.c:232
+#: src/callbacks.c:53 src/callbacks.c:103 src/callbacks.c:195
 msgid "_Cancel"
 msgstr "रद्द करें (_C)"
 
-#: src/callbacks.c:71
+#: src/callbacks.c:54 src/callbacks.c:196
+msgid "_Open"
+msgstr "खोलें (_O)"
+
+#: src/callbacks.c:63
 msgid "Digest/Checksum Files (*.sha1, *.md5, *.sfv, …)"
 msgstr "डाइजेस्ट/चेकसम फाइलें (*.sha1, *.md5, *.sfv,…)"
 
-#: src/callbacks.c:76
+#: src/callbacks.c:68
 msgid "All Files"
 msgstr "सभी फाइलें"
 
-#: src/callbacks.c:119 src/callbacks.c:123
+#: src/callbacks.c:102
 msgid "Save Digest File"
 msgstr "डाइजेस्ट फाइल सहेजें"
 
-#: src/callbacks.c:120 src/callbacks.c:126
+#: src/callbacks.c:104
 msgid "_Save"
 msgstr "सहेजें (_S)"
 
-#: src/callbacks.c:195
+#: src/callbacks.c:164
 msgid "A desktop utility for computing message digests or checksums"
 msgstr "मैसेज डाइजेस्ट या चेकसम की गणना करने के लिए एक डेस्कटॉप उपयोगिता"
 
-#: src/callbacks.c:199
+#: src/callbacks.c:168
 msgid "translator-credits"
 msgstr "Scrambled777 <weblate.scrambled777@simplelogin.com>"
 
-#: src/callbacks.c:226
+#: src/callbacks.c:194
 msgid "Select Files"
 msgstr "फाइलें चुनें"
 
-#: src/callbacks.c:508 src/extensions/common/properties.c:239
+#: src/callbacks.c:462 src/extensions/common/properties.c:239
 msgid "_Show HMAC Key"
 msgstr "HMAC कुंजी दिखाएं (_S)"
 

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gtkhash 1.4\n"
 "Report-Msgid-Bugs-To: https://hosted.weblate.org/projects/gtkhash/translations/\n"
-"POT-Creation-Date: 2026-11-27 17:12+0100\n"
+"POT-Creation-Date: 2026-11-28 18:28+0100\n"
 "PO-Revision-Date: 2026-10-20 06:51+0000\n"
 "Last-Translator: Temuri Doghonadze <norwayfun@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Georgian <https://hosted.weblate.org/projects/gtkhash/translations/ka/>\n"
@@ -75,49 +75,47 @@ msgstr ""
 msgid "GtkHash for Thunar"
 msgstr ""
 
-#: src/callbacks.c:53 src/callbacks.c:57
+#: src/callbacks.c:52
 msgid "Open Digest File"
 msgstr "დაიჯესტის ფაილის გახსნა"
 
-#: src/callbacks.c:54 src/callbacks.c:60 src/callbacks.c:227
-#: src/callbacks.c:233
-msgid "_Open"
-msgstr "_გახსნა"
-
-#: src/callbacks.c:54 src/callbacks.c:59 src/callbacks.c:120
-#: src/callbacks.c:125 src/callbacks.c:227 src/callbacks.c:232
+#: src/callbacks.c:53 src/callbacks.c:103 src/callbacks.c:195
 msgid "_Cancel"
 msgstr "გაუ_ქმება"
 
-#: src/callbacks.c:71
+#: src/callbacks.c:54 src/callbacks.c:196
+msgid "_Open"
+msgstr "_გახსნა"
+
+#: src/callbacks.c:63
 msgid "Digest/Checksum Files (*.sha1, *.md5, *.sfv, …)"
 msgstr "დაიჯესტის/საკონტროლო ჯამის ფაილები(*.sha1, *.md5, *.sfv, …)"
 
-#: src/callbacks.c:76
+#: src/callbacks.c:68
 msgid "All Files"
 msgstr "ყველა ფაილი"
 
-#: src/callbacks.c:119 src/callbacks.c:123
+#: src/callbacks.c:102
 msgid "Save Digest File"
 msgstr "დაიჯესტის ფაილის შენახვა"
 
-#: src/callbacks.c:120 src/callbacks.c:126
+#: src/callbacks.c:104
 msgid "_Save"
 msgstr "_შენახვა"
 
-#: src/callbacks.c:195
+#: src/callbacks.c:164
 msgid "A desktop utility for computing message digests or checksums"
 msgstr "კომპიუტერის პროგრამა შეტყობინების დაიჯესტების, ან საკონტროლო ჯამების გამოსათვლელად"
 
-#: src/callbacks.c:199
+#: src/callbacks.c:168
 msgid "translator-credits"
 msgstr "ეკატერინე პაპავა"
 
-#: src/callbacks.c:226
+#: src/callbacks.c:194
 msgid "Select Files"
 msgstr "მონიშნეთ ფაილები"
 
-#: src/callbacks.c:508 src/extensions/common/properties.c:239
+#: src/callbacks.c:462 src/extensions/common/properties.c:239
 msgid "_Show HMAC Key"
 msgstr "HMAC გასაღები_ს ჩვენება"
 
