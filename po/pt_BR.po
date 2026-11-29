@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: gtkhash\n"
 "Report-Msgid-Bugs-To: https://hosted.weblate.org/projects/gtkhash/translations/\n"
 "POT-Creation-Date: 2026-11-28 21:54+0100\n"
-"PO-Revision-Date: 2026-11-28 16:51+0000\n"
+"PO-Revision-Date: 2026-11-29 17:51+0000\n"
 "Last-Translator: Cirnos <cirnos@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/gtkhash/translations/pt_BR/>\n"
 "Language: pt_BR\n"
@@ -129,14 +129,14 @@ msgstr "_Exibir chave HMAC"
 #: src/check.c:383
 #, c-format
 msgid "%s: No valid lines found"
-msgstr ""
+msgstr "%s: Nenhuma linha válida encontrada"
 
 #: src/check.c:386
 #, c-format
 msgid "%s: Ignored %lu invalid line"
 msgid_plural "%s: Ignored %lu invalid lines"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%s: %lu linha inválida ignorada"
+msgstr[1] "%s: %lu linhas inválidas ignoradas"
 
 #: src/extensions/common/ui/properties.ui:12 src/ui/window.ui:127
 msgid "_Copy"
