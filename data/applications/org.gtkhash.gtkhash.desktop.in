@@ -5,6 +5,7 @@ Comment=Compute and verify file checksums
 Keywords=hash;checksum;digest;verify;md5;sha1;sha256;sha512;sha3;blake2;crc32;sfv;
 TryExec=gtkhash
 Exec=gtkhash %U
+MimeType=text/x-md5;text/x-sha1;text/x-sha256;text/x-sha512;text/x-blake2;text/x-blake3;text/x-sfv;
 Icon=org.gtkhash.gtkhash
 Terminal=false
 Type=Application

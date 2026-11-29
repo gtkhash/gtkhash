@@ -195,44 +195,103 @@ static enum check_format_e check_line_parse(const char * const line, const gsize
 	return format;
 }
 
-static void check_file_enable_hinted_hash_func(GFile *file)
+bool check_file_type_match(GFile *file, enum hash_func_e *hint_id)
 {
 	static const struct {
-		const char * const suffix;
+		const char * const pattern;
 		const enum hash_func_e id;
-	} hints[] = {
-		{ ".md5",       HASH_FUNC_MD5 },
-		{ ".md5sum",    HASH_FUNC_MD5 },
-		{ ".sfv",       HASH_FUNC_CRC32 },
-		{ ".sha1",      HASH_FUNC_SHA1 },
-		{ ".sha1sum",   HASH_FUNC_SHA1 },
-		{ ".sha224",    HASH_FUNC_SHA224 },
-		{ ".sha224sum", HASH_FUNC_SHA224 },
-		{ ".sha256",    HASH_FUNC_SHA256 },
-		{ ".sha256sum", HASH_FUNC_SHA256 },
-		{ ".sha384",    HASH_FUNC_SHA384 },
-		{ ".sha384sum", HASH_FUNC_SHA384 },
-		{ ".sha512",    HASH_FUNC_SHA512 },
-		{ ".sha512sum", HASH_FUNC_SHA512 },
+	} types[] = {
+		// Filename
+		{ "b2sum.txt",      HASH_FUNC_BLAKE2B },
+		{ "b2sums",         HASH_FUNC_BLAKE2B },
+		{ "b2sums.txt",     HASH_FUNC_BLAKE2B },
+		{ "b3sum.txt",      HASH_FUNC_BLAKE3 },
+		{ "b3sums",         HASH_FUNC_BLAKE3 },
+		{ "b3sums.txt",     HASH_FUNC_BLAKE3 },
+		{ "checksums",      HASH_FUNC_INVALID },
+		{ "checksums.txt",  HASH_FUNC_INVALID },
+		{ "digests",        HASH_FUNC_INVALID },
+		{ "md5.txt",        HASH_FUNC_MD5 },
+		{ "md5sum.txt",     HASH_FUNC_MD5 },
+		{ "md5sums",        HASH_FUNC_MD5 },
+		{ "md5sums.txt",    HASH_FUNC_MD5 },
+		{ "sha1.txt",       HASH_FUNC_SHA1 },
+		{ "sha1sum.txt",    HASH_FUNC_SHA1 },
+		{ "sha1sums",       HASH_FUNC_SHA1 },
+		{ "sha1sums.txt",   HASH_FUNC_SHA1 },
+		{ "sha256.txt",     HASH_FUNC_SHA256 },
+		{ "sha256sum.txt",  HASH_FUNC_SHA256 },
+		{ "sha256sums",     HASH_FUNC_SHA256 },
+		{ "sha256sums.txt", HASH_FUNC_SHA256 },
+		{ "sha512.txt",     HASH_FUNC_SHA512 },
+		{ "sha512sum.txt",  HASH_FUNC_SHA512 },
+		{ "sha512sums",     HASH_FUNC_SHA512 },
+		{ "sha512sums.txt", HASH_FUNC_SHA512 },
+		{ "shasums256.txt", HASH_FUNC_SHA256 },
+		// Suffix
+		{ "*.b2sum",         HASH_FUNC_BLAKE2B },
+		{ "*.b2sum.txt",     HASH_FUNC_BLAKE2B },
+		{ "*.b3sum",         HASH_FUNC_BLAKE3 },
+		{ "*.b3sum.txt",     HASH_FUNC_BLAKE3 },
+		{ "*.digests",       HASH_FUNC_INVALID },
+		{ "*.md5",           HASH_FUNC_MD5 },
+		{ "*.md5.txt",       HASH_FUNC_MD5 },
+		{ "*.md5sum",        HASH_FUNC_MD5 },
+		{ "*.md5sum.txt",    HASH_FUNC_MD5 },
+		{ "*.sfv",           HASH_FUNC_CRC32 },
+		{ "*.sha1",          HASH_FUNC_SHA1 },
+		{ "*.sha1.txt",      HASH_FUNC_SHA1 },
+		{ "*.sha1sum",       HASH_FUNC_SHA1 },
+		{ "*.sha1sum.txt",   HASH_FUNC_SHA1 },
+		{ "*.sha256",        HASH_FUNC_SHA256 },
+		{ "*.sha256.txt",    HASH_FUNC_SHA256 },
+		{ "*.sha256sum",     HASH_FUNC_SHA256 },
+		{ "*.sha256sum.txt", HASH_FUNC_SHA256 },
+		{ "*.sha512",        HASH_FUNC_SHA512 },
+		{ "*.sha512.txt",    HASH_FUNC_SHA512 },
+		{ "*.sha512sum",     HASH_FUNC_SHA512 },
+		{ "*.sha512sum.txt", HASH_FUNC_SHA512 },
+		// Prefix
+		{ "checksum.sha256-*", HASH_FUNC_SHA256 },
+		{ "checksum.sha512-*", HASH_FUNC_SHA512 },
 	};
+
+	// Compile on first use
+	static GPatternSpec *specs[G_N_ELEMENTS(types)];
+	if (!specs[0])
+		for (size_t i = 0; i < G_N_ELEMENTS(types); i++)
+			specs[i] = g_pattern_spec_new(types[i].pattern);
 
 	char *basename = g_file_get_basename(file);
 	if (!basename)
-		return;
+		return false;
 
 	const size_t len = strlen(basename);
 
-	for (size_t i = 0; i < G_N_ELEMENTS(hints); i++) {
-		const size_t suffix_len = strlen(hints[i].suffix);
-		if (len <= suffix_len)
-			continue;
-		if (g_ascii_strcasecmp(basename + len - suffix_len, hints[i].suffix) == 0) {
-			gui_enable_hash_func(hints[i].id);
+	if (!g_utf8_validate_len(basename, len, NULL)) {
+		g_free(basename);
+		return false;
+	}
+
+	for (char *c = basename; *c; c++)
+		*c = g_ascii_tolower(*c);
+
+	char *basename_rev = g_utf8_strreverse(basename, len);
+	bool match = false;
+
+	for (size_t i = 0; i < G_N_ELEMENTS(types); i++) {
+		if (g_pattern_spec_match(specs[i], len, basename, basename_rev)) {
+			match = true;
+			if (hint_id)
+				*hint_id = types[i].id;
 			break;
 		}
 	}
 
+	g_free(basename_rev);
 	g_free(basename);
+
+	return match;
 }
 
 static GSList *check_file_add_uri(GSList *ud_list, GFile *file, const char * const filename,
@@ -326,7 +385,8 @@ static GSList *check_file_add_uri(GSList *ud_list, GFile *file, const char * con
 	return ud_list;
 }
 
-GSList *check_file_load(GSList *ud_list, GFile *file, GPtrArray *warnings)
+GSList *check_file_load(GSList *ud_list, GFile *file, const enum hash_func_e hint_id,
+	GPtrArray *warnings)
 {
 	g_assert(file);
 	g_assert(warnings);
@@ -377,10 +437,11 @@ GSList *check_file_load(GSList *ud_list, GFile *file, GPtrArray *warnings)
 		g_ptr_array_add(warnings, g_strdup(error->message));
 		g_clear_error(&error);
 	} else {
-		check_file_enable_hinted_hash_func(file);
+		if (HASH_FUNC_IS_VALID(hint_id))
+			gui_enable_hash_func(hint_id);
 
 		if (!valid_n)
-			g_ptr_array_add(warnings, g_strdup_printf(_("%s: No valid lines found"), pname));
+			g_ptr_array_add(warnings, g_strdup_printf(_("%s: No valid checksums found"), pname));
 		else if (invalid_n) {
 			g_ptr_array_add(warnings, g_strdup_printf(g_dngettext(GETTEXT_PACKAGE,
 				"%s: Ignored %lu invalid line",
@@ -468,36 +529,29 @@ void check_file_save(const char * const filename)
 	g_free(data);
 }
 
+static gboolean check_file_filter_func(const GtkFileFilterInfo *info, G_GNUC_UNUSED void *data)
+{
+	if (!info || !info->uri)
+		return false;
+
+	GFile *file = g_file_new_for_uri(info->uri);
+	const bool match = check_file_type_match(file, NULL);
+	g_object_unref(file);
+
+	return match;
+}
+
 void check_file_add_filters(GtkFileFilter *filter)
 {
-	gtk_file_filter_add_mime_type(filter, "application/x-md5");
-	gtk_file_filter_add_mime_type(filter, "application/x-sha1");
+	gtk_file_filter_add_mime_type(filter, "text/x-md5");
+	gtk_file_filter_add_mime_type(filter, "text/x-sha1");
+	gtk_file_filter_add_mime_type(filter, "text/x-sha256");
+	gtk_file_filter_add_mime_type(filter, "text/x-sha512");
+	gtk_file_filter_add_mime_type(filter, "text/x-blake2");
+	gtk_file_filter_add_mime_type(filter, "text/x-blake3");
 	gtk_file_filter_add_mime_type(filter, "text/x-sfv");
 
-	gtk_file_filter_add_pattern(filter, "*.md5");
-	gtk_file_filter_add_pattern(filter, "*.sfv");
-	gtk_file_filter_add_pattern(filter, "*.sha1");
-	gtk_file_filter_add_pattern(filter, "*.sha224");
-	gtk_file_filter_add_pattern(filter, "*.sha256");
-	gtk_file_filter_add_pattern(filter, "*.sha384");
-	gtk_file_filter_add_pattern(filter, "*.sha512");
-
-	gtk_file_filter_add_pattern(filter, "*md5sum*");
-	gtk_file_filter_add_pattern(filter, "*sha1sum*");
-	gtk_file_filter_add_pattern(filter, "*sha224sum*");
-	gtk_file_filter_add_pattern(filter, "*sha256sum*");
-	gtk_file_filter_add_pattern(filter, "*sha384sum*");
-	gtk_file_filter_add_pattern(filter, "*sha512sum*");
-
-	gtk_file_filter_add_pattern(filter, "*MD5SUM*");
-	gtk_file_filter_add_pattern(filter, "*SHA1SUM*");
-	gtk_file_filter_add_pattern(filter, "*SHA224SUM*");
-	gtk_file_filter_add_pattern(filter, "*SHA256SUM*");
-	gtk_file_filter_add_pattern(filter, "*SHA384SUM*");
-	gtk_file_filter_add_pattern(filter, "*SHA512SUM*");
-
-	gtk_file_filter_add_pattern(filter, "*CHECKSUM*");
-	gtk_file_filter_add_pattern(filter, "*DIGEST*");
+	gtk_file_filter_add_custom(filter, GTK_FILE_FILTER_URI, check_file_filter_func, NULL, NULL);
 }
 
 void check_init(void)

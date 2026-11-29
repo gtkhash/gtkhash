@@ -55,19 +55,6 @@ GSList *uri_digest_list_from_uri_list(GSList *uris)
 	return g_slist_reverse(ud_list);
 }
 
-GSList *uri_digest_list_from_uri_strv(char **uris)
-{
-	if (!uris)
-		return NULL;
-
-	GSList *ud_list = NULL;
-
-	for (int i = 0; uris[i]; i++)
-		ud_list = g_slist_prepend(ud_list, uri_digest_new(g_strdup(uris[i]), NULL));
-
-	return g_slist_reverse(ud_list);
-}
-
 void uri_digest_list_free_full(GSList *ud_list)
 {
 	g_slist_free_full(ud_list, (GDestroyNotify)uri_digest_free_full);
