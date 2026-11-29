@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: https://hosted.weblate.org/projects/gtkhash/translations/\n"
 "POT-Creation-Date: 2026-11-28 21:54+0100\n"
-"PO-Revision-Date: 2026-11-16 01:51+0000\n"
+"PO-Revision-Date: 2026-11-29 04:51+0000\n"
 "Last-Translator: Szia Tomi <sziatomi@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Hungarian <https://hosted.weblate.org/projects/gtkhash/translations/hu/>\n"
 "Language: hu\n"
@@ -34,11 +34,11 @@ msgstr "Ellenőrzőösszeg-számoló"
 #: data/metainfo/org.gtkhash.gtkhash.metainfo.xml.in.in:8
 #: src/extensions/nemo/module.c:72
 msgid "Compute and verify file checksums"
-msgstr ""
+msgstr "Fájlok ellenőrzőösszegének kiszámítása és ellenőrzése"
 
 #: data/applications/org.gtkhash.gtkhash.desktop.in:5
 msgid "hash;checksum;digest;verify;md5;sha1;sha256;sha512;sha3;blake2;crc32;sfv;"
-msgstr ""
+msgstr "hash;ellenőrzőösszeg;kivonat;ellenőrzés;md5;sha1;sha256;sha512;sha3;blake2;crc32;sfv;"
 
 #: data/extensions/caja/libgtkhash-caja.desktop.in.in:3
 #: src/extensions/caja/module.c:58 src/extensions/nautilus/properties.c:160
@@ -59,11 +59,11 @@ msgstr "Ellenőrző összegek megjelenítése a fájl tulajdonságainak megjelen
 
 #: data/metainfo/org.gtkhash.gtkhash.metainfo.xml.in.in:10
 msgid "GtkHash is a desktop utility for computing and verifying file checksums."
-msgstr ""
+msgstr "A GtkHash egy asztali segédprogram, amely fájlok ellenőrzőösszegének kiszámítására és ellenőrzésére szolgál."
 
 #: data/metainfo/org.gtkhash.gtkhash.metainfo.xml.in.in:11
 msgid "Most well-known hash functions are supported, including MD5, SHA1, SHA256, SHA512, SHA3 and BLAKE2."
-msgstr ""
+msgstr "Támogatja a legismertebb hash-függvényeket, beleértve az MD5-öt, az SHA1-et, az SHA256-ot, az SHA512-t, az SHA3-at és a BLAKE2-t."
 
 #: data/metainfo/org.gtkhash.nautilus.metainfo.xml.in.in:7
 msgid "GtkHash for Nautilus"
@@ -79,11 +79,11 @@ msgstr "GtkHash a Thunarhoz"
 
 #: src/callbacks.c:52
 msgid "Open Checksum File"
-msgstr ""
+msgstr "Ellenőrzőösszeg-fájl megnyitása"
 
 #: src/callbacks.c:53 src/callbacks.c:103 src/callbacks.c:194
 msgid "_Cancel"
-msgstr "M_egszakítás"
+msgstr "Megs_zakítás"
 
 #: src/callbacks.c:54 src/callbacks.c:195
 msgid "_Open"
@@ -91,7 +91,7 @@ msgstr "Meg_nyitás"
 
 #: src/callbacks.c:63
 msgid "Checksum Files (*.sha256, *.sfv, …)"
-msgstr ""
+msgstr "Ellenőrzőösszeg-fájlok (*.sha256, *.sfv, …)"
 
 #: src/callbacks.c:68
 msgid "All Files"
@@ -99,11 +99,11 @@ msgstr "Minden fájl"
 
 #: src/callbacks.c:102
 msgid "Save Checksum File"
-msgstr ""
+msgstr "Ellenőrzőösszeg-fájl mentése"
 
 #: src/callbacks.c:104
 msgid "_Save"
-msgstr "_Mentés"
+msgstr "Menté_s"
 
 #: src/callbacks.c:167
 msgid "translator-credits"
@@ -131,11 +131,11 @@ msgstr[1] "%s: %lu érvénytelen sor lett figyelmen kívül hagyva"
 
 #: src/extensions/common/ui/properties.ui:12 src/ui/window.ui:127
 msgid "_Copy"
-msgstr ""
+msgstr "_Másolás"
 
 #: src/extensions/common/ui/properties.ui:27
 msgid "Show _disabled hash functions"
-msgstr ""
+msgstr "A le_tiltott hash-függvények megjelenítése"
 
 #: src/extensions/common/ui/properties.ui:84
 msgid "Hash Function"
@@ -152,7 +152,7 @@ msgstr "Ellenőrzés:"
 #: src/extensions/common/ui/properties.ui:152 src/ui/window.ui:415
 #: src/ui/window.ui:434
 msgid "Paste checksum"
-msgstr ""
+msgstr "Ellenőrzőösszeg beillesztése"
 
 #: src/extensions/common/ui/properties.ui:181 src/ui/window.ui:451
 #: src/ui/window.ui:476
@@ -179,27 +179,27 @@ msgstr "Ismeretlen hash-függvénynév: %s"
 #: src/list.c:209
 #, c-format
 msgid "All (%u)"
-msgstr ""
+msgstr "Az összes (%u)"
 
 #: src/list.c:213
 #, c-format
 msgid "Pending (%u)"
-msgstr ""
+msgstr "A függőben levő (%u)"
 
 #: src/list.c:217
 #, c-format
 msgid "Match (%u)"
-msgstr ""
+msgstr "Az egyező (%u)"
 
 #: src/list.c:221
 #, c-format
 msgid "Mismatch (%u)"
-msgstr ""
+msgstr "Az eltérő (%u)"
 
 #: src/list.c:225
 #, c-format
 msgid "Error (%u)"
-msgstr ""
+msgstr "Hiba (%u)"
 
 #: src/opts.c:96
 msgctxt " --help"
@@ -214,7 +214,7 @@ msgstr "KIVONAT"
 #: src/opts.c:101
 msgctxt " --help"
 msgid "Read and verify checksums from the specified file"
-msgstr ""
+msgstr "A megadott fájlból beolvassa az ellenőrzőösszegeket és ellenőrzi azokat"
 
 #: src/opts.c:102
 msgctxt " --help"
@@ -269,17 +269,17 @@ msgstr "_Eltávolítás"
 
 #: src/ui/window.ui:97
 msgid "Clear"
-msgstr ""
+msgstr "Tisztítás"
 
 #: src/ui/window.ui:148
 msgctxt "menu"
 msgid "_Open Checksum File…"
-msgstr ""
+msgstr "Ellenőrzőösszeg-fájl meg_nyitása…"
 
 #: src/ui/window.ui:153
 msgctxt "menu"
 msgid "_Save Checksum File…"
-msgstr ""
+msgstr "Ellenőrzőösszeg-fájl menté_se…"
 
 #: src/ui/window.ui:160
 msgid "_Preferences"
@@ -327,7 +327,7 @@ msgstr "MAC funkciók"
 
 #: src/ui/window.ui:990
 msgid "Output Format:"
-msgstr ""
+msgstr "Kimeneti formátum:"
 
 #: src/util/util.c:38
 #, c-format
