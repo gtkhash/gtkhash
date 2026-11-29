@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: https://hosted.weblate.org/projects/gtkhash/translations/\n"
-"POT-Creation-Date: 2026-11-28 21:54+0100\n"
+"POT-Creation-Date: 2026-11-29 23:20+0100\n"
 "PO-Revision-Date: 2026-11-04 17:52+0000\n"
 "Last-Translator: Tristan Heaven <tristan@tristanheaven.net>\n"
 "Language-Team: Norwegian Bokmål <https://hosted.weblate.org/projects/gtkhash/translations/nb/>\n"
@@ -77,11 +77,11 @@ msgstr ""
 msgid "Open Checksum File"
 msgstr ""
 
-#: src/callbacks.c:53 src/callbacks.c:103 src/callbacks.c:194
+#: src/callbacks.c:53 src/callbacks.c:107 src/callbacks.c:198
 msgid "_Cancel"
 msgstr "_Avbryt"
 
-#: src/callbacks.c:54 src/callbacks.c:195
+#: src/callbacks.c:54 src/callbacks.c:199
 msgid "_Open"
 msgstr "_Åpne"
 
@@ -93,32 +93,32 @@ msgstr ""
 msgid "All Files"
 msgstr "Alle filer"
 
-#: src/callbacks.c:102
+#: src/callbacks.c:106
 msgid "Save Checksum File"
 msgstr ""
 
-#: src/callbacks.c:104
+#: src/callbacks.c:108
 msgid "_Save"
 msgstr "_Lagre"
 
-#: src/callbacks.c:167
+#: src/callbacks.c:171
 msgid "translator-credits"
 msgstr "Allan Nordhøy <epost@anotheragency.no>"
 
-#: src/callbacks.c:193
+#: src/callbacks.c:197
 msgid "Select Files"
 msgstr "Velg filer"
 
-#: src/callbacks.c:461 src/extensions/common/properties.c:239
+#: src/callbacks.c:476 src/extensions/common/properties.c:239
 msgid "_Show HMAC Key"
 msgstr "_Vis HMAC-nøkkel"
 
-#: src/check.c:383
+#: src/check.c:444
 #, c-format
-msgid "%s: No valid lines found"
+msgid "%s: No valid checksums found"
 msgstr ""
 
-#: src/check.c:386
+#: src/check.c:447
 #, c-format
 msgid "%s: Ignored %lu invalid line"
 msgid_plural "%s: Ignored %lu invalid lines"
@@ -197,52 +197,57 @@ msgstr ""
 msgid "Error (%u)"
 msgstr ""
 
-#: src/opts.c:96
+#: src/opts.c:70
 msgctxt " --help"
 msgid "Check against the specified digest or checksum"
 msgstr ""
 
-#: src/opts.c:97
+#: src/opts.c:71
 msgctxt " --help"
 msgid "DIGEST"
 msgstr ""
 
-#: src/opts.c:101
+#: src/opts.c:75
 msgctxt " --help"
 msgid "Read and verify checksums from the specified file"
 msgstr ""
 
-#: src/opts.c:102
+#: src/opts.c:76
 msgctxt " --help"
 msgid "FILE|URI"
 msgstr "FIL|URI"
 
-#: src/opts.c:106
+#: src/opts.c:80
+msgctxt " --help"
+msgid "Do not automatically detect checksum files"
+msgstr ""
+
+#: src/opts.c:84
 msgctxt " --help"
 msgid "Enable or disable the specified hash function"
 msgstr ""
 
-#: src/opts.c:107
+#: src/opts.c:85
 msgctxt " --help"
 msgid "[+-]FUNCTION"
 msgstr ""
 
-#: src/opts.c:111
+#: src/opts.c:89
 msgctxt " --help"
 msgid "Hash the specified text"
 msgstr ""
 
-#: src/opts.c:112
+#: src/opts.c:90
 msgctxt " --help"
 msgid "TEXT"
 msgstr ""
 
-#: src/opts.c:116
+#: src/opts.c:94
 msgctxt " --help"
 msgid "Show version information"
 msgstr ""
 
-#: src/opts.c:120
+#: src/opts.c:98
 msgctxt " --help"
 msgid "[FILE|URI...]"
 msgstr ""
