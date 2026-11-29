@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: gtkhash\n"
 "Report-Msgid-Bugs-To: https://hosted.weblate.org/projects/gtkhash/translations/\n"
 "POT-Creation-Date: 2026-11-29 23:20+0100\n"
-"PO-Revision-Date: 2026-11-28 22:51+0000\n"
+"PO-Revision-Date: 2026-11-29 22:23+0000\n"
 "Last-Translator: Matthaiks <kityn@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Polish <https://hosted.weblate.org/projects/gtkhash/translations/pl/>\n"
 "Language: pl\n"
@@ -120,7 +120,7 @@ msgstr "_Klucz HMAC"
 #: src/check.c:444
 #, c-format
 msgid "%s: No valid checksums found"
-msgstr ""
+msgstr "%s: nie znaleziono poprawnych sum kontrolnych"
 
 #: src/check.c:447
 #, c-format
@@ -225,7 +225,7 @@ msgstr "PLIK|URI"
 #: src/opts.c:80
 msgctxt " --help"
 msgid "Do not automatically detect checksum files"
-msgstr ""
+msgstr "Nie wykrywaj automatycznie plików sum kontrolnych"
 
 #: src/opts.c:84
 msgctxt " --help"
