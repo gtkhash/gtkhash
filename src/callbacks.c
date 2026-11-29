@@ -74,9 +74,13 @@ static void on_action_open(void)
 		GSList *ud_list = NULL;
 		GPtrArray *warnings = g_ptr_array_new_with_free_func(g_free);
 
-		for (GSList *p = files; p; p = p->next)
-			if (p->data)
-				ud_list = check_file_load(ud_list, p->data, warnings);
+		for (GSList *p = files; p; p = p->next) {
+			if (p->data) {
+				enum hash_func_e hint_id = HASH_FUNC_INVALID;
+				check_file_type_match(p->data, &hint_id);
+				ud_list = check_file_load(ud_list, p->data, hint_id, warnings);
+			}
+		}
 
 		ud_list = g_slist_reverse(ud_list);
 
@@ -303,27 +307,38 @@ static gboolean on_treeview_query_tooltip(GtkTreeView *treeview, int x, int y,
 	return GDK_EVENT_STOP;
 }
 
-static void on_treeview_drag_data_received(G_GNUC_UNUSED GtkWidget *widget, GdkDragContext *context,
+static void on_treeview_drag_data_received(GtkWidget *widget, GdkDragContext *context,
 	G_GNUC_UNUSED int x, G_GNUC_UNUSED int y, GtkSelectionData *selection,
 	G_GNUC_UNUSED unsigned int info, unsigned int t, G_GNUC_UNUSED void *data)
 {
+	// GtkTreeDragDest isn't supported
+	g_signal_stop_emission_by_name(widget, "drag-data-received");
+
 	char **uris = gtk_selection_data_get_uris(selection);
 	if (!uris) {
 		gtk_drag_finish(context, false, true, t);
 		return;
 	}
 
-	GSList *ud_list = uri_digest_list_from_uri_strv(uris);
-	if (!ud_list) {
-		g_strfreev(uris);
-		gtk_drag_finish(context, false, true, t);
-		return;
+	GSList *ud_list = NULL;
+	GPtrArray *warnings = g_ptr_array_new_with_free_func(g_free);
+
+	for (int i = 0; uris[i]; i++) {
+		GFile *file = g_file_new_for_uri(uris[i]);
+		enum hash_func_e hint_id = HASH_FUNC_INVALID;
+		if (check_file_type_match(file, &hint_id))
+			ud_list = check_file_load(ud_list, file, hint_id, warnings);
+		else
+			ud_list = g_slist_prepend(ud_list, uri_digest_new(g_strdup(uris[i]), NULL));
+		g_object_unref(file);
 	}
 
-	gui_add_ud_list(ud_list, GUI_VIEW_FILE_LIST, NULL);
+	ud_list = g_slist_reverse(ud_list);
+	gui_add_ud_list(ud_list, GUI_VIEW_FILE_LIST, warnings);
 
 	uri_digest_list_free_full(ud_list);
 	g_strfreev(uris);
+	g_ptr_array_free(warnings, true);
 
 	gtk_drag_finish(context, true, true, t);
 }

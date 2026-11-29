@@ -20,7 +20,10 @@
 #ifndef GTKHASH_CHECK_H
 #define GTKHASH_CHECK_H
 
+#include <stdbool.h>
 #include <gtk/gtk.h>
+
+#include "hash/hash-func.h"
 
 #define CHECK_FORMATS_N 3
 #define CHECK_FORMAT_IS_VALID(X) (((X) >= 0) && ((X) < CHECK_FORMATS_N))
@@ -33,7 +36,9 @@ enum check_format_e {
 	CHECK_FORMAT_SFV,
 };
 
-GSList *check_file_load(GSList *ud_list, GFile *file, GPtrArray *warnings);
+bool check_file_type_match(GFile *file, enum hash_func_e *hint_id);
+GSList *check_file_load(GSList *ud_list, GFile *file, const enum hash_func_e hint_id,
+	GPtrArray *warnings);
 void check_file_save(const char *filename);
 void check_file_add_filters(GtkFileFilter *filter);
 void check_init(void);

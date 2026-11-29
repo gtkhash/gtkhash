@@ -266,6 +266,81 @@ static void test_check_file_add_uri(const void *data)
 	g_object_unref(file);
 }
 
+static const struct test_filetype_data_s {
+	const char * const filename;
+	const bool accept;
+	const enum hash_func_e id;
+} test_filetype_data[] = {
+	// Accepted filenames
+	{ ".sha256",          true, HASH_FUNC_SHA256 },
+	{ "B2SUMS",           true, HASH_FUNC_BLAKE2B },
+	{ "B3SUMS",           true, HASH_FUNC_BLAKE3 },
+	{ "CHECKSUM.SHA256-", true, HASH_FUNC_SHA256 }, // https://download.freebsd.org/releases/ISO-IMAGES/15.1/CHECKSUM.SHA256-FreeBSD-15.1-RELEASE-amd64
+	{ "CHECKSUM.SHA512-", true, HASH_FUNC_SHA512 }, // https://download.freebsd.org/releases/ISO-IMAGES/15.1/CHECKSUM.SHA512-FreeBSD-15.1-RELEASE-amd64
+	{ "CHECKSUMS",        true, HASH_FUNC_INVALID },
+	{ "MD5SUMS",          true, HASH_FUNC_MD5 },
+	{ "SHA1.TXT",         true, HASH_FUNC_SHA1 },
+	{ "SHA1SUMS",         true, HASH_FUNC_SHA1 },
+	{ "SHA256SUMS",       true, HASH_FUNC_SHA256 }, // https://releases.ubuntu.com/26.04/SHA256SUMS
+	{ "SHA512SUMS",       true, HASH_FUNC_SHA512 }, // https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/SHA512SUMS
+	{ "SHASUMS256.txt",   true, HASH_FUNC_SHA256 }, // https://nodejs.org/dist/latest/SHASUMS256.txt
+	{ "b2sum.txt",        true, HASH_FUNC_BLAKE2B },
+	{ "b2sums.txt",       true, HASH_FUNC_BLAKE2B }, // https://archlinux.org/iso/latest/b2sums.txt
+	{ "b3sum.txt",        true, HASH_FUNC_BLAKE3 },
+	{ "b3sums.txt",       true, HASH_FUNC_BLAKE3 },
+	{ "md5.txt",          true, HASH_FUNC_MD5 },
+	{ "md5sum.txt",       true, HASH_FUNC_MD5 },
+	{ "md5sums",          true, HASH_FUNC_MD5 },
+	{ "md5sums.txt",      true, HASH_FUNC_MD5 },
+	{ "sha1.txt",         true, HASH_FUNC_SHA1 },
+	{ "sha1sum.txt",      true, HASH_FUNC_SHA1 },
+	{ "sha1sums.txt",     true, HASH_FUNC_SHA1 },
+	{ "sha256.txt",       true, HASH_FUNC_SHA256 },
+	{ "sha256sum.txt",    true, HASH_FUNC_SHA256 }, // https://mirrors.edge.kernel.org/linuxmint/stable/22.3/sha256sum.txt
+	{ "sha256sums.txt",   true, HASH_FUNC_SHA256 }, // https://archlinux.org/iso/latest/sha256sums.txt
+	{ "sha512.txt",       true, HASH_FUNC_SHA512 },
+	{ "sha512sum.txt",    true, HASH_FUNC_SHA512 },
+	{ "sha512sums.txt",   true, HASH_FUNC_SHA512 },
+	{ "test.Md5",         true, HASH_FUNC_MD5 },
+	{ "test.SFV",         true, HASH_FUNC_CRC32 },
+	{ "test.SHA256",      true, HASH_FUNC_SHA256 },
+	{ "test.md5",         true, HASH_FUNC_MD5 },
+	{ "test.sfv",         true, HASH_FUNC_CRC32 },
+	{ "test.sha1",        true, HASH_FUNC_SHA1 },
+	{ "test.sha256",      true, HASH_FUNC_SHA256 },
+	{ "test.sha256.txt",  true, HASH_FUNC_SHA256 },
+	{ "test.sha256sum",   true, HASH_FUNC_SHA256 },
+	// Accepted URIs
+	{ "file:///test.sha256",          true, HASH_FUNC_SHA256 },
+	{ "sftp://localhost/test.sha256", true, HASH_FUNC_SHA256 },
+	// Rejected
+	{ ".txt",                 false, HASH_FUNC_INVALID },
+	{ "\xe9.md5",             false, HASH_FUNC_INVALID },
+	{ "sftp://localhost.md5", false, HASH_FUNC_INVALID },
+	{ "test",                 false, HASH_FUNC_INVALID },
+	{ "test.txt",             false, HASH_FUNC_INVALID },
+};
+
+static void test_check_file_type_match(const void *data)
+{
+	const struct test_filetype_data_s *t = data;
+
+	GFile *file = g_file_new_for_commandline_arg(t->filename);
+	g_assert_nonnull(file);
+
+	enum hash_func_e hint_id = HASH_FUNC_INVALID;
+	const bool match = check_file_type_match(file, &hint_id);
+
+	if (t->accept)
+		g_assert_true(match);
+	else
+		g_assert_false(match);
+
+	g_assert_cmpint(hint_id, ==, t->id);
+
+	g_object_unref(file);
+}
+
 void test_check_add_tests(void)
 {
 	for (size_t i = 0; i < G_N_ELEMENTS(test_parse_data); i++) {
@@ -277,6 +352,14 @@ void test_check_add_tests(void)
 	for (size_t i = 0; i < G_N_ELEMENTS(test_uri_data); i++) {
 		char *path = g_strdup_printf("/check/uri/%s", test_uri_data[i].name);
 		g_test_add_data_func(path, &test_uri_data[i], test_check_file_add_uri);
+		g_free(path);
+	}
+
+	for (size_t i = 0; i < G_N_ELEMENTS(test_filetype_data); i++) {
+		const char *filename = test_filetype_data[i].filename;
+		const char *testname = g_utf8_validate(filename, -1, NULL) ? filename : "(invalid-utf8)";
+		char *path = g_strdup_printf("/check/filetype/%s", testname);
+		g_test_add_data_func(path, &test_filetype_data[i], test_check_file_type_match);
 		g_free(path);
 	}
 }

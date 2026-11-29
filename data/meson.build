@@ -1,5 +1,6 @@
 if build_gtkhash
     subdir('applications')
+    subdir('mime')
 endif
 
 if enable_extensions

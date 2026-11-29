@@ -52,6 +52,7 @@
           nativeBuildInputs = common.nativeBuildInputs ++ (with pkgs; [
             desktop-file-utils
             gtk3 # gtk-update-icon-cache
+            shared-mime-info # update-mime-database
             wrapGAppsHook3
           ]);
           buildInputs = common.buildInputs ++ (with pkgs; [
@@ -152,6 +153,7 @@
             openssl
             oxipng
             pkg-config
+            shared-mime-info # update-mime-database
             sway
             thunar
             xvfb-run

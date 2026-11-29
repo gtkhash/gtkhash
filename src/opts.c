@@ -36,11 +36,12 @@
 #include "uri-digest.h"
 
 static struct {
-	const char *check;
-	const char **check_files;
-	const char *text;
-	const char **funcs;
-	const char **files;
+	char *check;
+	char **check_files;
+	char *text;
+	char **funcs;
+	char **files;
+	gboolean no_detect;
 	gboolean version;
 } opts = {
 	.check = NULL,
@@ -48,44 +49,17 @@ static struct {
 	.text = NULL,
 	.funcs = NULL,
 	.files = NULL,
+	.no_detect = false,
 	.version = false,
 };
 
-static void free_opts(void)
+static void opts_free(void)
 {
-	if (opts.check) {
-		g_free((void *)opts.check);
-		opts.check = NULL;
-	}
-
-	if (opts.check_files) {
-		g_strfreev((char **)opts.check_files);
-		opts.check_files = NULL;
-	}
-
-	if (opts.text) {
-		g_free((void *)opts.text);
-		opts.text = NULL;
-	}
-
-	if (opts.funcs) {
-		g_strfreev((char **)opts.funcs);
-		opts.funcs = NULL;
-	}
-
-	if (opts.files) {
-		g_strfreev((char **)opts.files);
-		opts.files = NULL;
-	}
-}
-
-static char *filename_arg_to_uri(const char * const arg)
-{
-	GFile *file = g_file_new_for_commandline_arg(arg);
-	char *uri = g_file_get_uri(file);
-	g_object_unref(file);
-
-	return uri;
+	g_clear_pointer(&opts.check, g_free);
+	g_clear_pointer(&opts.check_files, g_strfreev);
+	g_clear_pointer(&opts.text, g_free);
+	g_clear_pointer(&opts.funcs, g_strfreev);
+	g_clear_pointer(&opts.files, g_strfreev);
 }
 
 void opts_preinit(char **argv)
@@ -100,6 +74,10 @@ void opts_preinit(char **argv)
 			"check-file", 'C', 0, G_OPTION_ARG_STRING_ARRAY, &opts.check_files,
 			C_(PACKAGE " --help", "Read and verify checksums from the specified file"),
 			C_(PACKAGE " --help", "FILE|URI")
+		},
+		{
+			"no-detect", 'n', 0, G_OPTION_ARG_NONE, &opts.no_detect,
+			C_(PACKAGE " --help", "Do not automatically detect checksum files"), NULL
 		},
 		{
 			"function", 'f', 0, G_OPTION_ARG_STRING_ARRAY, &opts.funcs,
@@ -136,7 +114,7 @@ void opts_preinit(char **argv)
 	if (error) {
 		g_warning("%s", error->message);
 		g_clear_error(&error);
-		free_opts();
+		opts_free();
 		exit(EXIT_FAILURE);
 	}
 
@@ -146,16 +124,15 @@ void opts_preinit(char **argv)
 			snap_version = g_getenv("SNAP_VERSION");
 		printf("%s %s\n", PACKAGE_NAME, snap_version ? snap_version : VERSION);
 
-		free_opts();
+		opts_free();
 		exit(EXIT_SUCCESS);
 	}
-
 }
 
 void opts_postinit(void)
 {
 	if (opts.funcs)
-		hash_funcs_enable_strv(opts.funcs);
+		hash_funcs_enable_strv((const char **)opts.funcs);
 
 	if (opts.check && *opts.check)
 		gui_add_check(opts.check);
@@ -166,15 +143,22 @@ void opts_postinit(void)
 	if (opts.check_files) {
 		for (int i = 0; opts.check_files[i]; i++) {
 			GFile *file = g_file_new_for_commandline_arg(opts.check_files[i]);
-			ud_list = check_file_load(ud_list, file, messages);
+			enum hash_func_e hint_id = HASH_FUNC_INVALID;
+			check_file_type_match(file, &hint_id);
+			ud_list = check_file_load(ud_list, file, hint_id, messages);
 			g_object_unref(file);
 		}
 	}
 
 	if (opts.files) {
 		for (int i = 0; opts.files[i]; i++) {
-			struct uri_digest_s *ud = uri_digest_new(filename_arg_to_uri(opts.files[i]), NULL);
-			ud_list = g_slist_prepend(ud_list, ud);
+			GFile *file = g_file_new_for_commandline_arg(opts.files[i]);
+			enum hash_func_e hint_id = HASH_FUNC_INVALID;
+			if (!opts.no_detect && check_file_type_match(file, &hint_id))
+				ud_list = check_file_load(ud_list, file, hint_id, messages);
+			else
+				ud_list = g_slist_prepend(ud_list, uri_digest_new(g_file_get_uri(file), NULL));
+			g_object_unref(file);
 		}
 	}
 
@@ -194,5 +178,5 @@ void opts_postinit(void)
 		gui_update();
 	}
 
-	free_opts();
+	opts_free();
 }

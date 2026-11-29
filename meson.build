@@ -341,8 +341,17 @@ meson.add_dist_script(
     'rm -vf -- "${MESON_DIST_ROOT}"/flake.nix "${MESON_DIST_ROOT}"/flake.lock',
 )
 
-gnome.post_install(
-    glib_compile_schemas: enable_schemas,
-    gtk_update_icon_cache: enable_icons,
-    update_desktop_database: build_gtkhash,
-)
+if meson.version().version_compare('>=0.64')
+    gnome.post_install(
+        glib_compile_schemas: enable_schemas,
+        gtk_update_icon_cache: enable_icons,
+        update_desktop_database: build_gtkhash,
+        update_mime_database: build_gtkhash,
+    )
+else
+    gnome.post_install(
+        glib_compile_schemas: enable_schemas,
+        gtk_update_icon_cache: enable_icons,
+        update_desktop_database: build_gtkhash,
+    )
+endif
