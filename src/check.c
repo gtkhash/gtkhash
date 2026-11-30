@@ -357,7 +357,7 @@ static GSList *check_file_add_uri(GSList *ud_list, GFile *file, const char * con
 					g_string_append_uri_escaped(uri, segments[i], NULL, true);
 				}
 				g_strfreev(segments);
-				char *target_uri = g_string_free(uri, false);
+				char *target_uri = g_string_free(uri, false); // g_string_free_and_steal()
 				target = g_file_new_for_uri(target_uri);
 				g_free(target_uri);
 				g_free(dir_uri);
@@ -457,11 +457,12 @@ GSList *check_file_load(GSList *ud_list, GFile *file, const enum hash_func_e hin
 	return ud_list;
 }
 
-void check_file_save(const char * const filename)
+void check_file_save(GFile *file, GPtrArray *errors)
 {
-	g_assert(filename);
+	g_assert(file);
+	g_assert(errors);
 
-	GString *string = g_string_sized_new(1024);
+	GString *string = g_string_sized_new(4096);
 
 	for (enum hash_func_e i = 0; i < HASH_FUNCS_N; i++) {
 		if (!hash.funcs[i].enabled)
@@ -469,50 +470,48 @@ void check_file_save(const char * const filename)
 
 		switch (gui.view) {
 			case GUI_VIEW_FILE: {
-				const char *digest = gtk_entry_get_text(
-					gui.hash_widgets[i].entry_file);
-				if (!(digest && *digest))
+				const char *digest = gtk_entry_get_text(gui.hash_widgets[i].entry_file);
+				if (!*digest)
+					continue;
+
+				GFile *f = gtk_file_chooser_get_file(GTK_FILE_CHOOSER(gui.filechooserbutton));
+				if (!f)
+					continue;
+
+				char *basename = g_file_get_basename(f);
+				g_object_unref(f);
+				if (!basename)
 					continue;
 
 				const bool hmac_enabled = gtk_toggle_button_get_active(gui.togglebutton_hmac_file);
 
-				g_string_append_printf(string, "# %s\n",
+				g_string_append_printf(string, "# %s\n%s  %s\n",
 					(hmac_enabled && hash.funcs[i].hmac_supported) ?
-					hash.funcs[i].hmac_name : hash.funcs[i].name);
-
-				GFile *file = gtk_file_chooser_get_file(
-					GTK_FILE_CHOOSER(gui.filechooserbutton));
-				char *basename = g_file_get_basename(file);
-
-				g_string_append_printf(string, "%s  %s\n",
-					gtk_entry_get_text(gui.hash_widgets[i].entry_file),
-						basename);
+					hash.funcs[i].hmac_name : hash.funcs[i].name,
+					digest, basename);
 
 				g_free(basename);
-				g_object_unref(file);
-
 				break;
 			}
 			case GUI_VIEW_FILE_LIST: {
-				enum hash_func_e prev = HASH_FUNC_INVALID;
+				bool first = true;
 				GPtrArray *iters = list_get_store_iters();
 
 				for (unsigned int row = 0; row < iters->len; row++) {
 					char *digest = list_get_digest(g_ptr_array_index(iters, row), i);
-
-					if (digest && *digest) {
-						if (i != prev) {
-							g_string_append_printf(string, "# %s\n",
-								hash.funcs[i].name);
+					if (digest) {
+						if (first) {
+							g_string_append_printf(string, "# %s\n", hash.funcs[i].name);
+							first = false;
 						}
-						char *basename = list_get_basename(g_ptr_array_index(iters, row));
-						g_string_append_printf(string, "%s  %s\n",
-							digest, basename);
-						g_free(basename);
-					}
 
+						char *basename = list_get_basename(g_ptr_array_index(iters, row));
+						if (basename) {
+							g_string_append_printf(string, "%s  %s\n", digest, basename);
+							g_free(basename);
+						}
+					}
 					g_free(digest);
-					prev = i;
 				}
 
 				g_ptr_array_free(iters, true);
@@ -523,8 +522,16 @@ void check_file_save(const char * const filename)
 		}
 	}
 
-	char *data = g_string_free(string, false);
-	g_file_set_contents(filename, data, -1, NULL);
+	char *data = g_string_free(string, false); // g_string_free_and_steal()
+
+	GError *error = NULL;
+	if (!g_file_replace_contents(file, data, strlen(data), NULL, false,
+		G_FILE_CREATE_REPLACE_DESTINATION, NULL, NULL, &error))
+	{
+		gtkhash_hash_file_prefix_error(file, error);
+		g_ptr_array_add(errors, g_strdup(error->message));
+		g_clear_error(&error);
+	}
 
 	g_free(data);
 }

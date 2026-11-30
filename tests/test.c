@@ -520,7 +520,7 @@ static void test_opt_function_disable(void)
 		char **argv;
 
 		g_shell_parse_argv(args->str, &argc, &argv, NULL);
-		g_string_free(args, true);
+		g_string_free(args, true); // g_string_free_deep()
 
 		opts_preinit(argv);
 		g_strfreev(argv);
