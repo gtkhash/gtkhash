@@ -268,8 +268,7 @@ unsigned int gui_add_ud_list(GSList *ud_list, const enum gui_view_e view, GPtrAr
 	g_assert(ud_list || warnings);
 
 	if (!ud_list) {
-		for (unsigned int i = 0; warnings && (i < warnings->len); i++)
-			gui_show_message(g_ptr_array_index(warnings, i), GTK_MESSAGE_WARNING);
+		gui_show_messages(warnings, GTK_MESSAGE_WARNING);
 		return 0;
 	}
 
@@ -294,16 +293,15 @@ unsigned int gui_add_ud_list(GSList *ud_list, const enum gui_view_e view, GPtrAr
 		if (!GUI_VIEW_IS_VALID(view))
 			gui_set_view(GUI_VIEW_FILE_LIST);
 
-		for (GSList *tmp = ud_list; tmp; tmp = tmp->next) {
-			struct uri_digest_s *ud = tmp->data;
+		for (GSList *p = ud_list; p; p = p->next) {
+			struct uri_digest_s *ud = p->data;
 			list_append_row(ud->uri, ud->digest, NULL, NULL);
 			added_n++;
 		}
 		list_update();
 	}
 
-	for (unsigned int i = 0; warnings && (i < warnings->len); i++)
-		gui_show_message(g_ptr_array_index(warnings, i), GTK_MESSAGE_WARNING);
+	gui_show_messages(warnings, GTK_MESSAGE_WARNING);
 
 	return added_n;
 }
@@ -888,6 +886,15 @@ void gui_show_message(const char * const message, const GtkMessageType type)
 	gtk_box_reorder_child(GTK_BOX(gui.box_messages), GTK_WIDGET(infobar_new), 0);
 
 	gtk_info_bar_set_revealed(infobar_new, true);
+}
+
+void gui_show_messages(GPtrArray *messages, const GtkMessageType type)
+{
+	if (!messages)
+		return;
+
+	for (unsigned int i = 0; i < messages->len; i++)
+		gui_show_message(g_ptr_array_index(messages, i), type);
 }
 
 void gui_clear_messages(const GtkMessageType type)

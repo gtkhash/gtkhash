@@ -114,6 +114,7 @@ void gui_clear_all_digests(void);
 void gui_check_digests(void);
 void gui_set_state(enum gui_state_e state);
 void gui_show_message(const char *message, GtkMessageType type);
+void gui_show_messages(GPtrArray *messages, GtkMessageType type);
 void gui_clear_messages(GtkMessageType type);
 bool gui_is_maximised(void);
 void gui_start_hash(void);

@@ -109,13 +109,20 @@ static void on_action_save_as(void)
 		NULL));
 
 	gtk_file_chooser_set_select_multiple(chooser, false);
-	gtk_file_chooser_set_local_only(chooser, true); // TODO
+	gtk_file_chooser_set_local_only(chooser, false);
 	gtk_file_chooser_set_do_overwrite_confirmation(chooser, true);
 
 	if (gtk_dialog_run(GTK_DIALOG(chooser)) == GTK_RESPONSE_ACCEPT) {
-		char *filename = gtk_file_chooser_get_filename(chooser);
-		check_file_save(filename);
-		g_free(filename);
+		GFile *file = gtk_file_chooser_get_file(chooser);
+		if (file) {
+			GPtrArray *errors = g_ptr_array_new_with_free_func(g_free);
+
+			check_file_save(file, errors);
+			gui_show_messages(errors, GTK_MESSAGE_ERROR);
+
+			g_ptr_array_free(errors, true);
+			g_object_unref(file);
+		}
 	}
 
 	gtk_widget_destroy(GTK_WIDGET(chooser));
