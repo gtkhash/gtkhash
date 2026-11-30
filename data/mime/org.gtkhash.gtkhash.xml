@@ -2,7 +2,7 @@
 <mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
   <mime-type type="text/x-md5">
     <alias type="application/x-md5"/>
-    <comment>MD5 Checksum File</comment>
+    <comment>MD5 checksum file</comment>
     <glob pattern="*.md5"/>
     <glob pattern="*.md5sum"/>
     <glob pattern="MD5SUMS" case-sensitive="true"/>
@@ -12,7 +12,7 @@
   </mime-type>
   <mime-type type="text/x-sha1">
     <alias type="application/x-sha1"/>
-    <comment>SHA1 Checksum File</comment>
+    <comment>SHA1 checksum file</comment>
     <glob pattern="*.sha1"/>
     <glob pattern="*.sha1sum"/>
     <glob pattern="SHA1SUMS" case-sensitive="true"/>
@@ -22,7 +22,7 @@
   </mime-type>
   <mime-type type="text/x-sha256">
     <alias type="application/x-sha256"/>
-    <comment>SHA256 Checksum File</comment>
+    <comment>SHA256 checksum file</comment>
     <glob pattern="*.sha256"/>
     <glob pattern="*.sha256sum"/>
     <glob pattern="SHA256SUMS" case-sensitive="true"/>
@@ -32,7 +32,7 @@
   </mime-type>
   <mime-type type="text/x-sha512">
     <alias type="application/x-sha512"/>
-    <comment>SHA512 Checksum File</comment>
+    <comment>SHA512 checksum file</comment>
     <glob pattern="*.sha512"/>
     <glob pattern="*.sha512sum"/>
     <glob pattern="SHA512SUMS" case-sensitive="true"/>
@@ -42,7 +42,7 @@
   </mime-type>
   <mime-type type="text/x-blake2">
     <alias type="application/x-blake2"/>
-    <comment>BLAKE2 Checksum File</comment>
+    <comment>BLAKE2 checksum file</comment>
     <glob pattern="*.b2sum"/>
     <glob pattern="B2SUMS" case-sensitive="true"/>
     <glob pattern="b2sum.txt" case-sensitive="true"/>
@@ -50,7 +50,7 @@
   </mime-type>
   <mime-type type="text/x-blake3">
     <alias type="application/x-blake3"/>
-    <comment>BLAKE3 Checksum File</comment>
+    <comment>BLAKE3 checksum file</comment>
     <glob pattern="*.b3sum"/>
     <glob pattern="B3SUMS" case-sensitive="true"/>
     <glob pattern="b3sum.txt" case-sensitive="true"/>
@@ -58,7 +58,7 @@
   </mime-type>
   <mime-type type="text/x-sfv">
     <alias type="application/x-sfv"/>
-    <comment>SFV Checksum File</comment>
+    <comment>SFV checksum file</comment>
     <glob pattern="*.sfv"/>
   </mime-type>
 </mime-info>
