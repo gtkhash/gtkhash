@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: https://hosted.weblate.org/projects/gtkhash/translations/\n"
 "POT-Creation-Date: 2026-11-29 23:20+0100\n"
-"PO-Revision-Date: 2026-11-29 04:51+0000\n"
+"PO-Revision-Date: 2026-11-30 05:51+0000\n"
 "Last-Translator: Szia Tomi <sziatomi@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Hungarian <https://hosted.weblate.org/projects/gtkhash/translations/hu/>\n"
 "Language: hu\n"
@@ -120,7 +120,7 @@ msgstr "HMAC kulcs _megjelenítése"
 #: src/check.c:444
 #, c-format
 msgid "%s: No valid checksums found"
-msgstr ""
+msgstr "%s: Nem található érvényes ellenőrzőösszeg"
 
 #: src/check.c:447
 #, c-format
@@ -224,7 +224,7 @@ msgstr "FÁJL|URI"
 #: src/opts.c:80
 msgctxt " --help"
 msgid "Do not automatically detect checksum files"
-msgstr ""
+msgstr "Ne ismerje fel automatikusan az ellenőrzőösszeg-fájlokat"
 
 #: src/opts.c:84
 msgctxt " --help"
