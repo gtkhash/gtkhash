@@ -5,13 +5,14 @@
 # Pavel Borecki <pavel.borecki@gmail.com>, 2022, 2026.
 # Tristan Heaven <tristan@tristanheaven.net>, 2026.
 # Pavel Borecki <pavelbo@users.noreply.hosted.weblate.org>, 2026.
+# GoodMirek <goodmirek@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: gtkhash\n"
 "Report-Msgid-Bugs-To: https://hosted.weblate.org/projects/gtkhash/translations/\n"
 "POT-Creation-Date: 2026-11-29 23:20+0100\n"
-"PO-Revision-Date: 2026-11-16 13:59+0000\n"
-"Last-Translator: Pavel Borecki <pavelbo@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-11-30 16:51+0000\n"
+"Last-Translator: GoodMirek <goodmirek@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/gtkhash/translations/cs/>\n"
 "Language: cs\n"
 "MIME-Version: 1.0\n"
@@ -33,7 +34,7 @@ msgstr "Kalkulátor kontrolního součtu"
 #: data/metainfo/org.gtkhash.gtkhash.metainfo.xml.in.in:8
 #: src/extensions/nemo/module.c:72
 msgid "Compute and verify file checksums"
-msgstr ""
+msgstr "Spočítat a ověřit kontrolní součty"
 
 #: data/applications/org.gtkhash.gtkhash.desktop.in:5
 msgid "hash;checksum;digest;verify;md5;sha1;sha256;sha512;sha3;blake2;crc32;sfv;"
@@ -58,11 +59,11 @@ msgstr "Zobrazovat kontrolní součty ve vlastnostech souborů"
 
 #: data/metainfo/org.gtkhash.gtkhash.metainfo.xml.in.in:10
 msgid "GtkHash is a desktop utility for computing and verifying file checksums."
-msgstr ""
+msgstr "GtkHash je desktopový nástroj pro počítání a ověřování kontrolních součtů u souborů."
 
 #: data/metainfo/org.gtkhash.gtkhash.metainfo.xml.in.in:11
 msgid "Most well-known hash functions are supported, including MD5, SHA1, SHA256, SHA512, SHA3 and BLAKE2."
-msgstr ""
+msgstr "Jsou podporovány nejznámější hashovací funkce, včetně MD5, SHA1, SHA256, SHA512, SHA3 a BLAKE2."
 
 #: data/metainfo/org.gtkhash.nautilus.metainfo.xml.in.in:7
 msgid "GtkHash for Nautilus"
@@ -78,7 +79,7 @@ msgstr "GtkHash pro Thunar"
 
 #: src/callbacks.c:52
 msgid "Open Checksum File"
-msgstr ""
+msgstr "Otevřít soubor s kontrolními součty"
 
 #: src/callbacks.c:53 src/callbacks.c:107 src/callbacks.c:198
 msgid "_Cancel"
@@ -90,7 +91,7 @@ msgstr "_Otevřít"
 
 #: src/callbacks.c:63
 msgid "Checksum Files (*.sha256, *.sfv, …)"
-msgstr ""
+msgstr "Soubory s kontrolními součty (*.sha256, *.sfv, ...)"
 
 #: src/callbacks.c:68
 msgid "All Files"
@@ -98,7 +99,7 @@ msgstr "Všechny soubory"
 
 #: src/callbacks.c:106
 msgid "Save Checksum File"
-msgstr ""
+msgstr "Uložit soubor s kontrolními součty"
 
 #: src/callbacks.c:108
 msgid "_Save"
@@ -123,7 +124,7 @@ msgstr "_Zobrazit HMAC klíč"
 #: src/check.c:444
 #, c-format
 msgid "%s: No valid checksums found"
-msgstr ""
+msgstr "%s: Nenalezeny žádné platné kontrolní součty"
 
 #: src/check.c:447
 #, c-format
@@ -135,11 +136,11 @@ msgstr[2] "%s: ignorováno %lu neplatných řádků"
 
 #: src/extensions/common/ui/properties.ui:12 src/ui/window.ui:127
 msgid "_Copy"
-msgstr ""
+msgstr "Kopírovat"
 
 #: src/extensions/common/ui/properties.ui:27
 msgid "Show _disabled hash functions"
-msgstr ""
+msgstr "Zobrazit vypnuté hašovací funkce"
 
 #: src/extensions/common/ui/properties.ui:84
 msgid "Hash Function"
@@ -156,7 +157,7 @@ msgstr "Kontrola:"
 #: src/extensions/common/ui/properties.ui:152 src/ui/window.ui:415
 #: src/ui/window.ui:434
 msgid "Paste checksum"
-msgstr ""
+msgstr "Vložit kontrolní součet"
 
 #: src/extensions/common/ui/properties.ui:181 src/ui/window.ui:451
 #: src/ui/window.ui:476
@@ -183,27 +184,27 @@ msgstr "Neznámá funkce pro vytváření otisku „%s“"
 #: src/list.c:209
 #, c-format
 msgid "All (%u)"
-msgstr ""
+msgstr "Vše (%u)"
 
 #: src/list.c:213
 #, c-format
 msgid "Pending (%u)"
-msgstr ""
+msgstr "Čeká (%u)"
 
 #: src/list.c:217
 #, c-format
 msgid "Match (%u)"
-msgstr ""
+msgstr "Shoda (%u)"
 
 #: src/list.c:221
 #, c-format
 msgid "Mismatch (%u)"
-msgstr ""
+msgstr "Neshoda (%u)"
 
 #: src/list.c:225
 #, c-format
 msgid "Error (%u)"
-msgstr ""
+msgstr "Chyba (%u)"
 
 #: src/opts.c:70
 msgctxt " --help"
@@ -218,7 +219,7 @@ msgstr "DIGEST"
 #: src/opts.c:75
 msgctxt " --help"
 msgid "Read and verify checksums from the specified file"
-msgstr ""
+msgstr "Přečíst a ověřit kontrolní součty ze zadaného souboru"
 
 #: src/opts.c:76
 msgctxt " --help"
@@ -228,7 +229,7 @@ msgstr "FILE|URI"
 #: src/opts.c:80
 msgctxt " --help"
 msgid "Do not automatically detect checksum files"
-msgstr ""
+msgstr "Nedetekovat automaticky soubory s kontrolními součty"
 
 #: src/opts.c:84
 msgctxt " --help"
@@ -278,17 +279,17 @@ msgstr "Odeb_rat"
 
 #: src/ui/window.ui:97
 msgid "Clear"
-msgstr ""
+msgstr "Vymazat"
 
 #: src/ui/window.ui:148
 msgctxt "menu"
 msgid "_Open Checksum File…"
-msgstr ""
+msgstr "Otevřít soubor s kontrolními součty …"
 
 #: src/ui/window.ui:153
 msgctxt "menu"
 msgid "_Save Checksum File…"
-msgstr ""
+msgstr "Uložit soubor s kontrolními součty …"
 
 #: src/ui/window.ui:160
 msgid "_Preferences"
@@ -336,7 +337,7 @@ msgstr "MAC funkce"
 
 #: src/ui/window.ui:990
 msgid "Output Format:"
-msgstr ""
+msgstr "Výstupní formát:"
 
 #: src/util/util.c:38
 #, c-format
