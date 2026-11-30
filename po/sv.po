@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: gtkhash\n"
 "Report-Msgid-Bugs-To: https://hosted.weblate.org/projects/gtkhash/translations/\n"
 "POT-Creation-Date: 2026-11-29 23:20+0100\n"
-"PO-Revision-Date: 2026-11-29 01:51+0000\n"
+"PO-Revision-Date: 2026-11-30 05:51+0000\n"
 "Last-Translator: bittin1ddc447d824349b2 <bittin1ddc447d824349b2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/gtkhash/translations/sv/>\n"
 "Language: sv\n"
@@ -121,7 +121,7 @@ msgstr "_Visa HMAC-nyckel"
 #: src/check.c:444
 #, c-format
 msgid "%s: No valid checksums found"
-msgstr ""
+msgstr "%s Inga giltiga kontrollsummor hittades"
 
 #: src/check.c:447
 #, c-format
@@ -225,7 +225,7 @@ msgstr "FIL|URI"
 #: src/opts.c:80
 msgctxt " --help"
 msgid "Do not automatically detect checksum files"
-msgstr ""
+msgstr "Identifiera inte kontrollsummefiler automatiskt"
 
 #: src/opts.c:84
 msgctxt " --help"
