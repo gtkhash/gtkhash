@@ -1,41 +1,44 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <component type="desktop-application">
   <id>org.gtkhash.gtkhash</id>
-  <launchable type="desktop-id">org.gtkhash.gtkhash.desktop</launchable>
-  <metadata_license>CC0-1.0</metadata_license>
-  <project_license>GPL-2.0+</project_license>
   <name translate="no">GtkHash</name>
   <summary>Compute and verify file checksums</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-2.0+</project_license>
   <description>
     <p>GtkHash is a desktop utility for computing and verifying file checksums.</p>
     <p>Most well-known hash functions are supported, including MD5, SHA1, SHA256, SHA512, SHA3 and BLAKE2.</p>
   </description>
-  <screenshots>
-    <screenshot type="default" environment="gnome">
-      <image>https://raw.githubusercontent.com/gtkhash/gtkhash/v@VERSION@/screenshots/gtkhash-screenshot-light.png</image>
-    </screenshot>
-    <screenshot environment="gnome:dark">
-      <image>https://raw.githubusercontent.com/gtkhash/gtkhash/v@VERSION@/screenshots/gtkhash-screenshot-dark.png</image>
-    </screenshot>
-    <screenshot environment="gnome">
-      <image>https://raw.githubusercontent.com/gtkhash/gtkhash/v@VERSION@/screenshots/gtkhash-file-list.png</image>
-    </screenshot>
-  </screenshots>
-  <provides>
-    <binary>gtkhash</binary>
-  </provides>
-  <url type="homepage">https://github.com/gtkhash/gtkhash</url>
-  <url type="bugtracker">https://github.com/gtkhash/gtkhash/issues</url>
-  <url type="translate">https://hosted.weblate.org/engage/gtkhash/</url>
-  <url type="vcs-browser">https://github.com/gtkhash/gtkhash</url>
   <developer_name translate="no">Tristan Heaven</developer_name>
-  <update_contact>tristan@tristanheaven.net</update_contact>
-  <translation type="gettext">gtkhash</translation>
-  <content_rating type="oars-1.1"/>
   <supports>
     <control>keyboard</control>
     <control>pointing</control>
     <control>touch</control>
     <internet>offline-only</internet>
   </supports>
+  <launchable type="desktop-id">org.gtkhash.gtkhash.desktop</launchable>
+  <url type="homepage">https://github.com/gtkhash/gtkhash</url>
+  <url type="bugtracker">https://github.com/gtkhash/gtkhash/issues</url>
+  <url type="translate">https://hosted.weblate.org/engage/gtkhash/</url>
+  <url type="vcs-browser">https://github.com/gtkhash/gtkhash</url>
+  <provides>
+    <binary>gtkhash</binary>
+  </provides>
+  <translation type="gettext">gtkhash</translation>
+  <screenshots>
+    <screenshot type="default" environment="gnome">
+      <image type="source">https://raw.githubusercontent.com/gtkhash/gtkhash/v@VERSION@/screenshots/gtkhash-screenshot-light.png</image>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image type="source">https://raw.githubusercontent.com/gtkhash/gtkhash/v@VERSION@/screenshots/gtkhash-screenshot-dark.png</image>
+    </screenshot>
+    <screenshot environment="gnome">
+      <image type="source">https://raw.githubusercontent.com/gtkhash/gtkhash/v@VERSION@/screenshots/gtkhash-file-list.png</image>
+    </screenshot>
+  </screenshots>
+  <branding>
+    <color type="primary" scheme_preference="light">#79d8a8</color>
+    <color type="primary" scheme_preference="dark">#266454</color>
+  </branding>
+  <content_rating type="oars-1.1"/>
 </component>
