@@ -1,7 +1,7 @@
 project(
     'gtkhash',
     'c',
-    version: '1.5',
+    version: '2.0',
     meson_version: '>=0.61',  # Ubuntu 22.04 LTS
     license: 'GPL-2.0-or-later',
     default_options: [

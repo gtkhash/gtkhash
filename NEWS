@@ -1,3 +1,39 @@
+Version 2.0
+-----------
+Released: 2026-12-01
+
+Features:
+  * Added file list filter buttons, search, and overall result (#160)
+  * Added UI header bar buttons, replacing the menu bar and toolbar
+  * Added UI for displaying file errors/warnings
+  * Added checksum file detection for command-line arguments
+  * Added support for reading checksum files from drag-and-drop (#97)
+  * Added MIME info for common checksum files (#11)
+  * Added support for hashing device files, e.g. /dev/cdrom (#106)
+  * Added a new Nautilus extension, compatible with libnautilus-extension-4 (#139)
+  * Added invalid character filtering for pasted checksums
+  * Added BLAKE3 using libblake3 (#84)
+  * Added XXH32, XXH3 and XXH128 using libxxhash (#87)
+  * Added STREEBOG256 and STREEBOG512 (#178)
+  * Added SM3
+
+Bug fixes:
+  * Fixed several checksum file parsing issues (#170, #171, #172)
+  * Fixed UI performance issues when working with a large number of files
+  * Fixed crash when viewing file properties with all hash functions disabled
+  * Fixed missing application icon in KDE (#179)
+
+Misc:
+  * Added the ability to enter checksums during file hashing (#202)
+  * Changed file manager extensions to display enabled hash functions first (#149)
+  * Renamed GOST to GOST94 to avoid confusion with STREEBOG (newer GOST standard)
+  * Replaced TIGER192 with the more common TIGER variant
+  * Removed support for the deprecated Linux kernel crypto API
+  * Removed MD6, CRC32C, RIPEMD128, RIPEMD256 and RIPEMD320
+  * Fixed building with Mbed TLS 3 (#163)
+  * Fixed building with Nettle 4 (#196)
+  * Fully replaced the Autotools build system with Meson
+
 Version 1.5
 -----------
 Released: 2022-09-21
