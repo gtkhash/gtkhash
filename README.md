@@ -2,7 +2,6 @@
 [![Flake Status](https://github.com/gtkhash/gtkhash/actions/workflows/flake.yml/badge.svg)](https://github.com/gtkhash/gtkhash/actions/workflows/flake.yml)
 [![Test Coverage](https://codecov.io/gh/gtkhash/gtkhash/branch/master/graph/badge.svg)](https://app.codecov.io/gh/gtkhash/gtkhash)
 [![Translations](https://hosted.weblate.org/widgets/gtkhash/-/svg-badge.svg)](https://hosted.weblate.org/engage/gtkhash/)
-[![Snap Status](https://snapcraft.io/gtkhash/badge.svg)](https://snapcraft.io/gtkhash/builds)
 
 GtkHash
 =======
@@ -16,20 +15,36 @@ Most well-known hash functions are supported, including MD5, SHA1, SHA256, SHA51
 
 Features
 --------
-* Support for verifying checksum files from sfv, sha256sum, etc.
-* Keyed hashing (HMAC)
-* Parallel/multi-threaded hash calculation
+* Checksum file verification (sha256sum, sfv)
+* Multi-threaded hashing
 * Remote file access using GIO/GVfs
 * File manager integration
-* Small and fast
+* Drag-and-drop support
+* Device file hashing (e.g. /dev/cdrom)
+* Keyed hash functions (HMAC)
 
-Dependencies
-------------
-Required:
+File Manager Extensions
+-----------------------
+The file manager extensions add a Checksums tab to the file properties dialog in:
+* Cinnamon - Nemo
+* GNOME - Files/Nautilus (basic features only)
+* MATE - Caja
+* Xfce - Thunar
+
+Install
+-------
+<a href="https://flathub.org/en/apps/org.gtkhash.gtkhash"><img src="https://flathub.org/api/badge?svg" alt="Flathub" height="50"/></a>
+<a href="https://snapcraft.io/gtkhash"><img src="https://snapcraft.io/en/dark/install.svg" alt="Snap Store" height="50"/></a>
+
+[![Packages](https://repology.org/badge/vertical-allrepos/gtkhash.svg?exclude_unsupported=1&columns=2)](https://repology.org/project/gtkhash/versions)]
+
+Building from Source
+--------------------
+Dependencies:
 * GTK 3 (>= 3.24)
 * GLib (>= 2.68)
 
-Optional:
+Optional dependencies:
 * Libgcrypt (default)
 * libb2 (default)
 * libblake3 (default)
@@ -39,8 +54,6 @@ Optional:
 * OpenSSL
 * Mbed TLS
 
-Building from Source
---------------------
 To compile and run using meson:
 ```
 meson setup _build
@@ -49,19 +62,9 @@ meson devenv -C _build src/gtkhash
 ```
 See `meson configure _build` for the full list of build options.
 
-File Manager Extensions
------------------------
-The file manager extensions add Checksums to file properties in:
-* Caja (MATE)
-* Nautilus/Files (GNOME)
-* Nemo (Cinnamon)
-* Thunar (Xfce)
-
-Note: The Nautilus/Files extension only has basic features due to API limitations.
-
 Translations
 ------------
-![Translation Details](https://hosted.weblate.org/widgets/gtkhash/-/multi-auto.svg)
+![Translation Status](https://hosted.weblate.org/widget/gtkhash/multi-auto.svg)
 
 If you would like to contribute a translation, the easiest way is by using
 Weblate:
