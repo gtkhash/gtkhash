@@ -119,5 +119,6 @@ void gui_clear_messages(GtkMessageType type);
 bool gui_is_maximised(void);
 void gui_start_hash(void);
 void gui_stop_hash(void);
+void gui_add_file_chooser_filters(GtkFileChooser *chooser);
 
 #endif

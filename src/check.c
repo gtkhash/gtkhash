@@ -525,8 +525,8 @@ void check_file_save(GFile *file, GPtrArray *errors)
 	char *data = g_string_free(string, false); // g_string_free_and_steal()
 
 	GError *error = NULL;
-	if (!g_file_replace_contents(file, data, strlen(data), NULL, false,
-		G_FILE_CREATE_REPLACE_DESTINATION, NULL, NULL, &error))
+	if (!g_file_replace_contents(file, data, strlen(data), NULL, false, G_FILE_CREATE_NONE,
+		NULL, NULL, &error))
 	{
 		gtkhash_hash_file_prefix_error(file, error);
 		g_ptr_array_add(errors, g_strdup(error->message));
@@ -534,31 +534,6 @@ void check_file_save(GFile *file, GPtrArray *errors)
 	}
 
 	g_free(data);
-}
-
-static gboolean check_file_filter_func(const GtkFileFilterInfo *info, G_GNUC_UNUSED void *data)
-{
-	if (!info || !info->uri)
-		return false;
-
-	GFile *file = g_file_new_for_uri(info->uri);
-	const bool match = check_file_type_match(file, NULL);
-	g_object_unref(file);
-
-	return match;
-}
-
-void check_file_add_filters(GtkFileFilter *filter)
-{
-	gtk_file_filter_add_mime_type(filter, "text/x-md5");
-	gtk_file_filter_add_mime_type(filter, "text/x-sha1");
-	gtk_file_filter_add_mime_type(filter, "text/x-sha256");
-	gtk_file_filter_add_mime_type(filter, "text/x-sha512");
-	gtk_file_filter_add_mime_type(filter, "text/x-blake2");
-	gtk_file_filter_add_mime_type(filter, "text/x-blake3");
-	gtk_file_filter_add_mime_type(filter, "text/x-sfv");
-
-	gtk_file_filter_add_custom(filter, GTK_FILE_FILTER_URI, check_file_filter_func, NULL, NULL);
 }
 
 void check_init(void)

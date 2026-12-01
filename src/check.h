@@ -21,7 +21,7 @@
 #define GTKHASH_CHECK_H
 
 #include <stdbool.h>
-#include <gtk/gtk.h>
+#include <glib.h>
 
 #include "hash/hash-func.h"
 
@@ -40,7 +40,6 @@ bool check_file_type_match(GFile *file, enum hash_func_e *hint_id);
 GSList *check_file_load(GSList *ud_list, GFile *file, const enum hash_func_e hint_id,
 	GPtrArray *warnings);
 void check_file_save(GFile *file, GPtrArray *errors);
-void check_file_add_filters(GtkFileFilter *filter);
 void check_init(void);
 void check_deinit(void);
 
