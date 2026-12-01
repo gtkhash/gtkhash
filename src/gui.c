@@ -31,6 +31,7 @@
 
 #include "gui.h"
 #include "callbacks.h"
+#include "check.h"
 #include "hash.h"
 #include "list.h"
 #include "prefs.h"
@@ -958,4 +959,38 @@ void gui_stop_hash(void)
 
 	gtk_widget_set_sensitive(GTK_WIDGET(gui.button_stop), false);
 	hash_file_stop();
+}
+
+static gboolean gui_file_filter_func(const GtkFileFilterInfo *info, G_GNUC_UNUSED void *data)
+{
+	if (!info || !info->uri)
+		return false;
+
+	GFile *file = g_file_new_for_uri(info->uri);
+	const bool match = check_file_type_match(file, NULL);
+	g_object_unref(file);
+
+	return match;
+}
+
+void gui_add_file_chooser_filters(GtkFileChooser *chooser)
+{
+	GtkFileFilter *filter = NULL;
+
+	filter = gtk_file_filter_new();
+	gtk_file_filter_set_name(filter, _("Checksum Files (*.sha256, *.sfv, …)"));
+	gtk_file_filter_add_mime_type(filter, "text/x-md5");
+	gtk_file_filter_add_mime_type(filter, "text/x-sha1");
+	gtk_file_filter_add_mime_type(filter, "text/x-sha256");
+	gtk_file_filter_add_mime_type(filter, "text/x-sha512");
+	gtk_file_filter_add_mime_type(filter, "text/x-blake2");
+	gtk_file_filter_add_mime_type(filter, "text/x-blake3");
+	gtk_file_filter_add_mime_type(filter, "text/x-sfv");
+	gtk_file_filter_add_custom(filter, GTK_FILE_FILTER_URI, gui_file_filter_func, NULL, NULL);
+	gtk_file_chooser_add_filter(chooser, filter); // Takes ownership
+
+	filter = gtk_file_filter_new();
+	gtk_file_filter_set_name(filter, _("All Files"));
+	gtk_file_filter_add_pattern(filter, "*");
+	gtk_file_chooser_add_filter(chooser, filter); // Takes ownership
 }

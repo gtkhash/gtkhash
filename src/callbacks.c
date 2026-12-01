@@ -57,17 +57,7 @@ static void on_action_open(void)
 	gtk_file_chooser_set_select_multiple(chooser, true);
 	gtk_file_chooser_set_local_only(chooser, false);
 
-	GtkFileFilter *filter = NULL;
-
-	filter = gtk_file_filter_new();
-	gtk_file_filter_set_name(filter, _("Checksum Files (*.sha256, *.sfv, …)"));
-	check_file_add_filters(filter);
-	gtk_file_chooser_add_filter(chooser, filter);
-
-	filter = gtk_file_filter_new();
-	gtk_file_filter_set_name(filter, _("All Files"));
-	gtk_file_filter_add_pattern(filter, "*");
-	gtk_file_chooser_add_filter(chooser, filter);
+	gui_add_file_chooser_filters(chooser);
 
 	if (gtk_dialog_run(GTK_DIALOG(chooser)) == GTK_RESPONSE_ACCEPT) {
 		GSList *files = gtk_file_chooser_get_files(chooser);
@@ -102,17 +92,16 @@ static void on_action_open(void)
 
 static void on_action_save_as(void)
 {
-	GtkFileChooser *chooser = GTK_FILE_CHOOSER(gtk_file_chooser_dialog_new(
+	GtkFileChooser *chooser = GTK_FILE_CHOOSER(gtk_file_chooser_native_new(
 		_("Save Checksum File"), gui.window, GTK_FILE_CHOOSER_ACTION_SAVE,
-		_("_Cancel"), GTK_RESPONSE_CANCEL,
-		_("_Save"), GTK_RESPONSE_ACCEPT,
-		NULL));
+		_("_Save"), _("_Cancel")));
 
-	gtk_file_chooser_set_select_multiple(chooser, false);
 	gtk_file_chooser_set_local_only(chooser, false);
 	gtk_file_chooser_set_do_overwrite_confirmation(chooser, true);
 
-	if (gtk_dialog_run(GTK_DIALOG(chooser)) == GTK_RESPONSE_ACCEPT) {
+	gui_add_file_chooser_filters(chooser);
+
+	if (gtk_native_dialog_run(GTK_NATIVE_DIALOG(chooser)) == GTK_RESPONSE_ACCEPT) {
 		GFile *file = gtk_file_chooser_get_file(chooser);
 		if (file) {
 			GPtrArray *errors = g_ptr_array_new_with_free_func(g_free);
@@ -125,7 +114,7 @@ static void on_action_save_as(void)
 		}
 	}
 
-	gtk_widget_destroy(GTK_WIDGET(chooser));
+	g_object_unref(chooser);
 }
 
 static void on_action_prefs(void)
