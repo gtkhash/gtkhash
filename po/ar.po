@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gtkhash\n"
 "Report-Msgid-Bugs-To: https://hosted.weblate.org/projects/gtkhash/translations/\n"
-"POT-Creation-Date: 2026-11-30 23:40+0000\n"
+"POT-Creation-Date: 2026-12-01 19:44+0100\n"
 "PO-Revision-Date: 2026-11-04 17:52+0000\n"
 "Last-Translator: Tristan Heaven <tristan@tristanheaven.net>\n"
 "Language-Team: Arabic <https://hosted.weblate.org/projects/gtkhash/translations/ar/>\n"
@@ -30,7 +30,7 @@ msgid "Checksum Calculator"
 msgstr "حاسبة التَثَبتُ من رقم التحقق"
 
 #: data/applications/org.gtkhash.gtkhash.desktop.in:4
-#: data/metainfo/org.gtkhash.gtkhash.metainfo.xml.in.in:8
+#: data/metainfo/org.gtkhash.gtkhash.metainfo.xml.in.in:5
 #: src/extensions/nemo/module.c:72
 msgid "Compute and verify file checksums"
 msgstr ""
@@ -45,34 +45,34 @@ msgstr ""
 msgid "Checksums"
 msgstr "أرقام التحقق"
 
-#: data/metainfo/org.gtkhash.caja.metainfo.xml.in.in:7
+#: data/metainfo/org.gtkhash.caja.metainfo.xml.in.in:4
 msgid "GtkHash for Caja"
 msgstr ""
 
-#: data/metainfo/org.gtkhash.caja.metainfo.xml.in.in:8
-#: data/metainfo/org.gtkhash.nautilus.metainfo.xml.in.in:8
-#: data/metainfo/org.gtkhash.nemo.metainfo.xml.in.in:9
-#: data/metainfo/org.gtkhash.thunar.metainfo.xml.in.in:8
+#: data/metainfo/org.gtkhash.caja.metainfo.xml.in.in:5
+#: data/metainfo/org.gtkhash.nautilus.metainfo.xml.in.in:5
+#: data/metainfo/org.gtkhash.nemo.metainfo.xml.in.in:5
+#: data/metainfo/org.gtkhash.thunar.metainfo.xml.in.in:5
 msgid "Show checksums in file properties"
 msgstr ""
 
-#: data/metainfo/org.gtkhash.gtkhash.metainfo.xml.in.in:10
+#: data/metainfo/org.gtkhash.gtkhash.metainfo.xml.in.in:9
 msgid "GtkHash is a desktop utility for computing and verifying file checksums."
 msgstr ""
 
-#: data/metainfo/org.gtkhash.gtkhash.metainfo.xml.in.in:11
+#: data/metainfo/org.gtkhash.gtkhash.metainfo.xml.in.in:10
 msgid "Most well-known hash functions are supported, including MD5, SHA1, SHA256, SHA512, SHA3 and BLAKE2."
 msgstr ""
 
-#: data/metainfo/org.gtkhash.nautilus.metainfo.xml.in.in:7
+#: data/metainfo/org.gtkhash.nautilus.metainfo.xml.in.in:4
 msgid "GtkHash for Nautilus"
 msgstr ""
 
-#: data/metainfo/org.gtkhash.nemo.metainfo.xml.in.in:8
+#: data/metainfo/org.gtkhash.nemo.metainfo.xml.in.in:4
 msgid "GtkHash for Nemo"
 msgstr ""
 
-#: data/metainfo/org.gtkhash.thunar.metainfo.xml.in.in:7
+#: data/metainfo/org.gtkhash.thunar.metainfo.xml.in.in:4
 msgid "GtkHash for Thunar"
 msgstr ""
 
