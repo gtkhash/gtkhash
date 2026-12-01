@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: https://hosted.weblate.org/projects/gtkhash/translations/\n"
-"POT-Creation-Date: 2026-11-29 23:20+0100\n"
+"POT-Creation-Date: 2026-11-30 23:40+0000\n"
 "PO-Revision-Date: 2026-11-04 17:52+0000\n"
 "Last-Translator: Tristan Heaven <tristan@tristanheaven.net>\n"
 "Language-Team: Greek <https://hosted.weblate.org/projects/gtkhash/translations/el/>\n"
@@ -80,11 +80,11 @@ msgstr ""
 msgid "Open Checksum File"
 msgstr ""
 
-#: src/callbacks.c:53 src/callbacks.c:107 src/callbacks.c:198
+#: src/callbacks.c:53 src/callbacks.c:107 src/callbacks.c:205
 msgid "_Cancel"
 msgstr "_Άκυρο"
 
-#: src/callbacks.c:54 src/callbacks.c:199
+#: src/callbacks.c:54 src/callbacks.c:206
 msgid "_Open"
 msgstr "_Άνοιγμα"
 
@@ -104,17 +104,17 @@ msgstr ""
 msgid "_Save"
 msgstr "_Αποθήκευση"
 
-#: src/callbacks.c:171
+#: src/callbacks.c:178
 msgid "translator-credits"
 msgstr ""
 "Γιώργος Κωστόπουλος <giorgosk67@gmail.com>\n"
 "Βαγγέλης Σκαρμούτσος <skarmoutsosv@gmail.com> 2024"
 
-#: src/callbacks.c:197
+#: src/callbacks.c:204
 msgid "Select Files"
 msgstr "Επιλογή αρχείων"
 
-#: src/callbacks.c:476 src/extensions/common/properties.c:239
+#: src/callbacks.c:483 src/extensions/common/properties.c:239
 msgid "_Show HMAC Key"
 msgstr "Εμφάνιση κλειδιού HMAC"
 
@@ -168,7 +168,7 @@ msgstr ""
 msgid "_Hash"
 msgstr ""
 
-#: src/gui.c:318
+#: src/gui.c:316
 msgid "Discarding invalid characters from digest"
 msgstr ""
 

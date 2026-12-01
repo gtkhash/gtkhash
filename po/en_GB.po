@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gtkhash\n"
 "Report-Msgid-Bugs-To: https://hosted.weblate.org/projects/gtkhash/translations/\n"
-"POT-Creation-Date: 2026-11-29 23:20+0100\n"
+"POT-Creation-Date: 2026-11-30 23:40+0000\n"
 "PO-Revision-Date: 2026-11-29 22:23+0000\n"
 "Last-Translator: Tristan Heaven <tristan@tristanheaven.net>\n"
 "Language-Team: English (United Kingdom) <https://hosted.weblate.org/projects/gtkhash/translations/en_GB/>\n"
@@ -79,11 +79,11 @@ msgstr "GtkHash for Thunar"
 msgid "Open Checksum File"
 msgstr "Open Checksum File"
 
-#: src/callbacks.c:53 src/callbacks.c:107 src/callbacks.c:198
+#: src/callbacks.c:53 src/callbacks.c:107 src/callbacks.c:205
 msgid "_Cancel"
 msgstr "_Cancel"
 
-#: src/callbacks.c:54 src/callbacks.c:199
+#: src/callbacks.c:54 src/callbacks.c:206
 msgid "_Open"
 msgstr "_Open"
 
@@ -103,7 +103,7 @@ msgstr "Save Checksum File"
 msgid "_Save"
 msgstr "_Save"
 
-#: src/callbacks.c:171
+#: src/callbacks.c:178
 msgid "translator-credits"
 msgstr ""
 "Abhishek https://launchpad.net/~ar.abhishek\n"
@@ -111,11 +111,11 @@ msgstr ""
 "Stefan Pynappels https://launchpad.net/~stefan-pynappels\n"
 "Tristan Heaven"
 
-#: src/callbacks.c:197
+#: src/callbacks.c:204
 msgid "Select Files"
 msgstr "Select Files"
 
-#: src/callbacks.c:476 src/extensions/common/properties.c:239
+#: src/callbacks.c:483 src/extensions/common/properties.c:239
 msgid "_Show HMAC Key"
 msgstr "_Show HMAC Key"
 
@@ -169,7 +169,7 @@ msgstr "_Stop"
 msgid "_Hash"
 msgstr "_Hash"
 
-#: src/gui.c:318
+#: src/gui.c:316
 msgid "Discarding invalid characters from digest"
 msgstr "Discarding invalid characters from digest"
 
