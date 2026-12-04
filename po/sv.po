@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gtkhash\n"
 "Report-Msgid-Bugs-To: https://hosted.weblate.org/projects/gtkhash/translations/\n"
-"POT-Creation-Date: 2026-12-01 19:44+0100\n"
+"POT-Creation-Date: 2026-12-04 19:46+0100\n"
 "PO-Revision-Date: 2026-11-30 05:51+0000\n"
 "Last-Translator: bittin1ddc447d824349b2 <bittin1ddc447d824349b2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/gtkhash/translations/sv/>\n"
@@ -80,41 +80,33 @@ msgstr "GtkHash för Thunar"
 msgid "Open Checksum File"
 msgstr "Öppna kontrollsummafil"
 
-#: src/callbacks.c:53 src/callbacks.c:107 src/callbacks.c:205
+#: src/callbacks.c:53 src/callbacks.c:97 src/callbacks.c:194
 msgid "_Cancel"
 msgstr "A_vbryt"
 
-#: src/callbacks.c:54 src/callbacks.c:206
+#: src/callbacks.c:54 src/callbacks.c:195
 msgid "_Open"
 msgstr "Ö_ppna"
 
-#: src/callbacks.c:63
-msgid "Checksum Files (*.sha256, *.sfv, …)"
-msgstr "Kontrollsummefiler (*.sha256, *.sfv, …)"
-
-#: src/callbacks.c:68
-msgid "All Files"
-msgstr "Alla filer"
-
-#: src/callbacks.c:106
+#: src/callbacks.c:96
 msgid "Save Checksum File"
 msgstr "Spara kontrollsummefil"
 
-#: src/callbacks.c:108
+#: src/callbacks.c:97
 msgid "_Save"
 msgstr "_Spara"
 
-#: src/callbacks.c:178
+#: src/callbacks.c:167
 msgid "translator-credits"
 msgstr ""
 "Mattias Ohlsson https://launchpad.net/~mattias-oh\n"
 "Anders Jonsson <anders.jonsson@norsjovallen.se>"
 
-#: src/callbacks.c:204
+#: src/callbacks.c:193
 msgid "Select Files"
 msgstr "Välj filer"
 
-#: src/callbacks.c:483 src/extensions/common/properties.c:239
+#: src/callbacks.c:472 src/extensions/common/properties.c:239
 msgid "_Show HMAC Key"
 msgstr "_Visa HMAC-nyckel"
 
@@ -168,9 +160,17 @@ msgstr "_Stoppa"
 msgid "_Hash"
 msgstr "_Hash"
 
-#: src/gui.c:316
+#: src/gui.c:317
 msgid "Discarding invalid characters from digest"
 msgstr "Tar bort ogiltiga tecken från sammanfattningen"
+
+#: src/gui.c:981
+msgid "Checksum Files (*.sha256, *.sfv, …)"
+msgstr "Kontrollsummefiler (*.sha256, *.sfv, …)"
+
+#: src/gui.c:993
+msgid "All Files"
+msgstr "Alla filer"
 
 #: src/hash.c:259
 #, c-format

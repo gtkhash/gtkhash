@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gtkhash\n"
 "Report-Msgid-Bugs-To: https://hosted.weblate.org/projects/gtkhash/translations/\n"
-"POT-Creation-Date: 2026-12-01 19:44+0100\n"
+"POT-Creation-Date: 2026-12-04 19:46+0100\n"
 "PO-Revision-Date: 2026-11-04 17:52+0000\n"
 "Last-Translator: Tristan Heaven <tristan@tristanheaven.net>\n"
 "Language-Team: Spanish <https://hosted.weblate.org/projects/gtkhash/translations/es/>\n"
@@ -84,39 +84,31 @@ msgstr "GtkHash para Thunar"
 msgid "Open Checksum File"
 msgstr ""
 
-#: src/callbacks.c:53 src/callbacks.c:107 src/callbacks.c:205
+#: src/callbacks.c:53 src/callbacks.c:97 src/callbacks.c:194
 msgid "_Cancel"
 msgstr "_Cancelar"
 
-#: src/callbacks.c:54 src/callbacks.c:206
+#: src/callbacks.c:54 src/callbacks.c:195
 msgid "_Open"
 msgstr "_Abrir"
 
-#: src/callbacks.c:63
-msgid "Checksum Files (*.sha256, *.sfv, …)"
-msgstr ""
-
-#: src/callbacks.c:68
-msgid "All Files"
-msgstr "Todos los archivos"
-
-#: src/callbacks.c:106
+#: src/callbacks.c:96
 msgid "Save Checksum File"
 msgstr ""
 
-#: src/callbacks.c:108
+#: src/callbacks.c:97
 msgid "_Save"
 msgstr "_Guardar"
 
-#: src/callbacks.c:178
+#: src/callbacks.c:167
 msgid "translator-credits"
 msgstr "Toni Estevez <toni.estevez@gmail.com>"
 
-#: src/callbacks.c:204
+#: src/callbacks.c:193
 msgid "Select Files"
 msgstr "Seleccionar archivos"
 
-#: src/callbacks.c:483 src/extensions/common/properties.c:239
+#: src/callbacks.c:472 src/extensions/common/properties.c:239
 msgid "_Show HMAC Key"
 msgstr "_Mostrar la clave HMAC"
 
@@ -170,9 +162,17 @@ msgstr "Detener"
 msgid "_Hash"
 msgstr "Resumen"
 
-#: src/gui.c:316
+#: src/gui.c:317
 msgid "Discarding invalid characters from digest"
 msgstr "Descartando caracteres no válidos del resumen"
+
+#: src/gui.c:981
+msgid "Checksum Files (*.sha256, *.sfv, …)"
+msgstr ""
+
+#: src/gui.c:993
+msgid "All Files"
+msgstr "Todos los archivos"
 
 #: src/hash.c:259
 #, c-format

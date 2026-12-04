@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gtkhash\n"
 "Report-Msgid-Bugs-To: https://hosted.weblate.org/projects/gtkhash/translations/\n"
-"POT-Creation-Date: 2026-12-01 19:44+0100\n"
+"POT-Creation-Date: 2026-12-04 19:46+0100\n"
 "PO-Revision-Date: 2026-11-29 22:23+0000\n"
 "Last-Translator: Tristan Heaven <tristan@tristanheaven.net>\n"
 "Language-Team: English (United Kingdom) <https://hosted.weblate.org/projects/gtkhash/translations/en_GB/>\n"
@@ -79,31 +79,23 @@ msgstr "GtkHash for Thunar"
 msgid "Open Checksum File"
 msgstr "Open Checksum File"
 
-#: src/callbacks.c:53 src/callbacks.c:107 src/callbacks.c:205
+#: src/callbacks.c:53 src/callbacks.c:97 src/callbacks.c:194
 msgid "_Cancel"
 msgstr "_Cancel"
 
-#: src/callbacks.c:54 src/callbacks.c:206
+#: src/callbacks.c:54 src/callbacks.c:195
 msgid "_Open"
 msgstr "_Open"
 
-#: src/callbacks.c:63
-msgid "Checksum Files (*.sha256, *.sfv, …)"
-msgstr "Checksum Files (*.sha256, *.sfv, …)"
-
-#: src/callbacks.c:68
-msgid "All Files"
-msgstr "All Files"
-
-#: src/callbacks.c:106
+#: src/callbacks.c:96
 msgid "Save Checksum File"
 msgstr "Save Checksum File"
 
-#: src/callbacks.c:108
+#: src/callbacks.c:97
 msgid "_Save"
 msgstr "_Save"
 
-#: src/callbacks.c:178
+#: src/callbacks.c:167
 msgid "translator-credits"
 msgstr ""
 "Abhishek https://launchpad.net/~ar.abhishek\n"
@@ -111,11 +103,11 @@ msgstr ""
 "Stefan Pynappels https://launchpad.net/~stefan-pynappels\n"
 "Tristan Heaven"
 
-#: src/callbacks.c:204
+#: src/callbacks.c:193
 msgid "Select Files"
 msgstr "Select Files"
 
-#: src/callbacks.c:483 src/extensions/common/properties.c:239
+#: src/callbacks.c:472 src/extensions/common/properties.c:239
 msgid "_Show HMAC Key"
 msgstr "_Show HMAC Key"
 
@@ -169,9 +161,17 @@ msgstr "_Stop"
 msgid "_Hash"
 msgstr "_Hash"
 
-#: src/gui.c:316
+#: src/gui.c:317
 msgid "Discarding invalid characters from digest"
 msgstr "Discarding invalid characters from digest"
+
+#: src/gui.c:981
+msgid "Checksum Files (*.sha256, *.sfv, …)"
+msgstr "Checksum Files (*.sha256, *.sfv, …)"
+
+#: src/gui.c:993
+msgid "All Files"
+msgstr "All Files"
 
 #: src/hash.c:259
 #, c-format
