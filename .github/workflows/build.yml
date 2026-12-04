@@ -71,6 +71,7 @@ jobs:
             $(opt_cc clang "clang llvm") \
             $(opt_cc gcc gcc) \
             $(opt_pkg libblake3-dev) \
+            $(opt_pkg libtbb-dev) \
             appstream \
             curl \
             desktop-file-utils \
