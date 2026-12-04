@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GtkHash / Translations\n"
 "Report-Msgid-Bugs-To: https://hosted.weblate.org/projects/gtkhash/translations/\n"
-"POT-Creation-Date: 2026-12-01 19:44+0100\n"
+"POT-Creation-Date: 2026-12-04 19:46+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 
 #: data/applications/org.gtkhash.gtkhash.desktop.in:2
 msgid "GtkHash"
@@ -75,39 +75,31 @@ msgstr ""
 msgid "Open Checksum File"
 msgstr ""
 
-#: src/callbacks.c:53 src/callbacks.c:107 src/callbacks.c:205
+#: src/callbacks.c:53 src/callbacks.c:97 src/callbacks.c:194
 msgid "_Cancel"
 msgstr ""
 
-#: src/callbacks.c:54 src/callbacks.c:206
+#: src/callbacks.c:54 src/callbacks.c:195
 msgid "_Open"
 msgstr ""
 
-#: src/callbacks.c:63
-msgid "Checksum Files (*.sha256, *.sfv, …)"
-msgstr ""
-
-#: src/callbacks.c:68
-msgid "All Files"
-msgstr ""
-
-#: src/callbacks.c:106
+#: src/callbacks.c:96
 msgid "Save Checksum File"
 msgstr ""
 
-#: src/callbacks.c:108
+#: src/callbacks.c:97
 msgid "_Save"
 msgstr ""
 
-#: src/callbacks.c:178
+#: src/callbacks.c:167
 msgid "translator-credits"
 msgstr ""
 
-#: src/callbacks.c:204
+#: src/callbacks.c:193
 msgid "Select Files"
 msgstr ""
 
-#: src/callbacks.c:483 src/extensions/common/properties.c:239
+#: src/callbacks.c:472 src/extensions/common/properties.c:239
 msgid "_Show HMAC Key"
 msgstr ""
 
@@ -161,8 +153,16 @@ msgstr ""
 msgid "_Hash"
 msgstr ""
 
-#: src/gui.c:316
+#: src/gui.c:317
 msgid "Discarding invalid characters from digest"
+msgstr ""
+
+#: src/gui.c:981
+msgid "Checksum Files (*.sha256, *.sfv, …)"
+msgstr ""
+
+#: src/gui.c:993
+msgid "All Files"
 msgstr ""
 
 #: src/hash.c:259

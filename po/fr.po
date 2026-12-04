@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gtkhash\n"
 "Report-Msgid-Bugs-To: https://hosted.weblate.org/projects/gtkhash/translations/\n"
-"POT-Creation-Date: 2026-12-01 19:44+0100\n"
+"POT-Creation-Date: 2026-12-04 19:46+0100\n"
 "PO-Revision-Date: 2026-11-04 17:52+0000\n"
 "Last-Translator: Tristan Heaven <tristan@tristanheaven.net>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/gtkhash/translations/fr/>\n"
@@ -82,31 +82,23 @@ msgstr ""
 msgid "Open Checksum File"
 msgstr ""
 
-#: src/callbacks.c:53 src/callbacks.c:107 src/callbacks.c:205
+#: src/callbacks.c:53 src/callbacks.c:97 src/callbacks.c:194
 msgid "_Cancel"
 msgstr "Annuler"
 
-#: src/callbacks.c:54 src/callbacks.c:206
+#: src/callbacks.c:54 src/callbacks.c:195
 msgid "_Open"
 msgstr "_Ouvrir"
 
-#: src/callbacks.c:63
-msgid "Checksum Files (*.sha256, *.sfv, …)"
-msgstr ""
-
-#: src/callbacks.c:68
-msgid "All Files"
-msgstr "Tous les fichiers"
-
-#: src/callbacks.c:106
+#: src/callbacks.c:96
 msgid "Save Checksum File"
 msgstr ""
 
-#: src/callbacks.c:108
+#: src/callbacks.c:97
 msgid "_Save"
 msgstr "Enregi_strer"
 
-#: src/callbacks.c:178
+#: src/callbacks.c:167
 msgid "translator-credits"
 msgstr ""
 "ERE https://launchpad.net/~karfter\n"
@@ -114,11 +106,11 @@ msgstr ""
 "Thibault Févry https://launchpad.net/~thibaultfevry\n"
 "jc1 https://launchpad.net/~jc1-quebecos"
 
-#: src/callbacks.c:204
+#: src/callbacks.c:193
 msgid "Select Files"
 msgstr "Sélectionner les fichiers"
 
-#: src/callbacks.c:483 src/extensions/common/properties.c:239
+#: src/callbacks.c:472 src/extensions/common/properties.c:239
 msgid "_Show HMAC Key"
 msgstr "Afficher la clé HMAC"
 
@@ -172,9 +164,17 @@ msgstr ""
 msgid "_Hash"
 msgstr ""
 
-#: src/gui.c:316
+#: src/gui.c:317
 msgid "Discarding invalid characters from digest"
 msgstr ""
+
+#: src/gui.c:981
+msgid "Checksum Files (*.sha256, *.sfv, …)"
+msgstr ""
+
+#: src/gui.c:993
+msgid "All Files"
+msgstr "Tous les fichiers"
 
 #: src/hash.c:259
 #, c-format
