@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: gtkhash\n"
 "Report-Msgid-Bugs-To: https://hosted.weblate.org/projects/gtkhash/translations/\n"
 "POT-Creation-Date: 2026-12-06 10:24+0100\n"
-"PO-Revision-Date: 2026-11-29 22:23+0000\n"
+"PO-Revision-Date: 2026-12-06 11:56+0000\n"
 "Last-Translator: Matthaiks <kityn@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Polish <https://hosted.weblate.org/projects/gtkhash/translations/pl/>\n"
 "Language: pl\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 
 #: data/applications/org.gtkhash.gtkhash.desktop.in:2
 msgid "GtkHash"
@@ -155,12 +155,12 @@ msgstr "Klucz HMAC:"
 #: src/extensions/common/ui/properties.ui:275 src/ui/gtk/help-overlay.ui:30
 #: src/ui/window.ui:854
 msgid "Stop"
-msgstr ""
+msgstr "Zatrzymaj"
 
 #. Alternatively: 'Compute', 'Calculate', 'Start'
 #: src/extensions/common/ui/properties.ui:312 src/ui/window.ui:820
 msgid "Hash"
-msgstr ""
+msgstr "Oblicz"
 
 #: src/gui.c:338
 msgid "Discarding invalid characters from digest"
@@ -265,27 +265,27 @@ msgstr "Lista plików"
 
 #: src/ui/gtk/help-overlay.ui:17
 msgid "Remove selected files"
-msgstr ""
+msgstr "Usuń zaznaczone pliki"
 
 #: src/ui/gtk/help-overlay.ui:25
 msgid "General"
-msgstr ""
+msgstr "Ogólne"
 
 #: src/ui/gtk/help-overlay.ui:37
 msgid "Menu"
-msgstr ""
+msgstr "Menu"
 
 #: src/ui/gtk/help-overlay.ui:44
 msgid "Close window"
-msgstr ""
+msgstr "Zamknij okno"
 
 #: src/ui/gtk/help-overlay.ui:51
 msgid "Quit application"
-msgstr ""
+msgstr "Zamknij program"
 
 #: src/ui/gtk/help-overlay.ui:58
 msgid "Shortcuts"
-msgstr ""
+msgstr "Skróty"
 
 #: src/ui/window.ui:14
 msgid "Lowercase Hexadecimal"
@@ -321,7 +321,7 @@ msgstr "_Preferencje"
 
 #: src/ui/window.ui:165
 msgid "_Keyboard Shortcuts"
-msgstr ""
+msgstr "Skróty _klawiszowe"
 
 #: src/ui/window.ui:170
 msgid "_About"
