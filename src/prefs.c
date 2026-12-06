@@ -126,7 +126,7 @@ static void load_show_widgets(void)
 static void load_window_size(void)
 {
 	if (g_settings_get_boolean(prefs_priv.settings, PREFS_KEY_WINDOW_MAX)) {
-		gtk_window_maximize(gui.window);
+		gtk_window_maximize(GTK_WINDOW(gui.window));
 		return;
 	}
 
@@ -134,7 +134,7 @@ static void load_window_size(void)
 	int height = g_settings_get_int(prefs_priv.settings, PREFS_KEY_WINDOW_HEIGHT);
 
 	if ((width > 0) && (height > 0))
-		gtk_window_resize(gui.window, width, height);
+		gtk_window_resize(GTK_WINDOW(gui.window), width, height);
 }
 
 static void prefs_load(void)
@@ -190,7 +190,7 @@ static void save_window_size(void)
 		return;
 
 	int width, height;
-	gtk_window_get_size(gui.window, &width, &height);
+	gtk_window_get_size(GTK_WINDOW(gui.window), &width, &height);
 
 	g_settings_set_int(prefs_priv.settings, PREFS_KEY_WINDOW_HEIGHT, height);
 	g_settings_set_int(prefs_priv.settings, PREFS_KEY_WINDOW_WIDTH, width);

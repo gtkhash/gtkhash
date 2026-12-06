@@ -277,12 +277,10 @@ msgid "Clear"
 msgstr "Tisztítás"
 
 #: src/ui/window.ui:148
-msgctxt "menu"
 msgid "_Open Checksum File…"
 msgstr "Ellenőrzőösszeg-fájl meg_nyitása…"
 
 #: src/ui/window.ui:153
-msgctxt "menu"
 msgid "_Save Checksum File…"
 msgstr "Ellenőrzőösszeg-fájl menté_se…"
 

@@ -47,12 +47,12 @@ int main(G_GNUC_UNUSED int argc, char **argv)
 	check_init();
 	opts_postinit();
 
-	gui_run();
+	const int status = gui_run();
 
 	check_deinit();
 	prefs_deinit();
 	gui_deinit();
 	hash_deinit();
 
-	return EXIT_SUCCESS;
+	return status;
 }

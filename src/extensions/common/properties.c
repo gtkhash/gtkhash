@@ -276,7 +276,7 @@ static void gtkhash_properties_free_page(struct page_s *page)
 	gtkhash_properties_hash_stop(page);
 
 	while (page->busy)
-		gtk_main_iteration();
+		g_main_context_iteration(NULL, true);
 
 	gtkhash_properties_prefs_deinit(page);
 	gtkhash_properties_hash_deinit(page);

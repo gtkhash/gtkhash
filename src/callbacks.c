@@ -38,18 +38,38 @@
 #include "hash/hash-string.h"
 #include "util/util.h"
 
+static void on_application_activate(G_GNUC_UNUSED GApplication *application,
+	G_GNUC_UNUSED void *data)
+{
+	gtk_widget_show_now(GTK_WIDGET(gui.window));
+}
+
+static void on_action_app_quit(G_GNUC_UNUSED GSimpleAction *action, G_GNUC_UNUSED GVariant *param,
+	G_GNUC_UNUSED void *data)
+{
+	gtk_widget_hide(GTK_WIDGET(gui.window));
+	g_application_quit(G_APPLICATION(gui.application));
+}
+
 static gboolean on_window_delete_event(void)
 {
 	gtk_widget_hide(GTK_WIDGET(gui.window));
-	gtk_main_quit();
+	g_application_quit(G_APPLICATION(gui.application));
 
 	return GDK_EVENT_STOP;
 }
 
-static void on_action_open(void)
+static void on_action_win_close(G_GNUC_UNUSED GSimpleAction *action, G_GNUC_UNUSED GVariant *param,
+	G_GNUC_UNUSED void *data)
+{
+	gtk_window_close(GTK_WINDOW(gui.window));
+}
+
+static void on_action_win_open(G_GNUC_UNUSED GSimpleAction *action, G_GNUC_UNUSED GVariant *param,
+	G_GNUC_UNUSED void *data)
 {
 	GtkFileChooser *chooser = GTK_FILE_CHOOSER(gtk_file_chooser_dialog_new(
-		_("Open Checksum File"), gui.window, GTK_FILE_CHOOSER_ACTION_OPEN,
+		_("Open Checksum File"), GTK_WINDOW(gui.window), GTK_FILE_CHOOSER_ACTION_OPEN,
 		_("_Cancel"), GTK_RESPONSE_CANCEL,
 		_("_Open"), GTK_RESPONSE_ACCEPT,
 		NULL));
@@ -90,10 +110,11 @@ static void on_action_open(void)
 	gtk_widget_destroy(GTK_WIDGET(chooser));
 }
 
-static void on_action_save_as(void)
+static void on_action_win_save_as(G_GNUC_UNUSED GSimpleAction *action, G_GNUC_UNUSED GVariant *param,
+	G_GNUC_UNUSED void *data)
 {
 	GtkFileChooser *chooser = GTK_FILE_CHOOSER(gtk_file_chooser_native_new(
-		_("Save Checksum File"), gui.window, GTK_FILE_CHOOSER_ACTION_SAVE,
+		_("Save Checksum File"), GTK_WINDOW(gui.window), GTK_FILE_CHOOSER_ACTION_SAVE,
 		_("_Save"), _("_Cancel")));
 
 	gtk_file_chooser_set_local_only(chooser, false);
@@ -117,7 +138,14 @@ static void on_action_save_as(void)
 	g_object_unref(chooser);
 }
 
-static void on_action_prefs(void)
+static void on_action_win_stop(G_GNUC_UNUSED GSimpleAction *action, G_GNUC_UNUSED GVariant *param,
+	G_GNUC_UNUSED void *data)
+{
+	gui_stop_hash();
+}
+
+static void on_action_app_prefs(G_GNUC_UNUSED GSimpleAction *action, G_GNUC_UNUSED GVariant *param,
+	G_GNUC_UNUSED void *data)
 {
 	gtk_widget_show(GTK_WIDGET(gui.dialog));
 }
@@ -137,7 +165,8 @@ static void on_togglebutton_view_toggled(GtkToggleButton *button, G_GNUC_UNUSED 
 	gui_update();
 }
 
-static void on_action_about(void)
+static void on_action_app_about(G_GNUC_UNUSED GSimpleAction *action, G_GNUC_UNUSED GVariant *param,
+	G_GNUC_UNUSED void *data)
 {
 	static const char * const artists[] = {
 		"Icon derived from GTK Logo "
@@ -158,7 +187,7 @@ static void on_action_about(void)
 		snap_version ? snap_version : VERSION);
 
 	gtk_show_about_dialog(
-			gui.window,
+			GTK_WINDOW(gui.window),
 			"artists", artists,
 			"authors", authors,
 			"license-type", GTK_LICENSE_GPL_2_0,
@@ -177,7 +206,7 @@ static void on_filechooserbutton_selection_changed(GtkFileChooser *chooser, G_GN
 	const bool enabled = gtkhash_hash_func_count_enabled(hash.funcs);
 	char *uri = gtk_file_chooser_get_uri(chooser);
 
-	gtk_widget_set_sensitive(GTK_WIDGET(gui.button_hash), enabled && uri);
+	gui_action_win_hash_set_enabled(enabled && uri);
 
 	g_free(uri);
 
@@ -185,12 +214,13 @@ static void on_filechooserbutton_selection_changed(GtkFileChooser *chooser, G_GN
 	gui_clear_digests();
 }
 
-static void on_button_add_clicked(void)
+static void on_action_win_add(G_GNUC_UNUSED GSimpleAction *action, G_GNUC_UNUSED GVariant *param,
+	G_GNUC_UNUSED void *data)
 {
 	g_assert(gui.view == GUI_VIEW_FILE_LIST);
 
 	GtkFileChooser *chooser = GTK_FILE_CHOOSER(gtk_file_chooser_dialog_new(
-		_("Select Files"), gui.window, GTK_FILE_CHOOSER_ACTION_OPEN,
+		_("Select Files"), GTK_WINDOW(gui.window), GTK_FILE_CHOOSER_ACTION_OPEN,
 		_("_Cancel"), GTK_RESPONSE_CANCEL,
 		_("_Open"), GTK_RESPONSE_ACCEPT,
 		NULL));
@@ -213,21 +243,39 @@ static void on_button_add_clicked(void)
 	gtk_widget_destroy(GTK_WIDGET(chooser));
 }
 
+static void on_action_win_remove(G_GNUC_UNUSED GSimpleAction *action, G_GNUC_UNUSED GVariant *param,
+	G_GNUC_UNUSED void *data)
+{
+	list_remove_selection();
+}
+
+static void on_action_win_clear(G_GNUC_UNUSED GSimpleAction *action, G_GNUC_UNUSED GVariant *param,
+	G_GNUC_UNUSED void *data)
+{
+	list_clear();
+}
+
+static void on_action_win_menu(G_GNUC_UNUSED GSimpleAction *action, G_GNUC_UNUSED GVariant *param,
+	G_GNUC_UNUSED void *data)
+{
+	gtk_button_clicked(GTK_BUTTON(gui.menubutton));
+}
+
 static void on_treeselection_changed(GtkTreeSelection *treeselection, G_GNUC_UNUSED void *data)
 {
+	if (gui.view != GUI_VIEW_FILE_LIST)
+		return;
+
 	if (gtk_widget_get_sensitive(GTK_WIDGET(gui.treeview))) {
 		const int rows = gtk_tree_selection_count_selected_rows(treeselection);
-		gtk_widget_set_sensitive(GTK_WIDGET(gui.button_remove), (rows > 0));
+		g_simple_action_set_enabled(gui.action_win_remove, (rows > 0));
 	} else
-		gtk_widget_set_sensitive(GTK_WIDGET(gui.button_remove), false);
+		g_simple_action_set_enabled(gui.action_win_remove, false);
 }
 
 static void show_menu_treeview(GdkEventButton *event)
 {
 	const int rows = gtk_tree_selection_count_selected_rows(gui.treeselection);
-
-	gtk_widget_set_sensitive(GTK_WIDGET(gui.menuitem_treeview_remove),
-		(rows > 0));
 
 	bool can_copy = false;
 
@@ -248,8 +296,12 @@ static void show_menu_treeview(GdkEventButton *event)
 		}
 	}
 
-	gtk_widget_set_sensitive(GTK_WIDGET(gui.menuitem_treeview_copy),
-		can_copy);
+	gtk_widget_set_sensitive(GTK_WIDGET(gui.menuitem_treeview_copy), can_copy);
+
+	// Needed for win.* actions
+	if (!gtk_menu_get_attach_widget(gui.menu_treeview))
+		gtk_menu_attach_to_widget(gui.menu_treeview, GTK_WIDGET(gui.treeview), NULL);
+
 	gtk_menu_popup_at_pointer(gui.menu_treeview, (GdkEvent *)event);
 }
 
@@ -269,16 +321,6 @@ static gboolean on_treeview_button_press_event(G_GNUC_UNUSED GtkWidget *widget,
 	if (gdk_event_triggers_context_menu((GdkEvent *)event)) {
 		show_menu_treeview(event);
 		// Stop processing the event now so the selection won't be changed
-		return GDK_EVENT_STOP;
-	}
-
-	return GDK_EVENT_PROPAGATE;
-}
-
-static gboolean on_treeview_key_press_event(G_GNUC_UNUSED GtkWidget *widget, GdkEventKey *event)
-{
-	if (event->keyval == GDK_KEY_Delete || event->keyval == GDK_KEY_KP_Delete) {
-		list_remove_selection();
 		return GDK_EVENT_STOP;
 	}
 
@@ -374,25 +416,31 @@ static void on_togglebutton_filter_toggled(GtkToggleButton *button, G_GNUC_UNUSE
 		list_set_filter(LIST_FILTER_ALL);
 }
 
+static void on_action_win_hash(G_GNUC_UNUSED GSimpleAction *action, G_GNUC_UNUSED GVariant *param,
+	G_GNUC_UNUSED void *data)
+{
+	if (gui.view == GUI_VIEW_FILE)
+		gui_clear_digests();
+
+	gui_start_hash();
+}
+
 static void on_button_hash_clicked(G_GNUC_UNUSED GtkButton *button, struct hash_func_s *func)
 {
-	if (gui.view == GUI_VIEW_FILE) {
-		if (func) {
-			// Single-function hash, keep the other digests
-			for (int i = 0; i < HASH_FUNCS_N; i++) {
-				if (!hash.funcs[i].supported)
-					continue;
+	g_assert(gui.view == GUI_VIEW_FILE);
 
-				if (i == func->id)
-					gtk_entry_set_text(gui.hash_widgets[i].entry_file, "");
-				else
-					hash.funcs[i].enabled = false;
-			}
-			gui_check_digests();
-		} else
-			gui_clear_digests();
+	// Single-function hash, keep the other digests
+	for (int i = 0; i < HASH_FUNCS_N; i++) {
+		if (!hash.funcs[i].supported)
+			continue;
+
+		if (i == func->id)
+			gtk_entry_set_text(gui.hash_widgets[i].entry_file, "");
+		else
+			hash.funcs[i].enabled = false;
 	}
 
+	gui_check_digests();
 	gui_start_hash();
 }
 
@@ -486,11 +534,6 @@ static gboolean on_dialog_delete_event(void)
 	return GDK_EVENT_STOP;
 }
 
-static void on_dialog_button_close_clicked(void)
-{
-	gtk_widget_hide(GTK_WIDGET(gui.dialog));
-}
-
 static void on_dialog_combobox_changed(void)
 {
 	gui_clear_all_digests();
@@ -501,27 +544,51 @@ static void on_dialog_combobox_changed(void)
 		gui_check_digests();
 }
 
+static void callbacks_init_app_actions(GtkApplication *app)
+{
+	static const GActionEntry entries[] = {
+		{ .name = "quit",  .activate = on_action_app_quit },
+		{ .name = "prefs", .activate = on_action_app_prefs },
+		{ .name = "about", .activate = on_action_app_about },
+	};
+	g_action_map_add_action_entries(G_ACTION_MAP(app), entries, G_N_ELEMENTS(entries), NULL);
+
+	gtk_application_set_accels_for_action(app, "app.quit", (const char *[]){ "<Primary>q", NULL });
+}
+
+static void callbacks_init_win_actions(GtkApplication *app, GtkApplicationWindow *win)
+{
+	static const GActionEntry entries[] = {
+		{ .name = "close",   .activate = on_action_win_close },
+		{ .name = "menu",    .activate = on_action_win_menu },
+		{ .name = "open",    .activate = on_action_win_open },
+		{ .name = "save-as", .activate = on_action_win_save_as },
+		{ .name = "add",     .activate = on_action_win_add },
+		{ .name = "remove",  .activate = on_action_win_remove },
+		{ .name = "clear",   .activate = on_action_win_clear },
+		{ .name = "hash",    .activate = on_action_win_hash },
+		{ .name = "stop",    .activate = on_action_win_stop },
+	};
+	g_action_map_add_action_entries(G_ACTION_MAP(win), entries, G_N_ELEMENTS(entries), NULL);
+
+	gtk_application_set_accels_for_action(app, "win.close", (const char *[]){ "<Primary>w", NULL });
+	gtk_application_set_accels_for_action(app, "win.menu", (const char *[]){ "F10", NULL });
+	gtk_application_set_accels_for_action(app, "win.remove", (const char *[]){ "Delete", "KP_Delete", NULL });
+	gtk_application_set_accels_for_action(app, "win.stop", (const char *[]){ "Escape", NULL });
+
+	gui.action_win_open = G_SIMPLE_ACTION(g_action_map_lookup_action(G_ACTION_MAP(win), "open"));
+	gui.action_win_save_as = G_SIMPLE_ACTION(g_action_map_lookup_action(G_ACTION_MAP(win), "save-as"));
+	gui.action_win_add = G_SIMPLE_ACTION(g_action_map_lookup_action(G_ACTION_MAP(win), "add"));
+	gui.action_win_remove = G_SIMPLE_ACTION(g_action_map_lookup_action(G_ACTION_MAP(win), "remove"));
+	gui.action_win_clear = G_SIMPLE_ACTION(g_action_map_lookup_action(G_ACTION_MAP(win), "clear"));
+	gui.action_win_hash = G_SIMPLE_ACTION(g_action_map_lookup_action(G_ACTION_MAP(win), "hash"));
+	gui.action_win_stop = G_SIMPLE_ACTION(g_action_map_lookup_action(G_ACTION_MAP(win), "stop"));
+}
+
 void callbacks_actions_init(void)
 {
-	gui.action_open = g_simple_action_new("open", NULL);
-	gui.action_save_as = g_simple_action_new("save-as", NULL);
-	gui.action_prefs = g_simple_action_new("prefs", NULL);
-	gui.action_about = g_simple_action_new("about", NULL);
-
-	GSimpleActionGroup *action_group = g_simple_action_group_new();
-
-	g_action_map_add_action(G_ACTION_MAP(action_group), G_ACTION(gui.action_open));
-	g_action_map_add_action(G_ACTION_MAP(action_group), G_ACTION(gui.action_save_as));
-	g_action_map_add_action(G_ACTION_MAP(action_group), G_ACTION(gui.action_prefs));
-	g_action_map_add_action(G_ACTION_MAP(action_group), G_ACTION(gui.action_about));
-
-	gtk_widget_insert_action_group(GTK_WIDGET(gui.window), "menu", G_ACTION_GROUP(action_group));
-
-	g_object_unref(action_group);
-	g_object_unref(gui.action_open);
-	g_object_unref(gui.action_save_as);
-	g_object_unref(gui.action_prefs);
-	g_object_unref(gui.action_about);
+	callbacks_init_app_actions(gui.application);
+	callbacks_init_win_actions(gui.application, gui.window);
 }
 
 void callbacks_init(void)
@@ -529,11 +596,8 @@ void callbacks_init(void)
 #define CON(OBJ, SIG, CB) \
 	g_signal_connect(G_OBJECT(OBJ), SIG, G_CALLBACK(CB), NULL)
 
+	CON(gui.application,                   "activate",                 on_application_activate);
 	CON(gui.window,                        "delete-event",             on_window_delete_event);
-	CON(gui.action_open,                   "activate",                 on_action_open);
-	CON(gui.action_save_as,                "activate",                 on_action_save_as);
-	CON(gui.action_prefs,                  "activate",                 on_action_prefs);
-	CON(gui.action_about,                  "activate",                 on_action_about);
 	CON(gui.togglebutton_view_file,        "toggled",                  on_togglebutton_view_toggled);
 	CON(gui.togglebutton_view_file_list,   "toggled",                  on_togglebutton_view_toggled);
 	CON(gui.togglebutton_view_text,        "toggled",                  on_togglebutton_view_toggled);
@@ -551,32 +615,22 @@ void callbacks_init(void)
 	CON(gui.entry_check_text,              "insert-text",              on_entry_check_insert_text);
 	CON(gui.entry_check_text,              "changed",                  gui_check_digests);
 	CON(gui.entry_check_text,              "icon-press",               on_entry_check_icon_press);
-	CON(gui.button_add,                    "clicked",                  on_button_add_clicked);
-	CON(gui.button_remove,                 "clicked",                  list_remove_selection);
-	CON(gui.button_clear,                  "clicked",                  list_clear);
 	CON(gui.liststore,                     "row-inserted",             list_update_status);
 	CON(gui.liststore,                     "row-changed",              list_update_status);
 	CON(gui.liststore,                     "row-deleted",              list_update_status);
 	CON(gui.treeselection,                 "changed",                  on_treeselection_changed);
 	CON(gui.treeview,                      "popup-menu",               on_treeview_popup_menu);
 	CON(gui.treeview,                      "button-press-event",       on_treeview_button_press_event);
-	CON(gui.treeview,                      "key-press-event",          on_treeview_key_press_event);
 	CON(gui.treeview,                      "query-tooltip",            on_treeview_query_tooltip);
 	CON(gui.treeview,                      "drag-data-received",       on_treeview_drag_data_received);
 	CON(gui.treeview,                      "start-interactive-search", on_treeview_start_interactive_search);
 	CON(gui.searchentry,                   "search-changed",           list_refilter);
-	CON(gui.menuitem_treeview_add,         "activate",                 on_button_add_clicked);
-	CON(gui.menuitem_treeview_remove,      "activate",                 list_remove_selection);
-	CON(gui.menuitem_treeview_clear,       "activate",                 list_clear);
 	CON(gui.togglebutton_filter_all,       "toggled",                  on_togglebutton_filter_toggled);
 	CON(gui.togglebutton_filter_pending,   "toggled",                  on_togglebutton_filter_toggled);
 	CON(gui.togglebutton_filter_match,     "toggled",                  on_togglebutton_filter_toggled);
 	CON(gui.togglebutton_filter_mismatch,  "toggled",                  on_togglebutton_filter_toggled);
 	CON(gui.togglebutton_filter_error,     "toggled",                  on_togglebutton_filter_toggled);
-	CON(gui.button_hash,                   "clicked",                  on_button_hash_clicked);
-	CON(gui.button_stop,                   "clicked",                  gui_stop_hash);
 	CON(gui.dialog,                        "delete-event",             on_dialog_delete_event);
-	CON(gui.dialog_button_close,           "clicked",                  on_dialog_button_close_clicked);
 	CON(gui.dialog_togglebutton_show_hmac, "toggled",                  gui_update);
 	CON(gui.dialog_combobox,               "changed",                  on_dialog_combobox_changed);
 

@@ -26,6 +26,7 @@
     <property name="visible">True</property>
     <child>
       <object class="GtkMenuItem" id="menuitem_treeview_add">
+        <property name="action-name">win.add</property>
         <property name="visible">True</property>
         <child>
           <object class="GtkBox" id="box_menuitem_treeview_add">
@@ -52,7 +53,7 @@
     </child>
     <child>
       <object class="GtkMenuItem" id="menuitem_treeview_remove">
-        <property name="sensitive">False</property>
+        <property name="action-name">win.remove</property>
         <property name="visible">True</property>
         <child>
           <object class="GtkBox" id="box_menuitem_treeview_remove">
@@ -79,7 +80,7 @@
     </child>
     <child>
       <object class="GtkMenuItem" id="menuitem_treeview_clear">
-        <property name="sensitive">False</property>
+        <property name="action-name">win.clear</property>
         <property name="visible">True</property>
         <child>
           <object class="GtkBox" id="box_menuitem_treeview_clear">
@@ -109,7 +110,6 @@
     </child>
     <child>
       <object class="GtkMenuItem" id="menuitem_treeview_copy">
-        <property name="sensitive">False</property>
         <property name="visible">True</property>
         <child>
           <object class="GtkBox" id="box_menuitem_treeview_copy">
@@ -143,30 +143,35 @@
   <menu id="menu_menubutton">
     <section>
       <item>
-        <attribute name="action">menu.open</attribute>
+        <attribute name="action">win.open</attribute>
         <attribute name="icon">document-open-symbolic</attribute>
-        <attribute name="label" translatable="yes" context="menu">_Open Checksum File…</attribute>
+        <attribute name="label" translatable="yes">_Open Checksum File…</attribute>
       </item>
       <item>
-        <attribute name="action">menu.save-as</attribute>
+        <attribute name="action">win.save-as</attribute>
         <attribute name="icon">document-save-as-symbolic</attribute>
-        <attribute name="label" translatable="yes" context="menu">_Save Checksum File…</attribute>
+        <attribute name="label" translatable="yes">_Save Checksum File…</attribute>
       </item>
     </section>
     <section>
       <item>
-        <attribute name="action">menu.prefs</attribute>
+        <attribute name="action">app.prefs</attribute>
         <attribute name="icon">preferences-system-symbolic</attribute>
         <attribute name="label" translatable="yes">_Preferences</attribute>
       </item>
       <item>
-        <attribute name="action">menu.about</attribute>
+        <attribute name="action">win.show-help-overlay</attribute>
+        <attribute name="icon">preferences-desktop-keyboard-shortcuts-symbolic</attribute>
+        <attribute name="label" translatable="yes">_Keyboard Shortcuts</attribute>
+      </item>
+      <item>
+        <attribute name="action">app.about</attribute>
         <attribute name="icon">help-about-symbolic</attribute>
         <attribute name="label" translatable="yes">_About</attribute>
       </item>
     </section>
   </menu>
-  <object class="GtkWindow" id="window">
+  <object class="GtkApplicationWindow" id="window">
     <property name="can-focus">True</property>
     <property name="default-height">340</property>
     <property name="default-width">500</property>
@@ -182,6 +187,7 @@
             <property name="visible">True</property>
             <child>
               <object class="GtkButton" id="button_add">
+                <property name="action-name">win.add</property>
                 <property name="visible">True</property>
                 <child>
                   <object class="GtkImage" id="image_add">
@@ -198,7 +204,7 @@
             </child>
             <child>
               <object class="GtkButton" id="button_remove">
-                <property name="sensitive">False</property>
+                <property name="action-name">win.remove</property>
                 <property name="visible">True</property>
                 <child>
                   <object class="GtkImage" id="image_remove">
@@ -215,7 +221,7 @@
             </child>
             <child>
               <object class="GtkButton" id="button_clear">
-                <property name="sensitive">False</property>
+                <property name="action-name">win.clear</property>
                 <property name="visible">True</property>
                 <child>
                   <object class="GtkImage" id="image_clear">
@@ -242,8 +248,6 @@
                 <property name="visible">True</property>
               </object>
             </child>
-            <!-- Custom object fragments -->
-            <accelerator key="F10" signal="clicked"/>
           </object>
           <packing>
             <property name="pack-type">end</property>
@@ -794,9 +798,9 @@
                     <property name="visible">True</property>
                     <child>
                       <object class="GtkButton" id="button_hash">
+                        <property name="action-name">win.hash</property>
                         <property name="can-default">True</property>
                         <property name="receives-default">True</property>
-                        <property name="sensitive">False</property>
                         <property name="visible">True</property>
                         <child>
                           <object class="GtkBox" id="box_button_hash">
@@ -813,9 +817,7 @@
                             </child>
                             <child>
                               <object class="GtkLabel" id="label_button_hash">
-                                <property name="label" translatable="yes">_Hash</property>
-                                <property name="mnemonic-widget">button_hash</property>
-                                <property name="use-underline">True</property>
+                                <property name="label" translatable="yes" comments="Alternatively: 'Compute', 'Calculate', 'Start'">Hash</property>
                                 <property name="valign">baseline</property>
                                 <property name="visible">True</property>
                               </object>
@@ -831,6 +833,7 @@
                     </child>
                     <child>
                       <object class="GtkButton" id="button_stop">
+                        <property name="action-name">win.stop</property>
                         <property name="can-default">True</property>
                         <property name="receives-default">True</property>
                         <child>
@@ -848,9 +851,7 @@
                             </child>
                             <child>
                               <object class="GtkLabel" id="label_button_stop">
-                                <property name="label" translatable="yes">_Stop</property>
-                                <property name="mnemonic-widget">button_stop</property>
-                                <property name="use-underline">True</property>
+                                <property name="label" translatable="yes">Stop</property>
                                 <property name="valign">baseline</property>
                                 <property name="visible">True</property>
                               </object>
@@ -900,32 +901,6 @@
         <property name="orientation">vertical</property>
         <property name="spacing">6</property>
         <property name="visible">True</property>
-        <child internal-child="action_area">
-          <object class="GtkButtonBox">
-            <property name="layout-style">end</property>
-            <property name="visible">True</property>
-            <child>
-              <object class="GtkButton" id="dialog_button_close">
-                <property name="can-default">True</property>
-                <property name="label" translatable="yes">_Close</property>
-                <property name="receives-default">True</property>
-                <property name="use-underline">True</property>
-                <property name="visible">True</property>
-              </object>
-              <packing>
-                <property name="expand">False</property>
-                <property name="fill">False</property>
-                <property name="position">0</property>
-              </packing>
-            </child>
-          </object>
-          <packing>
-            <property name="expand">True</property>
-            <property name="fill">True</property>
-            <property name="pack-type">end</property>
-            <property name="position">0</property>
-          </packing>
-        </child>
         <child>
           <object class="GtkFrame">
             <property name="label-xalign">0</property>
@@ -1027,8 +1002,5 @@
         </child>
       </object>
     </child>
-    <action-widgets>
-      <action-widget response="0">dialog_button_close</action-widget>
-    </action-widgets>
   </object>
 </interface>

@@ -253,7 +253,6 @@
               <object class="GtkButton" id="button_stop">
                 <property name="can-focus">True</property>
                 <property name="receives-default">True</property>
-                <property name="sensitive">False</property>
                 <property name="visible">True</property>
                 <child>
                   <object class="GtkBox" id="box_button_stop">
@@ -273,9 +272,7 @@
                     <child>
                       <object class="GtkLabel" id="label_button_stop">
                         <property name="can-focus">False</property>
-                        <property name="label" translatable="yes">_Stop</property>
-                        <property name="mnemonic-widget">button_stop</property>
-                        <property name="use-underline">True</property>
+                        <property name="label" translatable="yes">Stop</property>
                         <property name="valign">baseline</property>
                         <property name="visible">True</property>
                       </object>
@@ -312,9 +309,7 @@
                     <child>
                       <object class="GtkLabel" id="label_button_hash">
                         <property name="can-focus">False</property>
-                        <property name="label" translatable="yes">_Hash</property>
-                        <property name="mnemonic-widget">button_hash</property>
-                        <property name="use-underline">True</property>
+                        <property name="label" translatable="yes">Hash</property>
                         <property name="valign">baseline</property>
                         <property name="visible">True</property>
                       </object>

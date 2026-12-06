@@ -278,12 +278,10 @@ msgid "Clear"
 msgstr "Rensa"
 
 #: src/ui/window.ui:148
-msgctxt "menu"
 msgid "_Open Checksum File…"
 msgstr "_Öppna kontrollsummefil…"
 
 #: src/ui/window.ui:153
-msgctxt "menu"
 msgid "_Save Checksum File…"
 msgstr "_Spara kontrollsummefil…"
 
