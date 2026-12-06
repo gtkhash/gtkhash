@@ -49,10 +49,13 @@ enum gui_state_e {
 };
 
 extern struct gui_s {
-	GtkWindow *window;
+	GtkApplication *application;
+	GtkApplicationWindow *window;
+	GSimpleAction *action_win_open, *action_win_save_as;
+	GSimpleAction *action_win_add, *action_win_remove, *action_win_clear;
+	GSimpleAction *action_win_hash, *action_win_stop;
 	GtkBox *box_buttons;
-	GtkButton *button_add, *button_remove, *button_clear;
-	GSimpleAction *action_open, *action_save_as, *action_prefs, *action_about;
+	GtkMenuButton *menubutton;
 	GtkToggleButton *togglebutton_view_file, *togglebutton_view_file_list, *togglebutton_view_text;
 	GtkBox *vbox_single, *vbox_list;
 	GtkBox *hbox_output, *vbox_outputlabels, *vbox_digests_file, *vbox_digests_text;
@@ -65,8 +68,6 @@ extern struct gui_s {
 	GtkTreeSelection *treeselection;
 	GtkListStore *liststore;
 	GtkMenu *menu_treeview;
-	GtkMenuItem *menuitem_treeview_add, *menuitem_treeview_remove;
-	GtkMenuItem *menuitem_treeview_clear;
 	GtkMenu *menu_treeview_copy;
 	GtkMenuItem *menuitem_treeview_copy;
 	GtkToggleButton *togglebutton_filter_all;
@@ -82,7 +83,6 @@ extern struct gui_s {
 	GtkGrid *dialog_grid;
 	GtkToggleButton *dialog_togglebutton_show_hmac;
 	GtkComboBox *dialog_combobox;
-	GtkButton *dialog_button_close;
 	enum gui_view_e view;
 	enum gui_state_e state;
 	struct {
@@ -98,12 +98,13 @@ void gui_init(void);
 unsigned int gui_add_ud_list(GSList *ud_list, enum gui_view_e view, GPtrArray *warnings);
 void gui_add_check(const char *check);
 void gui_add_text(const char *text);
-void gui_run(void);
+int gui_run(void);
 void gui_deinit(void);
 void gui_set_view(enum gui_view_e view);
 void gui_set_digest_format(enum digest_format_e format);
 enum digest_format_e gui_get_digest_format(void);
 const uint8_t *gui_get_hmac_key(size_t *key_size);
+void gui_action_win_hash_set_enabled(bool enabled);
 void gui_enable_hash_func(enum hash_func_e id);
 void gui_disable_hash_func(enum hash_func_e id);
 void gui_update_hash_func_labels(bool hmac_enabled);

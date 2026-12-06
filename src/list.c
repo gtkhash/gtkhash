@@ -359,11 +359,14 @@ void list_update(void)
 	}
 
 	const bool store_rows = (list_get_store_rows() > 0);
+	const bool busy = (gui.state == GUI_STATE_BUSY);
 
-	gtk_widget_set_sensitive(GTK_WIDGET(gui.button_clear), store_rows);
-	gtk_widget_set_sensitive(GTK_WIDGET(gui.menuitem_treeview_clear), store_rows);
-	gtk_widget_set_sensitive(GTK_WIDGET(gui.button_hash), func_enabled && store_rows &&
-		(list_get_filter_rows() > 0));
+	g_simple_action_set_enabled(gui.action_win_add, !busy);
+	g_simple_action_set_enabled(gui.action_win_remove, !busy &&
+		(gtk_tree_selection_count_selected_rows(gui.treeselection) > 0));
+	g_simple_action_set_enabled(gui.action_win_clear, !busy && store_rows);
+
+	gui_action_win_hash_set_enabled(func_enabled && store_rows && (list_get_filter_rows() > 0));
 }
 
 void list_append_row(const char * const uri, const char * const check, const char * const icon,

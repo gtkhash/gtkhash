@@ -284,12 +284,10 @@ msgid "Clear"
 msgstr ""
 
 #: src/ui/window.ui:148
-msgctxt "menu"
 msgid "_Open Checksum File…"
 msgstr ""
 
 #: src/ui/window.ui:153
-msgctxt "menu"
 msgid "_Save Checksum File…"
 msgstr ""
 

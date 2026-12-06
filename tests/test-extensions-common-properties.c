@@ -38,8 +38,8 @@
 static void delay(void)
 {
 	for (int i = 0; i < 10; i++) {
-		while (gtk_events_pending())
-			gtk_main_iteration();
+		while (g_main_context_pending(NULL))
+			g_main_context_iteration(NULL, false);
 		g_usleep(g_test_slow() ? (G_USEC_PER_SEC / 250) : 1);
 	}
 }
@@ -67,7 +67,7 @@ static void fx_setup(struct fixture_s *fx, G_GNUC_UNUSED const void *data)
 	g_assert_true(fx->page->busy);
 
 	while (fx->page->busy)
-		gtk_main_iteration_do(true);
+		g_main_context_iteration(NULL, true);
 }
 
 static void fx_teardown(struct fixture_s *fx, G_GNUC_UNUSED const void *data)
