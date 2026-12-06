@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gtkhash\n"
 "Report-Msgid-Bugs-To: https://hosted.weblate.org/projects/gtkhash/translations/\n"
-"POT-Creation-Date: 2026-12-04 19:46+0100\n"
+"POT-Creation-Date: 2026-12-06 10:24+0100\n"
 "PO-Revision-Date: 2026-11-04 17:52+0000\n"
 "Last-Translator: Tristan Heaven <tristan@tristanheaven.net>\n"
 "Language-Team: Chinese (Traditional Han script) <https://hosted.weblate.org/projects/gtkhash/translations/zh_Hant/>\n"
@@ -75,35 +75,35 @@ msgstr ""
 msgid "GtkHash for Thunar"
 msgstr ""
 
-#: src/callbacks.c:52
+#: src/callbacks.c:72
 msgid "Open Checksum File"
 msgstr ""
 
-#: src/callbacks.c:53 src/callbacks.c:97 src/callbacks.c:194
+#: src/callbacks.c:73 src/callbacks.c:118 src/callbacks.c:224
 msgid "_Cancel"
 msgstr "取消(_C)"
 
-#: src/callbacks.c:54 src/callbacks.c:195
+#: src/callbacks.c:74 src/callbacks.c:225
 msgid "_Open"
 msgstr "開啟(_O)"
 
-#: src/callbacks.c:96
+#: src/callbacks.c:117
 msgid "Save Checksum File"
 msgstr ""
 
-#: src/callbacks.c:97
+#: src/callbacks.c:118
 msgid "_Save"
 msgstr "保存(_S)"
 
-#: src/callbacks.c:167
+#: src/callbacks.c:196
 msgid "translator-credits"
 msgstr "Ｖ字龍(Vdragon) https://launchpad.net/~vdragon"
 
-#: src/callbacks.c:193
+#: src/callbacks.c:223
 msgid "Select Files"
 msgstr "選擇檔案"
 
-#: src/callbacks.c:472 src/extensions/common/properties.c:239
+#: src/callbacks.c:520 src/extensions/common/properties.c:239
 msgid "_Show HMAC Key"
 msgstr "顯示 HMAC 鍵(_S)"
 
@@ -134,37 +134,39 @@ msgstr "雜湊函式"
 msgid "Digest"
 msgstr "訊息摘要"
 
-#: src/extensions/common/ui/properties.ui:137 src/ui/window.ui:363
+#: src/extensions/common/ui/properties.ui:137 src/ui/window.ui:367
 msgid "Check:"
 msgstr "比對："
 
-#: src/extensions/common/ui/properties.ui:152 src/ui/window.ui:415
-#: src/ui/window.ui:434
+#: src/extensions/common/ui/properties.ui:152 src/ui/window.ui:419
+#: src/ui/window.ui:438
 msgid "Paste checksum"
 msgstr ""
 
-#: src/extensions/common/ui/properties.ui:181 src/ui/window.ui:451
-#: src/ui/window.ui:476
+#: src/extensions/common/ui/properties.ui:181 src/ui/window.ui:455
+#: src/ui/window.ui:480
 msgid "HMAC Key:"
 msgstr ""
 
-#: src/extensions/common/ui/properties.ui:276 src/ui/window.ui:851
-msgid "_Stop"
+#: src/extensions/common/ui/properties.ui:275 src/ui/gtk/help-overlay.ui:30
+#: src/ui/window.ui:854
+msgid "Stop"
 msgstr ""
 
-#: src/extensions/common/ui/properties.ui:315 src/ui/window.ui:816
-msgid "_Hash"
+#. Alternatively: 'Compute', 'Calculate', 'Start'
+#: src/extensions/common/ui/properties.ui:312 src/ui/window.ui:820
+msgid "Hash"
 msgstr ""
 
-#: src/gui.c:317
+#: src/gui.c:338
 msgid "Discarding invalid characters from digest"
 msgstr ""
 
-#: src/gui.c:981
+#: src/gui.c:983
 msgid "Checksum Files (*.sha256, *.sfv, …)"
 msgstr ""
 
-#: src/gui.c:993
+#: src/gui.c:995
 msgid "All Files"
 msgstr ""
 
@@ -253,6 +255,34 @@ msgctxt " --help"
 msgid "[FILE|URI...]"
 msgstr ""
 
+#: src/ui/gtk/help-overlay.ui:12 src/ui/window.ui:277
+msgid "File List"
+msgstr ""
+
+#: src/ui/gtk/help-overlay.ui:17
+msgid "Remove selected files"
+msgstr ""
+
+#: src/ui/gtk/help-overlay.ui:25
+msgid "General"
+msgstr ""
+
+#: src/ui/gtk/help-overlay.ui:37
+msgid "Menu"
+msgstr ""
+
+#: src/ui/gtk/help-overlay.ui:44
+msgid "Close window"
+msgstr ""
+
+#: src/ui/gtk/help-overlay.ui:51
+msgid "Quit application"
+msgstr ""
+
+#: src/ui/gtk/help-overlay.ui:58
+msgid "Shortcuts"
+msgstr ""
+
 #: src/ui/window.ui:14
 msgid "Lowercase Hexadecimal"
 msgstr "十六進位小寫"
@@ -261,15 +291,15 @@ msgstr "十六進位小寫"
 msgid "Uppercase Hexadecimal"
 msgstr "十六進位大寫"
 
-#: src/ui/window.ui:43
+#: src/ui/window.ui:44
 msgid "_Add"
 msgstr ""
 
-#: src/ui/window.ui:70
+#: src/ui/window.ui:71
 msgid "_Remove"
 msgstr ""
 
-#: src/ui/window.ui:97
+#: src/ui/window.ui:98
 msgid "Clear"
 msgstr ""
 
@@ -286,46 +316,42 @@ msgid "_Preferences"
 msgstr ""
 
 #: src/ui/window.ui:165
+msgid "_Keyboard Shortcuts"
+msgstr ""
+
+#: src/ui/window.ui:170
 msgid "_About"
 msgstr ""
 
-#: src/ui/window.ui:260 src/ui/window.ui:646
+#: src/ui/window.ui:264 src/ui/window.ui:650
 msgid "File"
 msgstr "檔案"
 
-#: src/ui/window.ui:273
-msgid "File List"
-msgstr ""
-
-#: src/ui/window.ui:286
+#: src/ui/window.ui:290
 msgid "Text"
 msgstr ""
 
-#: src/ui/window.ui:339
+#: src/ui/window.ui:343
 msgid "File:"
 msgstr "檔案："
 
-#: src/ui/window.ui:351
+#: src/ui/window.ui:355
 msgid "Text:"
 msgstr "純文字:"
 
-#: src/ui/window.ui:895
+#: src/ui/window.ui:896
 msgid "Preferences"
 msgstr ""
 
-#: src/ui/window.ui:910
-msgid "_Close"
-msgstr ""
-
-#: src/ui/window.ui:942
+#: src/ui/window.ui:917
 msgid "Hash Functions"
 msgstr ""
 
-#: src/ui/window.ui:970
+#: src/ui/window.ui:945
 msgid "MAC Functions"
 msgstr ""
 
-#: src/ui/window.ui:990
+#: src/ui/window.ui:965
 msgid "Output Format:"
 msgstr ""
 
