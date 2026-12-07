@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: https://hosted.weblate.org/projects/gtkhash/translations/\n"
 "POT-Creation-Date: 2026-12-07 01:13+0100\n"
-"PO-Revision-Date: 2026-12-06 09:27+0000\n"
+"PO-Revision-Date: 2026-12-07 00:15+0000\n"
 "Last-Translator: Tristan Heaven <tristan@tristanheaven.net>\n"
 "Language-Team: English (United States) <https://hosted.weblate.org/projects/gtkhash/translations/en_US/>\n"
 "Language: en_US\n"
@@ -260,7 +260,7 @@ msgstr "File List"
 
 #: src/ui/gtk/help-overlay.ui:17
 msgid "Search"
-msgstr ""
+msgstr "Search"
 
 #: src/ui/gtk/help-overlay.ui:24
 msgid "Remove selected files"
@@ -272,11 +272,11 @@ msgstr "General"
 
 #: src/ui/gtk/help-overlay.ui:51
 msgid "Next view"
-msgstr ""
+msgstr "Next view"
 
 #: src/ui/gtk/help-overlay.ui:58
 msgid "Previous view"
-msgstr ""
+msgstr "Previous view"
 
 #: src/ui/gtk/help-overlay.ui:65
 msgid "Menu"
@@ -284,11 +284,11 @@ msgstr "Menu"
 
 #: src/ui/gtk/help-overlay.ui:72
 msgid "Open checksum file"
-msgstr ""
+msgstr "Open checksum file"
 
 #: src/ui/gtk/help-overlay.ui:79
 msgid "Save checksum file"
-msgstr ""
+msgstr "Save checksum file"
 
 #: src/ui/gtk/help-overlay.ui:86 src/ui/window.ui:896
 msgid "Preferences"
