@@ -800,10 +800,11 @@ void gui_set_state(const enum gui_state_e state)
 	gtk_widget_set_sensitive(GTK_WIDGET(gui.hbox_output), !busy);
 	gtk_widget_set_sensitive(GTK_WIDGET(gui.treeview), !busy);
 
-	g_simple_action_set_enabled(gui.action_win_open, !busy);
 	gtk_widget_set_sensitive(GTK_WIDGET(gui.togglebutton_view_file), !busy);
 	gtk_widget_set_sensitive(GTK_WIDGET(gui.togglebutton_view_text), !busy);
 	gtk_widget_set_sensitive(GTK_WIDGET(gui.togglebutton_view_file_list), !busy);
+	g_simple_action_set_enabled(gui.action_win_view_next, !busy);
+	g_simple_action_set_enabled(gui.action_win_view_prev, !busy);
 
 	gtk_widget_set_sensitive(GTK_WIDGET(gui.dialog_grid), !busy);
 	gtk_widget_set_sensitive(GTK_WIDGET(gui.dialog_togglebutton_show_hmac), !busy);
@@ -819,6 +820,7 @@ void gui_set_state(const enum gui_state_e state)
 		list_update_status_now();
 	}
 
+	g_simple_action_set_enabled(gui.action_win_open, !busy);
 	gui_action_win_save_as_set_enabled();
 }
 

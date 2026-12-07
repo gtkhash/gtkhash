@@ -27,7 +27,8 @@
 #include "uri-digest.h"
 #include "hash/hash-func.h"
 
-#define GUI_VIEW_IS_VALID(X) (((X) >= 0) && ((X) <= GUI_VIEW_FILE_LIST))
+#define GUI_VIEWS_N (GUI_VIEW_TEXT + 1)
+#define GUI_VIEW_IS_VALID(X) (((X) >= 0) && ((X) < GUI_VIEWS_N))
 #define GUI_STATE_IS_VALID(X) (((X) >= 0) && ((X) <= GUI_STATE_BUSY))
 
 #define GUI_ICON_CHECK_MATCH "object-select-symbolic"
@@ -38,8 +39,8 @@
 enum gui_view_e {
 	GUI_VIEW_INVALID = -1,
 	GUI_VIEW_FILE,
-	GUI_VIEW_TEXT,
 	GUI_VIEW_FILE_LIST,
+	GUI_VIEW_TEXT,
 };
 
 enum gui_state_e {
@@ -51,6 +52,7 @@ enum gui_state_e {
 extern struct gui_s {
 	GtkApplication *application;
 	GtkApplicationWindow *window;
+	GSimpleAction *action_win_view_next, *action_win_view_prev;
 	GSimpleAction *action_win_open, *action_win_save_as;
 	GSimpleAction *action_win_add, *action_win_remove, *action_win_clear;
 	GSimpleAction *action_win_hash, *action_win_stop;

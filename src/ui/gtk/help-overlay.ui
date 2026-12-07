@@ -13,6 +13,13 @@
             <property name="visible">True</property>
             <child>
               <object class="GtkShortcutsShortcut">
+                <property name="action-name">win.search</property>
+                <property name="title" translatable="yes">Search</property>
+                <property name="visible">True</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcutsShortcut">
                 <property name="action-name">win.remove</property>
                 <property name="title" translatable="yes">Remove selected files</property>
                 <property name="visible">True</property>
@@ -26,6 +33,13 @@
             <property name="visible">True</property>
             <child>
               <object class="GtkShortcutsShortcut">
+                <property name="action-name">win.hash</property>
+                <property name="title" translatable="yes">Hash</property>
+                <property name="visible">True</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcutsShortcut">
                 <property name="action-name">win.stop</property>
                 <property name="title" translatable="yes">Stop</property>
                 <property name="visible">True</property>
@@ -33,8 +47,50 @@
             </child>
             <child>
               <object class="GtkShortcutsShortcut">
+                <property name="action-name">win.view-next</property>
+                <property name="title" translatable="yes">Next view</property>
+                <property name="visible">True</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcutsShortcut">
+                <property name="action-name">win.view-prev</property>
+                <property name="title" translatable="yes">Previous view</property>
+                <property name="visible">True</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcutsShortcut">
                 <property name="action-name">win.menu</property>
                 <property name="title" translatable="yes">Menu</property>
+                <property name="visible">True</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcutsShortcut">
+                <property name="action-name">win.open</property>
+                <property name="title" translatable="yes">Open checksum file</property>
+                <property name="visible">True</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcutsShortcut">
+                <property name="action-name">win.save-as</property>
+                <property name="title" translatable="yes">Save checksum file</property>
+                <property name="visible">True</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcutsShortcut">
+                <property name="action-name">app.prefs</property>
+                <property name="title" translatable="yes">Preferences</property>
+                <property name="visible">True</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcutsShortcut">
+                <property name="action-name">win.show-help-overlay</property>
+                <property name="title" translatable="yes">Shortcuts</property>
                 <property name="visible">True</property>
               </object>
             </child>
@@ -49,13 +105,6 @@
               <object class="GtkShortcutsShortcut">
                 <property name="action-name">app.quit</property>
                 <property name="title" translatable="yes">Quit application</property>
-                <property name="visible">True</property>
-              </object>
-            </child>
-            <child>
-              <object class="GtkShortcutsShortcut">
-                <property name="action-name">win.show-help-overlay</property>
-                <property name="title" translatable="yes">Shortcuts</property>
                 <property name="visible">True</property>
               </object>
             </child>
