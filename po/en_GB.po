@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gtkhash\n"
 "Report-Msgid-Bugs-To: https://hosted.weblate.org/projects/gtkhash/translations/\n"
-"POT-Creation-Date: 2026-12-06 10:24+0100\n"
+"POT-Creation-Date: 2026-12-07 01:13+0100\n"
 "PO-Revision-Date: 2026-12-06 09:27+0000\n"
 "Last-Translator: Tristan Heaven <tristan@tristanheaven.net>\n"
 "Language-Team: English (United Kingdom) <https://hosted.weblate.org/projects/gtkhash/translations/en_GB/>\n"
@@ -79,11 +79,11 @@ msgstr "GtkHash for Thunar"
 msgid "Open Checksum File"
 msgstr "Open Checksum File"
 
-#: src/callbacks.c:73 src/callbacks.c:118 src/callbacks.c:224
+#: src/callbacks.c:73 src/callbacks.c:118 src/callbacks.c:240
 msgid "_Cancel"
 msgstr "_Cancel"
 
-#: src/callbacks.c:74 src/callbacks.c:225
+#: src/callbacks.c:74 src/callbacks.c:241
 msgid "_Open"
 msgstr "_Open"
 
@@ -95,7 +95,7 @@ msgstr "Save Checksum File"
 msgid "_Save"
 msgstr "_Save"
 
-#: src/callbacks.c:196
+#: src/callbacks.c:212
 msgid "translator-credits"
 msgstr ""
 "Abhishek https://launchpad.net/~ar.abhishek\n"
@@ -103,11 +103,11 @@ msgstr ""
 "Stefan Pynappels https://launchpad.net/~stefan-pynappels\n"
 "Tristan Heaven"
 
-#: src/callbacks.c:223
+#: src/callbacks.c:239
 msgid "Select Files"
 msgstr "Select Files"
 
-#: src/callbacks.c:520 src/extensions/common/properties.c:239
+#: src/callbacks.c:542 src/extensions/common/properties.c:239
 msgid "_Show HMAC Key"
 msgstr "_Show HMAC Key"
 
@@ -153,13 +153,14 @@ msgstr "Paste checksum"
 msgid "HMAC Key:"
 msgstr "HMAC Key:"
 
-#: src/extensions/common/ui/properties.ui:275 src/ui/gtk/help-overlay.ui:30
+#: src/extensions/common/ui/properties.ui:275 src/ui/gtk/help-overlay.ui:44
 #: src/ui/window.ui:854
 msgid "Stop"
 msgstr "Stop"
 
 #. Alternatively: 'Compute', 'Calculate', 'Start'
-#: src/extensions/common/ui/properties.ui:312 src/ui/window.ui:820
+#: src/extensions/common/ui/properties.ui:312 src/ui/gtk/help-overlay.ui:37
+#: src/ui/window.ui:820
 msgid "Hash"
 msgstr "Hash"
 
@@ -167,11 +168,11 @@ msgstr "Hash"
 msgid "Discarding invalid characters from digest"
 msgstr "Discarding invalid characters from digest"
 
-#: src/gui.c:983
+#: src/gui.c:985
 msgid "Checksum Files (*.sha256, *.sfv, …)"
 msgstr "Checksum Files (*.sha256, *.sfv, …)"
 
-#: src/gui.c:995
+#: src/gui.c:997
 msgid "All Files"
 msgstr "All Files"
 
@@ -265,28 +266,52 @@ msgid "File List"
 msgstr "File List"
 
 #: src/ui/gtk/help-overlay.ui:17
+msgid "Search"
+msgstr ""
+
+#: src/ui/gtk/help-overlay.ui:24
 msgid "Remove selected files"
 msgstr "Remove selected files"
 
-#: src/ui/gtk/help-overlay.ui:25
+#: src/ui/gtk/help-overlay.ui:32
 msgid "General"
 msgstr "General"
 
-#: src/ui/gtk/help-overlay.ui:37
+#: src/ui/gtk/help-overlay.ui:51
+msgid "Next view"
+msgstr ""
+
+#: src/ui/gtk/help-overlay.ui:58
+msgid "Previous view"
+msgstr ""
+
+#: src/ui/gtk/help-overlay.ui:65
 msgid "Menu"
 msgstr "Menu"
 
-#: src/ui/gtk/help-overlay.ui:44
+#: src/ui/gtk/help-overlay.ui:72
+msgid "Open checksum file"
+msgstr ""
+
+#: src/ui/gtk/help-overlay.ui:79
+msgid "Save checksum file"
+msgstr ""
+
+#: src/ui/gtk/help-overlay.ui:86 src/ui/window.ui:896
+msgid "Preferences"
+msgstr "Preferences"
+
+#: src/ui/gtk/help-overlay.ui:93
+msgid "Shortcuts"
+msgstr "Shortcuts"
+
+#: src/ui/gtk/help-overlay.ui:100
 msgid "Close window"
 msgstr "Close window"
 
-#: src/ui/gtk/help-overlay.ui:51
+#: src/ui/gtk/help-overlay.ui:107
 msgid "Quit application"
 msgstr "Quit application"
-
-#: src/ui/gtk/help-overlay.ui:58
-msgid "Shortcuts"
-msgstr "Shortcuts"
 
 #: src/ui/window.ui:14
 msgid "Lowercase Hexadecimal"
@@ -343,10 +368,6 @@ msgstr "File:"
 #: src/ui/window.ui:355
 msgid "Text:"
 msgstr "Text:"
-
-#: src/ui/window.ui:896
-msgid "Preferences"
-msgstr "Preferences"
 
 #: src/ui/window.ui:917
 msgid "Hash Functions"

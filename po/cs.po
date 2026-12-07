@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gtkhash\n"
 "Report-Msgid-Bugs-To: https://hosted.weblate.org/projects/gtkhash/translations/\n"
-"POT-Creation-Date: 2026-12-06 10:24+0100\n"
+"POT-Creation-Date: 2026-12-07 01:13+0100\n"
 "PO-Revision-Date: 2026-11-30 16:51+0000\n"
 "Last-Translator: GoodMirek <goodmirek@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/gtkhash/translations/cs/>\n"
@@ -81,11 +81,11 @@ msgstr "GtkHash pro Thunar"
 msgid "Open Checksum File"
 msgstr "Otevřít soubor s kontrolními součty"
 
-#: src/callbacks.c:73 src/callbacks.c:118 src/callbacks.c:224
+#: src/callbacks.c:73 src/callbacks.c:118 src/callbacks.c:240
 msgid "_Cancel"
 msgstr "_Storno"
 
-#: src/callbacks.c:74 src/callbacks.c:225
+#: src/callbacks.c:74 src/callbacks.c:241
 msgid "_Open"
 msgstr "_Otevřít"
 
@@ -97,7 +97,7 @@ msgstr "Uložit soubor s kontrolními součty"
 msgid "_Save"
 msgstr "_Uložit"
 
-#: src/callbacks.c:196
+#: src/callbacks.c:212
 msgid "translator-credits"
 msgstr ""
 "Jakub Žáček https://launchpad.net/~dawon\n"
@@ -105,11 +105,11 @@ msgstr ""
 "Martin \"sachy\" Šácha https://launchpad.net/~sachy\n"
 "Zbyněk Schwarz https://launchpad.net/~tsbook"
 
-#: src/callbacks.c:223
+#: src/callbacks.c:239
 msgid "Select Files"
 msgstr "Vyberte soubory"
 
-#: src/callbacks.c:520 src/extensions/common/properties.c:239
+#: src/callbacks.c:542 src/extensions/common/properties.c:239
 msgid "_Show HMAC Key"
 msgstr "_Zobrazit HMAC klíč"
 
@@ -156,13 +156,14 @@ msgstr "Vložit kontrolní součet"
 msgid "HMAC Key:"
 msgstr "HMAC klíč:"
 
-#: src/extensions/common/ui/properties.ui:275 src/ui/gtk/help-overlay.ui:30
+#: src/extensions/common/ui/properties.ui:275 src/ui/gtk/help-overlay.ui:44
 #: src/ui/window.ui:854
 msgid "Stop"
 msgstr ""
 
 #. Alternatively: 'Compute', 'Calculate', 'Start'
-#: src/extensions/common/ui/properties.ui:312 src/ui/window.ui:820
+#: src/extensions/common/ui/properties.ui:312 src/ui/gtk/help-overlay.ui:37
+#: src/ui/window.ui:820
 msgid "Hash"
 msgstr ""
 
@@ -170,11 +171,11 @@ msgstr ""
 msgid "Discarding invalid characters from digest"
 msgstr "Zahazování neplatných znaků z výtahu (digest)"
 
-#: src/gui.c:983
+#: src/gui.c:985
 msgid "Checksum Files (*.sha256, *.sfv, …)"
 msgstr "Soubory s kontrolními součty (*.sha256, *.sfv, ...)"
 
-#: src/gui.c:995
+#: src/gui.c:997
 msgid "All Files"
 msgstr "Všechny soubory"
 
@@ -268,27 +269,51 @@ msgid "File List"
 msgstr "Seznam souborů"
 
 #: src/ui/gtk/help-overlay.ui:17
+msgid "Search"
+msgstr ""
+
+#: src/ui/gtk/help-overlay.ui:24
 msgid "Remove selected files"
 msgstr ""
 
-#: src/ui/gtk/help-overlay.ui:25
+#: src/ui/gtk/help-overlay.ui:32
 msgid "General"
 msgstr ""
 
-#: src/ui/gtk/help-overlay.ui:37
-msgid "Menu"
-msgstr ""
-
-#: src/ui/gtk/help-overlay.ui:44
-msgid "Close window"
-msgstr ""
-
 #: src/ui/gtk/help-overlay.ui:51
-msgid "Quit application"
+msgid "Next view"
 msgstr ""
 
 #: src/ui/gtk/help-overlay.ui:58
+msgid "Previous view"
+msgstr ""
+
+#: src/ui/gtk/help-overlay.ui:65
+msgid "Menu"
+msgstr ""
+
+#: src/ui/gtk/help-overlay.ui:72
+msgid "Open checksum file"
+msgstr ""
+
+#: src/ui/gtk/help-overlay.ui:79
+msgid "Save checksum file"
+msgstr ""
+
+#: src/ui/gtk/help-overlay.ui:86 src/ui/window.ui:896
+msgid "Preferences"
+msgstr "Předvolby"
+
+#: src/ui/gtk/help-overlay.ui:93
 msgid "Shortcuts"
+msgstr ""
+
+#: src/ui/gtk/help-overlay.ui:100
+msgid "Close window"
+msgstr ""
+
+#: src/ui/gtk/help-overlay.ui:107
+msgid "Quit application"
 msgstr ""
 
 #: src/ui/window.ui:14
@@ -346,10 +371,6 @@ msgstr "Soubor:"
 #: src/ui/window.ui:355
 msgid "Text:"
 msgstr "Text:"
-
-#: src/ui/window.ui:896
-msgid "Preferences"
-msgstr "Předvolby"
 
 #: src/ui/window.ui:917
 msgid "Hash Functions"
