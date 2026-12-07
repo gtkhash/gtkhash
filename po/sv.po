@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: gtkhash\n"
 "Report-Msgid-Bugs-To: https://hosted.weblate.org/projects/gtkhash/translations/\n"
 "POT-Creation-Date: 2026-12-07 01:13+0100\n"
-"PO-Revision-Date: 2026-12-06 11:56+0000\n"
+"PO-Revision-Date: 2026-12-07 07:51+0000\n"
 "Last-Translator: bittin1ddc447d824349b2 <bittin1ddc447d824349b2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/gtkhash/translations/sv/>\n"
 "Language: sv\n"
@@ -266,7 +266,7 @@ msgstr "Fil lista"
 
 #: src/ui/gtk/help-overlay.ui:17
 msgid "Search"
-msgstr ""
+msgstr "Sök"
 
 #: src/ui/gtk/help-overlay.ui:24
 msgid "Remove selected files"
@@ -278,11 +278,11 @@ msgstr "Allmäna"
 
 #: src/ui/gtk/help-overlay.ui:51
 msgid "Next view"
-msgstr ""
+msgstr "Nästa vy"
 
 #: src/ui/gtk/help-overlay.ui:58
 msgid "Previous view"
-msgstr ""
+msgstr "Föregående vy"
 
 #: src/ui/gtk/help-overlay.ui:65
 msgid "Menu"
@@ -290,11 +290,11 @@ msgstr "Meny"
 
 #: src/ui/gtk/help-overlay.ui:72
 msgid "Open checksum file"
-msgstr ""
+msgstr "Öppna kontrollsummafil"
 
 #: src/ui/gtk/help-overlay.ui:79
 msgid "Save checksum file"
-msgstr ""
+msgstr "Spara kontrollsummafil"
 
 #: src/ui/gtk/help-overlay.ui:86 src/ui/window.ui:896
 msgid "Preferences"

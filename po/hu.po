@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: https://hosted.weblate.org/projects/gtkhash/translations/\n"
 "POT-Creation-Date: 2026-12-07 01:13+0100\n"
-"PO-Revision-Date: 2026-11-30 05:51+0000\n"
+"PO-Revision-Date: 2026-12-07 02:51+0000\n"
 "Last-Translator: Szia Tomi <sziatomi@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Hungarian <https://hosted.weblate.org/projects/gtkhash/translations/hu/>\n"
 "Language: hu\n"
@@ -20,7 +20,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 
 #: data/applications/org.gtkhash.gtkhash.desktop.in:2
 msgid "GtkHash"
@@ -154,13 +154,13 @@ msgstr "HMAC kulcs:"
 #: src/extensions/common/ui/properties.ui:275 src/ui/gtk/help-overlay.ui:44
 #: src/ui/window.ui:854
 msgid "Stop"
-msgstr ""
+msgstr "Állj"
 
 #. Alternatively: 'Compute', 'Calculate', 'Start'
 #: src/extensions/common/ui/properties.ui:312 src/ui/gtk/help-overlay.ui:37
 #: src/ui/window.ui:820
 msgid "Hash"
-msgstr ""
+msgstr "Indítás"
 
 #: src/gui.c:338
 msgid "Discarding invalid characters from digest"
@@ -261,39 +261,39 @@ msgstr "[FÁJL|URI...]"
 
 #: src/ui/gtk/help-overlay.ui:12 src/ui/window.ui:277
 msgid "File List"
-msgstr "Fájl_lista"
+msgstr "Fájllista"
 
 #: src/ui/gtk/help-overlay.ui:17
 msgid "Search"
-msgstr ""
+msgstr "Keresés"
 
 #: src/ui/gtk/help-overlay.ui:24
 msgid "Remove selected files"
-msgstr ""
+msgstr "A kijelölt fájlok eltávolítása"
 
 #: src/ui/gtk/help-overlay.ui:32
 msgid "General"
-msgstr ""
+msgstr "Általános"
 
 #: src/ui/gtk/help-overlay.ui:51
 msgid "Next view"
-msgstr ""
+msgstr "Következő nézet"
 
 #: src/ui/gtk/help-overlay.ui:58
 msgid "Previous view"
-msgstr ""
+msgstr "Előző nézet"
 
 #: src/ui/gtk/help-overlay.ui:65
 msgid "Menu"
-msgstr ""
+msgstr "Menü"
 
 #: src/ui/gtk/help-overlay.ui:72
 msgid "Open checksum file"
-msgstr ""
+msgstr "Ellenőrzőösszeg-fájl megnyitása"
 
 #: src/ui/gtk/help-overlay.ui:79
 msgid "Save checksum file"
-msgstr ""
+msgstr "Ellenőrzőösszeg-fájl mentése"
 
 #: src/ui/gtk/help-overlay.ui:86 src/ui/window.ui:896
 msgid "Preferences"
@@ -301,15 +301,15 @@ msgstr "Beállítások"
 
 #: src/ui/gtk/help-overlay.ui:93
 msgid "Shortcuts"
-msgstr ""
+msgstr "Billentyűkombinációk"
 
 #: src/ui/gtk/help-overlay.ui:100
 msgid "Close window"
-msgstr ""
+msgstr "Ablak bezárása"
 
 #: src/ui/gtk/help-overlay.ui:107
 msgid "Quit application"
-msgstr ""
+msgstr "Kilépés az alkalmazásból"
 
 #: src/ui/window.ui:14
 msgid "Lowercase Hexadecimal"
@@ -345,7 +345,7 @@ msgstr "_Beállítások"
 
 #: src/ui/window.ui:165
 msgid "_Keyboard Shortcuts"
-msgstr ""
+msgstr "_Billentyűkombinációk"
 
 #: src/ui/window.ui:170
 msgid "_About"
