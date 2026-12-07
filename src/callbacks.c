@@ -150,6 +150,22 @@ static void on_action_app_prefs(G_GNUC_UNUSED GSimpleAction *action, G_GNUC_UNUS
 	gtk_widget_show(GTK_WIDGET(gui.dialog));
 }
 
+static void on_action_win_view_next(G_GNUC_UNUSED GSimpleAction *action, G_GNUC_UNUSED GVariant *param,
+	G_GNUC_UNUSED void *data)
+{
+	g_assert(GUI_VIEW_IS_VALID(gui.view));
+
+	gui_set_view((gui.view + 1) % GUI_VIEWS_N);
+}
+
+static void on_action_win_view_prev(G_GNUC_UNUSED GSimpleAction *action, G_GNUC_UNUSED GVariant *param,
+	G_GNUC_UNUSED void *data)
+{
+	g_assert(GUI_VIEW_IS_VALID(gui.view));
+
+	gui_set_view((gui.view + GUI_VIEWS_N - 1) % GUI_VIEWS_N);
+}
+
 static void on_togglebutton_view_toggled(GtkToggleButton *button, G_GNUC_UNUSED void *data)
 {
 	if (!gtk_toggle_button_get_active(button))
@@ -381,6 +397,12 @@ static void on_treeview_drag_data_received(GtkWidget *widget, GdkDragContext *co
 	gtk_drag_finish(context, true, true, t);
 }
 
+static void on_action_win_search(G_GNUC_UNUSED GSimpleAction *action, G_GNUC_UNUSED GVariant *param,
+	G_GNUC_UNUSED void *data)
+{
+	gtk_widget_grab_focus(GTK_WIDGET(gui.searchentry));
+}
+
 static void on_treeview_start_interactive_search(G_GNUC_UNUSED GtkTreeView *treeview,
 	G_GNUC_UNUSED void *data)
 {
@@ -554,28 +576,40 @@ static void callbacks_init_app_actions(GtkApplication *app)
 	g_action_map_add_action_entries(G_ACTION_MAP(app), entries, G_N_ELEMENTS(entries), NULL);
 
 	gtk_application_set_accels_for_action(app, "app.quit", (const char *[]){ "<Primary>q", NULL });
+	gtk_application_set_accels_for_action(app, "app.prefs", (const char *[]){ "<Primary>comma", NULL });
 }
 
 static void callbacks_init_win_actions(GtkApplication *app, GtkApplicationWindow *win)
 {
 	static const GActionEntry entries[] = {
-		{ .name = "close",   .activate = on_action_win_close },
-		{ .name = "menu",    .activate = on_action_win_menu },
-		{ .name = "open",    .activate = on_action_win_open },
-		{ .name = "save-as", .activate = on_action_win_save_as },
-		{ .name = "add",     .activate = on_action_win_add },
-		{ .name = "remove",  .activate = on_action_win_remove },
-		{ .name = "clear",   .activate = on_action_win_clear },
-		{ .name = "hash",    .activate = on_action_win_hash },
-		{ .name = "stop",    .activate = on_action_win_stop },
+		{ .name = "close",     .activate = on_action_win_close },
+		{ .name = "view-next", .activate = on_action_win_view_next },
+		{ .name = "view-prev", .activate = on_action_win_view_prev },
+		{ .name = "menu",      .activate = on_action_win_menu },
+		{ .name = "open",      .activate = on_action_win_open },
+		{ .name = "save-as",   .activate = on_action_win_save_as },
+		{ .name = "add",       .activate = on_action_win_add },
+		{ .name = "remove",    .activate = on_action_win_remove },
+		{ .name = "clear",     .activate = on_action_win_clear },
+		{ .name = "search",    .activate = on_action_win_search },
+		{ .name = "hash",      .activate = on_action_win_hash },
+		{ .name = "stop",      .activate = on_action_win_stop },
 	};
 	g_action_map_add_action_entries(G_ACTION_MAP(win), entries, G_N_ELEMENTS(entries), NULL);
 
 	gtk_application_set_accels_for_action(app, "win.close", (const char *[]){ "<Primary>w", NULL });
+	gtk_application_set_accels_for_action(app, "win.view-next", (const char *[]){ "<Primary>Page_Down", NULL });
+	gtk_application_set_accels_for_action(app, "win.view-prev", (const char *[]){ "<Primary>Page_Up", NULL });
 	gtk_application_set_accels_for_action(app, "win.menu", (const char *[]){ "F10", NULL });
+	gtk_application_set_accels_for_action(app, "win.open", (const char *[]){ "<Primary>o", NULL });
+	gtk_application_set_accels_for_action(app, "win.save-as", (const char *[]){ "<Primary>s", "<Primary><Shift>s", NULL });
 	gtk_application_set_accels_for_action(app, "win.remove", (const char *[]){ "Delete", "KP_Delete", NULL });
+	gtk_application_set_accels_for_action(app, "win.search", (const char *[]){ "<Primary>f", NULL });
+	gtk_application_set_accels_for_action(app, "win.hash", (const char *[]){ "F5", "<Primary>r", NULL });
 	gtk_application_set_accels_for_action(app, "win.stop", (const char *[]){ "Escape", NULL });
 
+	gui.action_win_view_next = G_SIMPLE_ACTION(g_action_map_lookup_action(G_ACTION_MAP(win), "view-next"));
+	gui.action_win_view_prev = G_SIMPLE_ACTION(g_action_map_lookup_action(G_ACTION_MAP(win), "view-prev"));
 	gui.action_win_open = G_SIMPLE_ACTION(g_action_map_lookup_action(G_ACTION_MAP(win), "open"));
 	gui.action_win_save_as = G_SIMPLE_ACTION(g_action_map_lookup_action(G_ACTION_MAP(win), "save-as"));
 	gui.action_win_add = G_SIMPLE_ACTION(g_action_map_lookup_action(G_ACTION_MAP(win), "add"));
@@ -583,6 +617,9 @@ static void callbacks_init_win_actions(GtkApplication *app, GtkApplicationWindow
 	gui.action_win_clear = G_SIMPLE_ACTION(g_action_map_lookup_action(G_ACTION_MAP(win), "clear"));
 	gui.action_win_hash = G_SIMPLE_ACTION(g_action_map_lookup_action(G_ACTION_MAP(win), "hash"));
 	gui.action_win_stop = G_SIMPLE_ACTION(g_action_map_lookup_action(G_ACTION_MAP(win), "stop"));
+
+	g_object_bind_property(gui.togglebutton_view_file_list, "active",
+		g_action_map_lookup_action(G_ACTION_MAP(win), "search"), "enabled", G_BINDING_SYNC_CREATE);
 }
 
 void callbacks_actions_init(void)
