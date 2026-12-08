@@ -143,6 +143,7 @@
             libblake3
             libgcrypt
             librsvg # libpixbufloader_svg
+            libsodium
             libxml2 # xmllint
             mbedtls
             meson

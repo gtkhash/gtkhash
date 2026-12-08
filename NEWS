@@ -4,6 +4,7 @@ Released: 0001-01-01
 
 Features:
   * Added Keyboard Shortcuts help
+  * Added optional support for libsodium
 
 Version 2.0
 -----------

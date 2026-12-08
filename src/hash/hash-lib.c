@@ -50,6 +50,9 @@
 #if ENABLE_NETTLE
 	HASH_LIB_DECL(nettle)
 #endif
+#if ENABLE_SODIUM
+	HASH_LIB_DECL(sodium)
+#endif
 #if ENABLE_XXHASH
 	HASH_LIB_DECL(xxhash)
 #endif
@@ -78,23 +81,26 @@ static const struct {
 #if ENABLE_BLAKE3
 	HASH_LIB_DATA(blake3)
 #endif
-#if ENABLE_XXHASH
-	HASH_LIB_DATA(xxhash)
-#endif
 #if ENABLE_GCRYPT
 	HASH_LIB_DATA(gcrypt)
-#endif
-#if ENABLE_BLAKE2
-	HASH_LIB_DATA(blake2)
 #endif
 #if ENABLE_LIBCRYPTO
 	HASH_LIB_DATA(libcrypto)
 #endif
+#if ENABLE_NETTLE
+	HASH_LIB_DATA(nettle)
+#endif
+#if ENABLE_SODIUM
+	HASH_LIB_DATA(sodium)
+#endif
+#if ENABLE_BLAKE2
+	HASH_LIB_DATA(blake2)
+#endif
 #if ENABLE_MBEDTLS
 	HASH_LIB_DATA(mbedtls)
 #endif
-#if ENABLE_NETTLE
-	HASH_LIB_DATA(nettle)
+#if ENABLE_XXHASH
+	HASH_LIB_DATA(xxhash)
 #endif
 #if ENABLE_ZLIB
 	HASH_LIB_DATA(zlib)

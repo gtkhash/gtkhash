@@ -88,6 +88,7 @@ jobs:
             libnautilus-extension-dev \
             libnemo-extension-dev \
             librsvg2-common \
+            libsodium-dev \
             libssl-dev \
             libthunarx-3-dev \
             libxml2-utils \
@@ -115,6 +116,7 @@ jobs:
             -Dlibcrypto=true \
             -Dmbedtls=true \
             -Dnettle=true \
+            -Dsodium=true \
             -Dxxhash=true \
             -Dzlib=true \
             -Dappstream=true \

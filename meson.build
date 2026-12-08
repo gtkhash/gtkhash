@@ -96,55 +96,124 @@ blake3 = get_option('blake3') ? dependency('libblake3') : no_dep
 config.set10('ENABLE_BLAKE3', get_option('blake3'))
 
 ##### GCrypt
-libgcrypt = get_option('gcrypt') ? dependency('libgcrypt', version: '>=1.6.0') : no_dep
+gcrypt = get_option('gcrypt') ? dependency('libgcrypt', version: '>=1.6.0') : no_dep
 config.set10('ENABLE_GCRYPT', get_option('gcrypt'))
 config.set_quoted('HASH_LIB_GCRYPT_MIN_VER', '1.6.0')
-detected_gcrypt_functions = []
-if cc.has_header_symbol('gcrypt.h', 'GCRY_MD_BLAKE2B_512')
-    detected_gcrypt_functions += ['BLAKE2b', 'BLAKE2s']
-endif
-if cc.has_header_symbol('gcrypt.h', 'GCRY_MD_SHA3_512')
-    detected_gcrypt_functions += ['SHA3-224', 'SHA3-256', 'SHA3-384', 'SHA3-512']
-endif
-if cc.has_header_symbol('gcrypt.h', 'GCRY_MD_SM3')
-    detected_gcrypt_functions += ['SM3']
-endif
-if cc.has_header_symbol('gcrypt.h', 'GCRY_MD_STRIBOG512')
-    detected_gcrypt_functions += ['STREEBOG256', 'STREEBOG512']
+gcrypt_funcs = [
+    'CRC32',
+    'GOST94',
+    'MD4',
+    'MD5',
+    'RIPEMD160',
+    'SHA1',
+    'SHA224',
+    'SHA256',
+    'SHA384',
+    'SHA512',
+    'TIGER',
+    'WHIRLPOOL',
+]
+if get_option('gcrypt')
+    if cc.has_header_symbol('gcrypt.h', 'GCRY_MD_BLAKE2B_512', dependencies: gcrypt)
+        gcrypt_funcs += ['BLAKE2b', 'BLAKE2s']
+    endif
+    if cc.has_header_symbol('gcrypt.h', 'GCRY_MD_SHA3_512', dependencies: gcrypt)
+        gcrypt_funcs += ['SHA3-224', 'SHA3-256', 'SHA3-384', 'SHA3-512']
+    endif
+    if cc.has_header_symbol('gcrypt.h', 'GCRY_MD_SM3', dependencies: gcrypt)
+        gcrypt_funcs += ['SM3']
+    endif
+    if cc.has_header_symbol('gcrypt.h', 'GCRY_MD_STRIBOG512', dependencies: gcrypt)
+        gcrypt_funcs += ['STREEBOG256', 'STREEBOG512']
+    endif
 endif
 
 ##### Libcrypto (openssl)
 libcrypto = get_option('libcrypto') ? dependency('libcrypto', version: '>=1.1') : no_dep
 config.set10('ENABLE_LIBCRYPTO', get_option('libcrypto'))
+libcrypto_funcs = [
+    'BLAKE2b',
+    'BLAKE2s',
+    'MD2',
+    'MD4',
+    'MD5',
+    'MDC2',
+    'RIPEMD160',
+    'SHA1',
+    'SHA224',
+    'SHA256',
+    'SHA384',
+    'SHA512',
+    'SHA3-224',
+    'SHA3-256',
+    'SHA3-384',
+    'SHA3-512',
+    'SM3',
+    'WHIRLPOOL',
+]
 
 ##### MbedTLS
 mbedtls = get_option('mbedtls') ? cc.find_library('mbedcrypto', has_headers: 'mbedtls/md.h') : no_dep
 config.set10('ENABLE_MBEDTLS', get_option('mbedtls'))
-detected_mbedtls_functions = []
-if cc.has_header_symbol('mbedtls/md.h', 'MBEDTLS_MD_CAN_SHA3_512')
-    detected_mbedtls_functions += ['SHA3-224', 'SHA3-256', 'SHA3-384', 'SHA3-512']
+mbedtls_funcs = ['MD5', 'RIPEMD160', 'SHA1', 'SHA224', 'SHA256', 'SHA384', 'SHA512']
+if get_option('mbedtls')
+    if cc.has_header_symbol('mbedtls/md.h', 'MBEDTLS_MD_CAN_SHA3_512', dependencies: mbedtls)
+        mbedtls_funcs += ['SHA3-224', 'SHA3-256', 'SHA3-384', 'SHA3-512']
+    endif
 endif
 
 ##### Nettle
 nettle = get_option('nettle') ? dependency('nettle') : no_dep
-config.set10('ENABLE_NETTLE', nettle.found())
-detected_nettle_functions = []
-if cc.has_header('nettle/sm3.h')
-    detected_nettle_functions += ['SM3']
-    config.set10('HAVE_NETTLE_SM3_H', true)
+config.set10('ENABLE_NETTLE', get_option('nettle'))
+nettle_funcs = [
+    'GOST94',
+    'MD2',
+    'MD4',
+    'MD5',
+    'RIPEMD160',
+    'SHA1',
+    'SHA224',
+    'SHA256',
+    'SHA384',
+    'SHA512',
+    'SHA3-224',
+    'SHA3-256',
+    'SHA3-384',
+    'SHA3-512',
+]
+if get_option('nettle')
+    if cc.has_header('nettle/sm3.h', dependencies: nettle)
+        nettle_funcs += ['SM3']
+        config.set10('HAVE_NETTLE_SM3_H', true)
+    endif
+    if cc.has_header('nettle/streebog.h', dependencies: nettle)
+        nettle_funcs += ['STREEBOG256', 'STREEBOG512']
+        config.set10('HAVE_NETTLE_STREEBOG_H', true)
+    endif
 endif
-if cc.has_header('nettle/streebog.h')
-    detected_nettle_functions += ['STREEBOG256', 'STREEBOG512']
-    config.set10('HAVE_NETTLE_STREEBOG_H', true)
+
+##### Sodium
+sodium = get_option('sodium') ? dependency('libsodium') : no_dep
+config.set10('ENABLE_SODIUM', get_option('sodium'))
+sodium_funcs = ['BLAKE2b']
+if get_option('sodium')
+    if cc.has_header_symbol('sodium.h', 'crypto_hash_sha256_init', dependencies: sodium)
+        config.set10('HAVE_SODIUM_SHA2', true)
+        sodium_funcs += ['SHA256', 'SHA512']
+    endif
+    if cc.has_header_symbol('sodium.h', 'crypto_hash_sha3256_init', dependencies: sodium)
+        config.set10('HAVE_SODIUM_SHA3', true)
+        sodium_funcs += ['SHA3-256', 'SHA3-512']
+    endif
 endif
 
 ##### xxHash
 xxhash = get_option('xxhash') ? dependency('libxxhash', version: '>=0.8.0') : no_dep
-config.set10('ENABLE_XXHASH', xxhash.found())
+config.set10('ENABLE_XXHASH', get_option('xxhash'))
 
 ##### Zlib
 zlib = get_option('zlib') ? dependency('zlib') : no_dep
-config.set10('ENABLE_ZLIB', zlib.found())
+config.set10('ENABLE_ZLIB', get_option('zlib'))
 
 #######################################
 # File manager extensions
@@ -203,20 +272,11 @@ summary(
 ################################################################################
 # List available hash functions
 
+# Matches order from src/hash/hash-func.h
 hash_functions = [
-    'ADLER32',
-    'BLAKE2b',
-    'BLAKE2s',
-    'BLAKE2bp',
-    'BLAKE2sp',
-    'BLAKE3',
-    'CRC32',
-    'GOST94',
     'MD2',
     'MD4',
     'MD5',
-    'MDC2',
-    'RIPEMD160',
     'SHA1',
     'SHA224',
     'SHA256',
@@ -226,106 +286,58 @@ hash_functions = [
     'SHA3-256',
     'SHA3-384',
     'SHA3-512',
-    'SM3',
-    'STREEBOG256',
-    'STREEBOG512',
+    'BLAKE2b',
+    'BLAKE2s',
+    'BLAKE2bp',
+    'BLAKE2sp',
+    'BLAKE3',
+    'RIPEMD160',
     'TIGER',
     'WHIRLPOOL',
+    'SM3',
+    'GOST94',
+    'STREEBOG256',
+    'STREEBOG512',
+    'MDC2',
+    'CRC32',
+    'ADLER32',
     'XXH32',
     'XXH64',
     'XXH3',
     'XXH128',
 ]
 
-gcrypt_funcs = detected_gcrypt_functions + [
-    'CRC32',
-    'GOST94',
-    'MD4',
-    'MD5',
-    'RIPEMD160',
-    'SHA1',
-    'SHA224',
-    'SHA256',
-    'SHA384',
-    'SHA512',
-    'TIGER',
-    'WHIRLPOOL',
-]
-
-libcrypto_funcs = [
-    'BLAKE2b',
-    'BLAKE2s',
-    'MD2',
-    'MD4',
-    'MD5',
-    'MDC2',
-    'RIPEMD160',
-    'SHA1',
-    'SHA224',
-    'SHA256',
-    'SHA384',
-    'SHA512',
-    'SHA3-224',
-    'SHA3-256',
-    'SHA3-384',
-    'SHA3-512',
-    'SM3',
-    'WHIRLPOOL',
-]
-
-mbedtls_funcs = detected_mbedtls_functions + [
-    'MD5',
-    'RIPEMD160',
-    'SHA1',
-    'SHA224',
-    'SHA256',
-    'SHA384',
-    'SHA512',
-]
-
-nettle_funcs = detected_nettle_functions + [
-    'GOST94',
-    'MD2',
-    'MD4',
-    'MD5',
-    'RIPEMD160',
-    'SHA1',
-    'SHA224',
-    'SHA256',
-    'SHA384',
-    'SHA512',
-    'SHA3-224',
-    'SHA3-256',
-    'SHA3-384',
-    'SHA3-512',
-]
-
 # Matches preferred order from src/hash/hash-lib.c
 hash_libs = {
     'blake3': ['BLAKE3'],
-    'xxhash': ['XXH32', 'XXH64', 'XXH3', 'XXH128'],
     'gcrypt': gcrypt_funcs,
-    'blake2': ['BLAKE2b', 'BLAKE2s', 'BLAKE2bp', 'BLAKE2sp'],
     'libcrypto': libcrypto_funcs,
-    'mbedtls': mbedtls_funcs,
     'nettle': nettle_funcs,
+    'sodium': sodium_funcs,
+    'blake2': ['BLAKE2b', 'BLAKE2s', 'BLAKE2bp', 'BLAKE2sp'],
+    'mbedtls': mbedtls_funcs,
+    'xxhash': ['XXH32', 'XXH64', 'XXH3', 'XXH128'],
     'zlib': ['ADLER32', 'CRC32'],
     'glib': ['MD5', 'SHA1', 'SHA256', 'SHA384', 'SHA512'],
 }
 
-functions_provided = {'Hash Function': 'Preferred Implementation'}
+libraries = {}
+foreach lib : hash_libs.keys()
+    libraries += {lib: lib == 'glib' or get_option(lib)}
+endforeach
+summary(libraries, section: 'Libraries')
+
+functions_provided = {}
 foreach function : hash_functions
     provide = []
     foreach lib, functions : hash_libs
-        lib_enabled = (lib == 'glib') or (config.get('ENABLE_' + lib.to_upper()) == 1)
-        if lib_enabled and functions.contains(function)
+        if libraries[lib] and functions.contains(function)
             provide += lib
         endif
     endforeach
     functions_provided += {function: ', '.join(provide)}
 endforeach
-
-summary(functions_provided, section: 'Libraries')
+summary(functions_provided, section: 'Hash functions')
 
 ###############################################################################
 
