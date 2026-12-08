@@ -36,7 +36,7 @@ Install
 <a href="https://flathub.org/en/apps/org.gtkhash.gtkhash"><img src="https://flathub.org/api/badge?svg" alt="Flathub" height="50"/></a>
 <a href="https://snapcraft.io/gtkhash"><img src="https://snapcraft.io/en/dark/install.svg" alt="Snap Store" height="50"/></a>
 
-[![Packages](https://repology.org/badge/vertical-allrepos/gtkhash.svg?exclude_unsupported=1&columns=2)](https://repology.org/project/gtkhash/versions)]
+[![Packages](https://repology.org/badge/vertical-allrepos/gtkhash.svg?exclude_unsupported=1&columns=2)](https://repology.org/project/gtkhash/versions)
 
 Building from Source
 --------------------
@@ -45,14 +45,15 @@ Dependencies:
 * GLib (>= 2.68)
 
 Optional dependencies:
-* Libgcrypt (default)
-* libb2 (default)
 * libblake3 (default)
+* Libgcrypt (default)
+* OpenSSL
+* Nettle
+* Sodium
+* libb2 (default)
+* Mbed TLS
 * libxxhash (default)
 * zlib (default)
-* Nettle
-* OpenSSL
-* Mbed TLS
 
 To compile and run using meson:
 ```

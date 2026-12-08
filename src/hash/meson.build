@@ -27,6 +27,9 @@ endif
 if get_option('nettle')
     libhash_sources += 'hash-lib-nettle.c'
 endif
+if get_option('sodium')
+    libhash_sources += 'hash-lib-sodium.c'
+endif
 if get_option('xxhash')
     libhash_sources += 'hash-lib-xxhash.c'
 endif
@@ -38,18 +41,17 @@ libhash = static_library(
     'hash',
     libhash_sources,
     include_directories: root_include,
-    c_args: [
-        '-DIN_HASH_LIB',
-    ],
+    c_args: ['-DIN_HASH_LIB'],
     dependencies: [
         blake2,
         blake3,
+        gcrypt,
         gio,
         glib,
         libcrypto,
-        libgcrypt,
         mbedtls,
         nettle,
+        sodium,
         xxhash,
         zlib,
     ],

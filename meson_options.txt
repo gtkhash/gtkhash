@@ -4,10 +4,11 @@ option('gcrypt',         type: 'boolean', value: true,  description: 'Use Libgcr
 option('libcrypto',      type: 'boolean', value: false, description: 'Use OpenSSL libcrypto')
 option('mbedtls',        type: 'boolean', value: false, description: 'Use Mbed TLS')
 option('nettle',         type: 'boolean', value: false, description: 'Use Nettle')
+option('sodium',         type: 'boolean', value: false, description: 'Use libsodium')
 option('xxhash',         type: 'boolean', value: true,  description: 'Use libxxhash')
 option('zlib',           type: 'boolean', value: true,  description: 'Use zlib')
 
-option('appstream',           type: 'boolean', value: true, description: 'Install AppStream metadata files')
+option('appstream',      type: 'boolean', value: true,  description: 'Install AppStream metainfo')
 
 option('build-gtkhash',  type: 'boolean', value: true,  description: 'Build gtkhash binary')
 option('build-caja',     type: 'boolean', value: false, description: 'Build the Caja extension')
