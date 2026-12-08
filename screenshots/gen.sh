@@ -22,6 +22,7 @@ trap cleanup EXIT
 ISO="${T}/gtkhash.iso"
 genisoimage -quiet -output "${ISO}" /var/empty
 sha256sum "${ISO}" > "${ISO}.sha256"
+sha512sum "${ISO}" > "${ISO}.sha512"
 
 {
 	sha256sum /etc/{group,hosts,issue}
@@ -85,16 +86,16 @@ screenshot() {
 
 GTK_THEME="Adwaita" \
 	screenshot screenshots/gtkhash-screenshot-light.png \
-	-f BLAKE3 -C "${ISO}.sha256"
+	-C "${ISO}.sha512"
 
 GTK_THEME="Adwaita:dark" \
 	screenshot screenshots/gtkhash-screenshot-dark.png \
-	-f BLAKE3 -C "${ISO}.sha256"
+	-C "${ISO}.sha512"
 
 GTK_THEME="Adwaita" WINDOW_SIZE="650 400" \
 	screenshot screenshots/gtkhash-file-list.png \
-	-f -MD5 -f -SHA1 -f -CRC32 -C "${T}/etc.sha256"
+	-f -BLAKE2b -f -CRC32 -C "${T}/etc.sha256"
 
 GTK_THEME="Adwaita:dark" WINDOW_SIZE="640 240" \
 	screenshot screenshots/github-social-preview.png \
-	-f -MD5 -f -SHA1 -f -CRC32 -C "${ISO}.sha256"
+	-f -BLAKE2b -f -CRC32 -C "${ISO}.sha256"

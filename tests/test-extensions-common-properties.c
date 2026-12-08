@@ -83,9 +83,8 @@ static const struct test_data_s {
 	const char *name;
 	const char *digest;
 } test_data[] = {
-	{ "MD5",    "93b885adfe0da089cdf634904fd59f71" },
-	{ "SHA1",   "5ba93c9db0cff93f52b521d7420e43f6eda2784f" },
-	{ "SHA256", "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d" },
+	{ "SHA256",  "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d" },
+	{ "BLAKE2b", "2fa3f686df876995167e7c2e5d74c4c7b6e48f8068fe0e44208344d480f7904c36963e44115fe3eb2a3ac8694c28bcb4f5a0f3276f2e79487d8219057a506e4b" },
 };
 
 static void test_check_digest(struct fixture_s *fx, const void *data)

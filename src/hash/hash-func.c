@@ -131,9 +131,8 @@ unsigned int gtkhash_hash_func_count_enabled(const struct hash_func_s *funcs)
 static bool gtkhash_hash_func_is_default(const enum hash_func_e id)
 {
 	switch (id) {
+		case HASH_FUNC_BLAKE2B:
 		case HASH_FUNC_CRC32:
-		case HASH_FUNC_MD5:
-		case HASH_FUNC_SHA1:
 		case HASH_FUNC_SHA256:
 			return true;
 		default:

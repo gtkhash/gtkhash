@@ -6,6 +6,10 @@ Features:
   * Added Keyboard Shortcuts help
   * Added optional support for libsodium
 
+Misc:
+  * Enabled BLAKE2b in the default configuration
+  * Disabled MD5 and SHA1 in the default configuration
+
 Version 2.0
 -----------
 Released: 2026-12-01
