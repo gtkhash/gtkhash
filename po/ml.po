@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gtkhash 1.4\n"
 "Report-Msgid-Bugs-To: https://hosted.weblate.org/projects/gtkhash/translations/\n"
-"POT-Creation-Date: 2026-12-07 01:13+0100\n"
+"POT-Creation-Date: 2026-12-09 19:15+0100\n"
 "PO-Revision-Date: 2026-11-04 17:53+0000\n"
 "Last-Translator: Tristan Heaven <tristan@tristanheaven.net>\n"
 "Language-Team: Malayalam <https://hosted.weblate.org/projects/gtkhash/translations/ml/>\n"
@@ -149,13 +149,13 @@ msgid "HMAC Key:"
 msgstr ""
 
 #: src/extensions/common/ui/properties.ui:275 src/ui/gtk/help-overlay.ui:44
-#: src/ui/window.ui:854
+#: src/ui/window.ui:855
 msgid "Stop"
 msgstr ""
 
 #. Alternatively: 'Compute', 'Calculate', 'Start'
 #: src/extensions/common/ui/properties.ui:312 src/ui/gtk/help-overlay.ui:37
-#: src/ui/window.ui:820
+#: src/ui/window.ui:821
 msgid "Hash"
 msgstr ""
 
@@ -292,7 +292,7 @@ msgstr ""
 msgid "Save checksum file"
 msgstr ""
 
-#: src/ui/gtk/help-overlay.ui:86 src/ui/window.ui:896
+#: src/ui/gtk/help-overlay.ui:86 src/ui/window.ui:897
 msgid "Preferences"
 msgstr ""
 
@@ -364,15 +364,15 @@ msgstr ""
 msgid "Text:"
 msgstr "വാചകം:"
 
-#: src/ui/window.ui:917
+#: src/ui/window.ui:918
 msgid "Hash Functions"
 msgstr "ഹാഷ് പ്രവർത്തനങ്ങൾ"
 
-#: src/ui/window.ui:945
+#: src/ui/window.ui:946
 msgid "MAC Functions"
 msgstr "മാക് പ്രവർത്തനങ്ങൾ"
 
-#: src/ui/window.ui:965
+#: src/ui/window.ui:966
 msgid "Output Format:"
 msgstr ""
 
