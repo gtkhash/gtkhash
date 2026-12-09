@@ -744,6 +744,7 @@
                       <object class="GtkSearchEntry" id="searchentry">
                         <property name="caps-lock-warning">False</property>
                         <property name="input-hints">no-spellcheck</property>
+                        <property name="truncate-multiline">True</property>
                         <property name="visible">True</property>
                       </object>
                       <packing>
