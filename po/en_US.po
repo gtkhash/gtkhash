@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: https://hosted.weblate.org/projects/gtkhash/translations/\n"
-"POT-Creation-Date: 2026-12-07 01:13+0100\n"
+"POT-Creation-Date: 2026-12-09 19:15+0100\n"
 "PO-Revision-Date: 2026-12-07 00:15+0000\n"
 "Last-Translator: Tristan Heaven <tristan@tristanheaven.net>\n"
 "Language-Team: English (United States) <https://hosted.weblate.org/projects/gtkhash/translations/en_US/>\n"
@@ -147,13 +147,13 @@ msgid "HMAC Key:"
 msgstr "HMAC Key:"
 
 #: src/extensions/common/ui/properties.ui:275 src/ui/gtk/help-overlay.ui:44
-#: src/ui/window.ui:854
+#: src/ui/window.ui:855
 msgid "Stop"
 msgstr "Stop"
 
 #. Alternatively: 'Compute', 'Calculate', 'Start'
 #: src/extensions/common/ui/properties.ui:312 src/ui/gtk/help-overlay.ui:37
-#: src/ui/window.ui:820
+#: src/ui/window.ui:821
 msgid "Hash"
 msgstr "Hash"
 
@@ -290,7 +290,7 @@ msgstr "Open checksum file"
 msgid "Save checksum file"
 msgstr "Save checksum file"
 
-#: src/ui/gtk/help-overlay.ui:86 src/ui/window.ui:896
+#: src/ui/gtk/help-overlay.ui:86 src/ui/window.ui:897
 msgid "Preferences"
 msgstr "Preferences"
 
@@ -362,15 +362,15 @@ msgstr "File:"
 msgid "Text:"
 msgstr "Text:"
 
-#: src/ui/window.ui:917
+#: src/ui/window.ui:918
 msgid "Hash Functions"
 msgstr "Hash Functions"
 
-#: src/ui/window.ui:945
+#: src/ui/window.ui:946
 msgid "MAC Functions"
 msgstr "MAC Functions"
 
-#: src/ui/window.ui:965
+#: src/ui/window.ui:966
 msgid "Output Format:"
 msgstr "Output Format:"
 

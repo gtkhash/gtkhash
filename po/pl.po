@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gtkhash\n"
 "Report-Msgid-Bugs-To: https://hosted.weblate.org/projects/gtkhash/translations/\n"
-"POT-Creation-Date: 2026-12-07 01:13+0100\n"
+"POT-Creation-Date: 2026-12-09 19:15+0100\n"
 "PO-Revision-Date: 2026-12-07 07:51+0000\n"
 "Last-Translator: Matthaiks <kityn@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Polish <https://hosted.weblate.org/projects/gtkhash/translations/pl/>\n"
@@ -153,13 +153,13 @@ msgid "HMAC Key:"
 msgstr "Klucz HMAC:"
 
 #: src/extensions/common/ui/properties.ui:275 src/ui/gtk/help-overlay.ui:44
-#: src/ui/window.ui:854
+#: src/ui/window.ui:855
 msgid "Stop"
 msgstr "Zatrzymaj"
 
 #. Alternatively: 'Compute', 'Calculate', 'Start'
 #: src/extensions/common/ui/properties.ui:312 src/ui/gtk/help-overlay.ui:37
-#: src/ui/window.ui:820
+#: src/ui/window.ui:821
 msgid "Hash"
 msgstr "Oblicz"
 
@@ -296,7 +296,7 @@ msgstr "Otwórz plik sumy kontrolnej"
 msgid "Save checksum file"
 msgstr "Zapisz plik sumy kontrolnej"
 
-#: src/ui/gtk/help-overlay.ui:86 src/ui/window.ui:896
+#: src/ui/gtk/help-overlay.ui:86 src/ui/window.ui:897
 msgid "Preferences"
 msgstr "Preferencje"
 
@@ -368,15 +368,15 @@ msgstr "Plik:"
 msgid "Text:"
 msgstr "Tekst:"
 
-#: src/ui/window.ui:917
+#: src/ui/window.ui:918
 msgid "Hash Functions"
 msgstr "Funkcje sum kontrolnych"
 
-#: src/ui/window.ui:945
+#: src/ui/window.ui:946
 msgid "MAC Functions"
 msgstr "Funkcje MAC"
 
-#: src/ui/window.ui:965
+#: src/ui/window.ui:966
 msgid "Output Format:"
 msgstr "Format wyjściowy:"
 
