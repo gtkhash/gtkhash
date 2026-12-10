@@ -616,8 +616,6 @@
                 <property name="visible">True</property>
                 <child>
                   <object class="GtkScrolledWindow" id="scrolledwindow_list">
-                    <property name="min-content-height">150</property>
-                    <property name="min-content-width">450</property>
                     <property name="shadow-type">in</property>
                     <property name="visible">True</property>
                     <child>
@@ -668,88 +666,114 @@
                 </child>
                 <child>
                   <object class="GtkBox">
-                    <property name="spacing">3</property>
+                    <property name="orientation">vertical</property>
                     <property name="visible">True</property>
-                    <child>
-                      <object class="GtkBox">
-                        <property name="halign">start</property>
-                        <property name="homogeneous">True</property>
-                        <property name="visible">True</property>
-                        <child>
-                          <object class="GtkRadioButton" id="togglebutton_filter_all">
-                            <property name="active">True</property>
-                            <property name="draw-indicator">False</property>
-                            <property name="visible">True</property>
-                          </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">True</property>
-                            <property name="position">0</property>
-                          </packing>
-                        </child>
-                        <child>
-                          <object class="GtkRadioButton" id="togglebutton_filter_pending">
-                            <property name="draw-indicator">False</property>
-                            <property name="group">togglebutton_filter_all</property>
-                            <property name="visible">True</property>
-                          </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">True</property>
-                            <property name="position">1</property>
-                          </packing>
-                        </child>
-                        <child>
-                          <object class="GtkRadioButton" id="togglebutton_filter_match">
-                            <property name="draw-indicator">False</property>
-                            <property name="group">togglebutton_filter_all</property>
-                            <property name="visible">True</property>
-                          </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">True</property>
-                            <property name="position">2</property>
-                          </packing>
-                        </child>
-                        <child>
-                          <object class="GtkRadioButton" id="togglebutton_filter_mismatch">
-                            <property name="draw-indicator">False</property>
-                            <property name="group">togglebutton_filter_all</property>
-                            <property name="visible">True</property>
-                          </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">True</property>
-                            <property name="position">3</property>
-                          </packing>
-                        </child>
-                        <child>
-                          <object class="GtkRadioButton" id="togglebutton_filter_error">
-                            <property name="draw-indicator">False</property>
-                            <property name="group">togglebutton_filter_all</property>
-                            <property name="visible">True</property>
-                          </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">True</property>
-                            <property name="position">4</property>
-                          </packing>
-                        </child>
-                        <style>
-                          <class name="linked"/>
-                        </style>
-                      </object>
-                    </child>
                     <child>
                       <object class="GtkSearchEntry" id="searchentry">
                         <property name="caps-lock-warning">False</property>
                         <property name="input-hints">no-spellcheck</property>
                         <property name="truncate-multiline">True</property>
-                        <property name="visible">True</property>
                       </object>
                       <packing>
-                        <property name="expand">True</property>
+                        <property name="expand">False</property>
+                        <property name="fill">True</property>
                       </packing>
+                    </child>
+                    <child>
+                      <object class="GtkBox">
+                        <property name="spacing">3</property>
+                        <property name="visible">True</property>
+                        <child>
+                          <object class="GtkBox">
+                            <property name="homogeneous">True</property>
+                            <property name="visible">True</property>
+                            <child>
+                              <object class="GtkRadioButton" id="togglebutton_filter_all">
+                                <property name="active">True</property>
+                                <property name="draw-indicator">False</property>
+                                <property name="visible">True</property>
+                              </object>
+                              <packing>
+                                <property name="expand">False</property>
+                                <property name="fill">True</property>
+                                <property name="position">0</property>
+                              </packing>
+                            </child>
+                            <child>
+                              <object class="GtkRadioButton" id="togglebutton_filter_pending">
+                                <property name="draw-indicator">False</property>
+                                <property name="group">togglebutton_filter_all</property>
+                                <property name="visible">True</property>
+                              </object>
+                              <packing>
+                                <property name="expand">False</property>
+                                <property name="fill">True</property>
+                                <property name="position">1</property>
+                              </packing>
+                            </child>
+                            <child>
+                              <object class="GtkRadioButton" id="togglebutton_filter_match">
+                                <property name="draw-indicator">False</property>
+                                <property name="group">togglebutton_filter_all</property>
+                                <property name="visible">True</property>
+                              </object>
+                              <packing>
+                                <property name="expand">False</property>
+                                <property name="fill">True</property>
+                                <property name="position">2</property>
+                              </packing>
+                            </child>
+                            <child>
+                              <object class="GtkRadioButton" id="togglebutton_filter_mismatch">
+                                <property name="draw-indicator">False</property>
+                                <property name="group">togglebutton_filter_all</property>
+                                <property name="visible">True</property>
+                              </object>
+                              <packing>
+                                <property name="expand">False</property>
+                                <property name="fill">True</property>
+                                <property name="position">3</property>
+                              </packing>
+                            </child>
+                            <child>
+                              <object class="GtkRadioButton" id="togglebutton_filter_error">
+                                <property name="draw-indicator">False</property>
+                                <property name="group">togglebutton_filter_all</property>
+                                <property name="visible">True</property>
+                              </object>
+                              <packing>
+                                <property name="expand">False</property>
+                                <property name="fill">True</property>
+                                <property name="position">4</property>
+                              </packing>
+                            </child>
+                            <style>
+                              <class name="linked"/>
+                            </style>
+                          </object>
+                          <packing>
+                            <property name="expand">False</property>
+                            <property name="fill">True</property>
+                          </packing>
+                        </child>
+                        <child>
+                          <object class="GtkToggleButton" id="togglebutton_search">
+                            <property name="has-tooltip">True</property>
+                            <property name="tooltip-text" translatable="yes">Search</property>
+                            <property name="visible">True</property>
+                            <child>
+                              <object class="GtkImage">
+                                <property name="icon-name">edit-find-symbolic</property>
+                                <property name="visible">True</property>
+                              </object>
+                            </child>
+                          </object>
+                          <packing>
+                            <property name="expand">False</property>
+                            <property name="fill">True</property>
+                          </packing>
+                        </child>
+                      </object>
                     </child>
                   </object>
                   <packing>

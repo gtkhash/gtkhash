@@ -48,6 +48,7 @@ static void delay(void)
 
 static void trap_subprocess(void)
 {
+	g_assert_false(g_test_subprocess());
 	g_test_trap_subprocess(NULL, 20 * G_USEC_PER_SEC, 0);
 	g_test_trap_assert_passed();
 }
@@ -537,6 +538,14 @@ static void test_opt_function_disable(void)
 	trap_subprocess();
 }
 
+static void test_content_width(void)
+{
+	int width = -1;
+	gtk_widget_get_preferred_width(gtk_bin_get_child(GTK_BIN(gui.window)), &width, NULL);
+	g_assert_cmpint(width, >, 0);
+	g_assert_cmpint(width, <, 720); // metainfo required display_length
+}
+
 static void test_opt_file(void)
 {
 	if (g_test_subprocess()) {
@@ -576,6 +585,8 @@ static void test_opt_file(void)
 		while (!*gtk_entry_get_text(gui.hash_widgets[HASH_FUNC_MD5].entry_file))
 			g_main_context_iteration(NULL, true);
 		puts(gtk_entry_get_text(gui.hash_widgets[HASH_FUNC_MD5].entry_file));
+
+		test_content_width();
 
 		exit(EXIT_SUCCESS);
 	}
@@ -624,6 +635,8 @@ static void test_opt_file_list(void)
 		list_remove_selection();
 		delay();
 		g_assert_cmpint(list_get_store_rows(), ==, 0);
+
+		test_content_width();
 
 		exit(EXIT_SUCCESS);
 	}
@@ -964,7 +977,9 @@ int main(int argc, char **argv)
 	callbacks_init();
 	add_tests();
 
-	g_test_set_nonfatal_assertions();
+	if (!g_test_subprocess())
+		g_test_set_nonfatal_assertions();
+
 	const int status = g_test_run();
 
 	check_deinit();

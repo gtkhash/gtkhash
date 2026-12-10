@@ -77,6 +77,7 @@ extern struct gui_s {
 	GtkToggleButton *togglebutton_filter_match;
 	GtkToggleButton *togglebutton_filter_mismatch;
 	GtkToggleButton *togglebutton_filter_error;
+	GtkToggleButton *togglebutton_search;
 	GtkSearchEntry *searchentry;
 	GtkProgressBar *progressbar, *progressbar_list;
 	GtkBox *box_messages;

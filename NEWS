@@ -7,6 +7,7 @@ Features:
   * Added optional support for libsodium
 
 Misc:
+  * Added a search toggle button to reduce the required screen width
   * Enabled BLAKE2b in the default configuration
   * Disabled MD5 and SHA1 in the default configuration
 

@@ -144,6 +144,8 @@ static void gui_init_objects(GtkBuilder *builder)
 		"togglebutton_filter_mismatch"));
 	gui.togglebutton_filter_error = GTK_TOGGLE_BUTTON(gui_get_object(builder,
 		"togglebutton_filter_error"));
+	gui.togglebutton_search = GTK_TOGGLE_BUTTON(gui_get_object(builder,
+		"togglebutton_search"));
 	gui.searchentry = GTK_SEARCH_ENTRY(gui_get_object(builder,
 		"searchentry"));
 
@@ -250,6 +252,8 @@ static void gui_init_bind_view_visible(void)
 		{ gui.togglebutton_view_file_list, GTK_WIDGET(gui.box_buttons), false },
 		{ gui.togglebutton_view_file_list, GTK_WIDGET(gui.vbox_list), false },
 		{ gui.togglebutton_view_file_list, GTK_WIDGET(gui.vbox_single), true },
+
+		{ gui.togglebutton_search, GTK_WIDGET(gui.searchentry), false },
 	};
 
 	for (size_t i = 0; i < G_N_ELEMENTS(bindings); i++) {
