@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gtkhash\n"
 "Report-Msgid-Bugs-To: https://hosted.weblate.org/projects/gtkhash/translations/\n"
-"POT-Creation-Date: 2026-12-09 19:15+0100\n"
+"POT-Creation-Date: 2026-12-10 08:35+0000\n"
 "PO-Revision-Date: 2026-11-04 17:52+0000\n"
 "Last-Translator: Tristan Heaven <tristan@tristanheaven.net>\n"
 "Language-Team: Danish <https://hosted.weblate.org/projects/gtkhash/translations/da/>\n"
@@ -78,11 +78,11 @@ msgstr ""
 msgid "Open Checksum File"
 msgstr ""
 
-#: src/callbacks.c:73 src/callbacks.c:118 src/callbacks.c:240
+#: src/callbacks.c:73 src/callbacks.c:118 src/callbacks.c:245
 msgid "_Cancel"
 msgstr "_Annuller"
 
-#: src/callbacks.c:74 src/callbacks.c:241
+#: src/callbacks.c:74 src/callbacks.c:246
 msgid "_Open"
 msgstr "_Åbn"
 
@@ -94,15 +94,15 @@ msgstr ""
 msgid "_Save"
 msgstr "_Gem"
 
-#: src/callbacks.c:212
+#: src/callbacks.c:217
 msgid "translator-credits"
 msgstr "scootergrisen"
 
-#: src/callbacks.c:239
+#: src/callbacks.c:244
 msgid "Select Files"
 msgstr "Vælg filer"
 
-#: src/callbacks.c:542 src/extensions/common/properties.c:239
+#: src/callbacks.c:562 src/extensions/common/properties.c:239
 msgid "_Show HMAC Key"
 msgstr "_Vis HMAC-nøgle"
 
@@ -149,25 +149,25 @@ msgid "HMAC Key:"
 msgstr "HMAC-nøgle:"
 
 #: src/extensions/common/ui/properties.ui:275 src/ui/gtk/help-overlay.ui:44
-#: src/ui/window.ui:855
+#: src/ui/window.ui:879
 msgid "Stop"
 msgstr ""
 
 #. Alternatively: 'Compute', 'Calculate', 'Start'
 #: src/extensions/common/ui/properties.ui:312 src/ui/gtk/help-overlay.ui:37
-#: src/ui/window.ui:821
+#: src/ui/window.ui:845
 msgid "Hash"
 msgstr ""
 
-#: src/gui.c:338
+#: src/gui.c:342
 msgid "Discarding invalid characters from digest"
 msgstr ""
 
-#: src/gui.c:985
+#: src/gui.c:989
 msgid "Checksum Files (*.sha256, *.sfv, …)"
 msgstr ""
 
-#: src/gui.c:997
+#: src/gui.c:1001
 msgid "All Files"
 msgstr "Alle filer"
 
@@ -260,7 +260,7 @@ msgstr "[FIL|URI...]"
 msgid "File List"
 msgstr ""
 
-#: src/ui/gtk/help-overlay.ui:17
+#: src/ui/gtk/help-overlay.ui:17 src/ui/window.ui:762
 msgid "Search"
 msgstr ""
 
@@ -292,7 +292,7 @@ msgstr ""
 msgid "Save checksum file"
 msgstr ""
 
-#: src/ui/gtk/help-overlay.ui:86 src/ui/window.ui:897
+#: src/ui/gtk/help-overlay.ui:86 src/ui/window.ui:921
 msgid "Preferences"
 msgstr ""
 
@@ -348,7 +348,7 @@ msgstr ""
 msgid "_About"
 msgstr ""
 
-#: src/ui/window.ui:264 src/ui/window.ui:650
+#: src/ui/window.ui:264 src/ui/window.ui:648
 msgid "File"
 msgstr "Fil"
 
@@ -364,15 +364,15 @@ msgstr "Fil:"
 msgid "Text:"
 msgstr "Tekst:"
 
-#: src/ui/window.ui:918
+#: src/ui/window.ui:942
 msgid "Hash Functions"
 msgstr "Hash-funktioner"
 
-#: src/ui/window.ui:946
+#: src/ui/window.ui:970
 msgid "MAC Functions"
 msgstr "MAC-funktioner"
 
-#: src/ui/window.ui:966
+#: src/ui/window.ui:990
 msgid "Output Format:"
 msgstr ""
 

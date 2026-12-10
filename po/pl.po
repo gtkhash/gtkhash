@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gtkhash\n"
 "Report-Msgid-Bugs-To: https://hosted.weblate.org/projects/gtkhash/translations/\n"
-"POT-Creation-Date: 2026-12-09 19:15+0100\n"
+"POT-Creation-Date: 2026-12-10 08:35+0000\n"
 "PO-Revision-Date: 2026-12-07 07:51+0000\n"
 "Last-Translator: Matthaiks <kityn@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Polish <https://hosted.weblate.org/projects/gtkhash/translations/pl/>\n"
@@ -79,11 +79,11 @@ msgstr "GtkHash dla Thunara"
 msgid "Open Checksum File"
 msgstr "Otwórz plik sumy kontrolnej"
 
-#: src/callbacks.c:73 src/callbacks.c:118 src/callbacks.c:240
+#: src/callbacks.c:73 src/callbacks.c:118 src/callbacks.c:245
 msgid "_Cancel"
 msgstr "_Anuluj"
 
-#: src/callbacks.c:74 src/callbacks.c:241
+#: src/callbacks.c:74 src/callbacks.c:246
 msgid "_Open"
 msgstr "_Otwórz"
 
@@ -95,17 +95,17 @@ msgstr "Zapisz plik sumy kontrolnej"
 msgid "_Save"
 msgstr "_Zapisz"
 
-#: src/callbacks.c:212
+#: src/callbacks.c:217
 msgid "translator-credits"
 msgstr ""
 "Łukasz Szeremeta <https://launchpad.net/~l-szeremeta>, 2011\n"
 "Piotr Drąg <piotrdrag@gmail.com>, 2017-2019"
 
-#: src/callbacks.c:239
+#: src/callbacks.c:244
 msgid "Select Files"
 msgstr "Wybór plików"
 
-#: src/callbacks.c:542 src/extensions/common/properties.c:239
+#: src/callbacks.c:562 src/extensions/common/properties.c:239
 msgid "_Show HMAC Key"
 msgstr "_Klucz HMAC"
 
@@ -153,25 +153,25 @@ msgid "HMAC Key:"
 msgstr "Klucz HMAC:"
 
 #: src/extensions/common/ui/properties.ui:275 src/ui/gtk/help-overlay.ui:44
-#: src/ui/window.ui:855
+#: src/ui/window.ui:879
 msgid "Stop"
 msgstr "Zatrzymaj"
 
 #. Alternatively: 'Compute', 'Calculate', 'Start'
 #: src/extensions/common/ui/properties.ui:312 src/ui/gtk/help-overlay.ui:37
-#: src/ui/window.ui:821
+#: src/ui/window.ui:845
 msgid "Hash"
 msgstr "Oblicz"
 
-#: src/gui.c:338
+#: src/gui.c:342
 msgid "Discarding invalid characters from digest"
 msgstr "Usuwanie nieprawidłowych znaków ze skrótów"
 
-#: src/gui.c:985
+#: src/gui.c:989
 msgid "Checksum Files (*.sha256, *.sfv, …)"
 msgstr "Pliki sum kontrolnych (*.sha256, *.sfv, …)"
 
-#: src/gui.c:997
+#: src/gui.c:1001
 msgid "All Files"
 msgstr "Wszystkie pliki"
 
@@ -264,7 +264,7 @@ msgstr "[PLIK|URI…]"
 msgid "File List"
 msgstr "Lista plików"
 
-#: src/ui/gtk/help-overlay.ui:17
+#: src/ui/gtk/help-overlay.ui:17 src/ui/window.ui:762
 msgid "Search"
 msgstr "Szukaj"
 
@@ -296,7 +296,7 @@ msgstr "Otwórz plik sumy kontrolnej"
 msgid "Save checksum file"
 msgstr "Zapisz plik sumy kontrolnej"
 
-#: src/ui/gtk/help-overlay.ui:86 src/ui/window.ui:897
+#: src/ui/gtk/help-overlay.ui:86 src/ui/window.ui:921
 msgid "Preferences"
 msgstr "Preferencje"
 
@@ -352,7 +352,7 @@ msgstr "Skróty _klawiszowe"
 msgid "_About"
 msgstr "_Informacje"
 
-#: src/ui/window.ui:264 src/ui/window.ui:650
+#: src/ui/window.ui:264 src/ui/window.ui:648
 msgid "File"
 msgstr "Plik"
 
@@ -368,15 +368,15 @@ msgstr "Plik:"
 msgid "Text:"
 msgstr "Tekst:"
 
-#: src/ui/window.ui:918
+#: src/ui/window.ui:942
 msgid "Hash Functions"
 msgstr "Funkcje sum kontrolnych"
 
-#: src/ui/window.ui:946
+#: src/ui/window.ui:970
 msgid "MAC Functions"
 msgstr "Funkcje MAC"
 
-#: src/ui/window.ui:966
+#: src/ui/window.ui:990
 msgid "Output Format:"
 msgstr "Format wyjściowy:"
 

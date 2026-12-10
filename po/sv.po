@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gtkhash\n"
 "Report-Msgid-Bugs-To: https://hosted.weblate.org/projects/gtkhash/translations/\n"
-"POT-Creation-Date: 2026-12-09 19:15+0100\n"
+"POT-Creation-Date: 2026-12-10 08:35+0000\n"
 "PO-Revision-Date: 2026-12-07 07:51+0000\n"
 "Last-Translator: bittin1ddc447d824349b2 <bittin1ddc447d824349b2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/gtkhash/translations/sv/>\n"
@@ -80,11 +80,11 @@ msgstr "GtkHash för Thunar"
 msgid "Open Checksum File"
 msgstr "Öppna kontrollsummafil"
 
-#: src/callbacks.c:73 src/callbacks.c:118 src/callbacks.c:240
+#: src/callbacks.c:73 src/callbacks.c:118 src/callbacks.c:245
 msgid "_Cancel"
 msgstr "A_vbryt"
 
-#: src/callbacks.c:74 src/callbacks.c:241
+#: src/callbacks.c:74 src/callbacks.c:246
 msgid "_Open"
 msgstr "Ö_ppna"
 
@@ -96,17 +96,17 @@ msgstr "Spara kontrollsummefil"
 msgid "_Save"
 msgstr "_Spara"
 
-#: src/callbacks.c:212
+#: src/callbacks.c:217
 msgid "translator-credits"
 msgstr ""
 "Mattias Ohlsson https://launchpad.net/~mattias-oh\n"
 "Anders Jonsson <anders.jonsson@norsjovallen.se>"
 
-#: src/callbacks.c:239
+#: src/callbacks.c:244
 msgid "Select Files"
 msgstr "Välj filer"
 
-#: src/callbacks.c:542 src/extensions/common/properties.c:239
+#: src/callbacks.c:562 src/extensions/common/properties.c:239
 msgid "_Show HMAC Key"
 msgstr "_Visa HMAC-nyckel"
 
@@ -153,25 +153,25 @@ msgid "HMAC Key:"
 msgstr "HMAC-nyckel:"
 
 #: src/extensions/common/ui/properties.ui:275 src/ui/gtk/help-overlay.ui:44
-#: src/ui/window.ui:855
+#: src/ui/window.ui:879
 msgid "Stop"
 msgstr "Stoppa"
 
 #. Alternatively: 'Compute', 'Calculate', 'Start'
 #: src/extensions/common/ui/properties.ui:312 src/ui/gtk/help-overlay.ui:37
-#: src/ui/window.ui:821
+#: src/ui/window.ui:845
 msgid "Hash"
 msgstr "Hash"
 
-#: src/gui.c:338
+#: src/gui.c:342
 msgid "Discarding invalid characters from digest"
 msgstr "Tar bort ogiltiga tecken från sammanfattningen"
 
-#: src/gui.c:985
+#: src/gui.c:989
 msgid "Checksum Files (*.sha256, *.sfv, …)"
 msgstr "Kontrollsummefiler (*.sha256, *.sfv, …)"
 
-#: src/gui.c:997
+#: src/gui.c:1001
 msgid "All Files"
 msgstr "Alla filer"
 
@@ -264,7 +264,7 @@ msgstr "[FIL|URI…]"
 msgid "File List"
 msgstr "Fil lista"
 
-#: src/ui/gtk/help-overlay.ui:17
+#: src/ui/gtk/help-overlay.ui:17 src/ui/window.ui:762
 msgid "Search"
 msgstr "Sök"
 
@@ -296,7 +296,7 @@ msgstr "Öppna kontrollsummafil"
 msgid "Save checksum file"
 msgstr "Spara kontrollsummafil"
 
-#: src/ui/gtk/help-overlay.ui:86 src/ui/window.ui:897
+#: src/ui/gtk/help-overlay.ui:86 src/ui/window.ui:921
 msgid "Preferences"
 msgstr "Inställningar"
 
@@ -352,7 +352,7 @@ msgstr "_Tangentbordsgenvägar"
 msgid "_About"
 msgstr "_Om"
 
-#: src/ui/window.ui:264 src/ui/window.ui:650
+#: src/ui/window.ui:264 src/ui/window.ui:648
 msgid "File"
 msgstr "Fil"
 
@@ -368,15 +368,15 @@ msgstr "Fil:"
 msgid "Text:"
 msgstr "Text:"
 
-#: src/ui/window.ui:918
+#: src/ui/window.ui:942
 msgid "Hash Functions"
 msgstr "Hashfunktioner"
 
-#: src/ui/window.ui:946
+#: src/ui/window.ui:970
 msgid "MAC Functions"
 msgstr "MAC-funktioner"
 
-#: src/ui/window.ui:966
+#: src/ui/window.ui:990
 msgid "Output Format:"
 msgstr "Utdataformat:"
 
