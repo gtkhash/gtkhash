@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: gtkhash\n"
 "Report-Msgid-Bugs-To: https://hosted.weblate.org/projects/gtkhash/translations/\n"
 "POT-Creation-Date: 2026-12-10 08:35+0000\n"
-"PO-Revision-Date: 2026-12-03 16:51+0000\n"
+"PO-Revision-Date: 2026-12-10 16:51+0000\n"
 "Last-Translator: Cirnos <cirnos@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/gtkhash/translations/pt_BR/>\n"
 "Language: pt_BR\n"
@@ -20,7 +20,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.12.1.dev0\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 "X-Launchpad-Export-Date: 2012-08-14 04:46+0000\n"
 
 #: data/applications/org.gtkhash.gtkhash.desktop.in:2
@@ -169,7 +169,7 @@ msgstr ""
 #: src/extensions/common/ui/properties.ui:312 src/ui/gtk/help-overlay.ui:37
 #: src/ui/window.ui:845
 msgid "Hash"
-msgstr ""
+msgstr "Calcular"
 
 #: src/gui.c:342
 msgid "Discarding invalid characters from digest"
@@ -286,15 +286,15 @@ msgstr ""
 
 #: src/ui/gtk/help-overlay.ui:51
 msgid "Next view"
-msgstr ""
+msgstr "Próxima visualização"
 
 #: src/ui/gtk/help-overlay.ui:58
 msgid "Previous view"
-msgstr ""
+msgstr "Visualização anterior"
 
 #: src/ui/gtk/help-overlay.ui:65
 msgid "Menu"
-msgstr ""
+msgstr "Menu"
 
 #: src/ui/gtk/help-overlay.ui:72
 msgid "Open checksum file"
