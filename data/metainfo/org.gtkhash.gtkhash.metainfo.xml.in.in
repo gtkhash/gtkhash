@@ -10,6 +10,9 @@
     <p>Most well-known hash functions are supported, including MD5, SHA1, SHA256, SHA512, SHA3 and BLAKE2.</p>
   </description>
   <developer_name translate="no">Tristan Heaven</developer_name>
+  <requires>
+    <display_length compare="ge">720</display_length>
+  </requires>
   <supports>
     <control>keyboard</control>
     <control>pointing</control>

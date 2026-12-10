@@ -141,6 +141,11 @@ static void on_action_win_save_as(G_GNUC_UNUSED GSimpleAction *action, G_GNUC_UN
 static void on_action_win_stop(G_GNUC_UNUSED GSimpleAction *action, G_GNUC_UNUSED GVariant *param,
 	G_GNUC_UNUSED void *data)
 {
+	if (gtk_window_get_focus(GTK_WINDOW(gui.window)) == GTK_WIDGET(gui.searchentry)) {
+		gtk_toggle_button_set_active(gui.togglebutton_search, false);
+		return;
+	}
+
 	gui_stop_hash();
 }
 
@@ -400,12 +405,14 @@ static void on_treeview_drag_data_received(GtkWidget *widget, GdkDragContext *co
 static void on_action_win_search(G_GNUC_UNUSED GSimpleAction *action, G_GNUC_UNUSED GVariant *param,
 	G_GNUC_UNUSED void *data)
 {
+	gtk_toggle_button_set_active(gui.togglebutton_search, true);
 	gtk_widget_grab_focus(GTK_WIDGET(gui.searchentry));
 }
 
 static void on_treeview_start_interactive_search(G_GNUC_UNUSED GtkTreeView *treeview,
 	G_GNUC_UNUSED void *data)
 {
+	gtk_toggle_button_set_active(gui.togglebutton_search, true);
 	gtk_widget_grab_focus(GTK_WIDGET(gui.searchentry));
 }
 
@@ -436,6 +443,19 @@ static void on_togglebutton_filter_toggled(GtkToggleButton *button, G_GNUC_UNUSE
 		list_set_filter(LIST_FILTER_ERROR);
 	else
 		list_set_filter(LIST_FILTER_ALL);
+}
+
+static void on_togglebutton_search_toggled(GtkToggleButton *button, G_GNUC_UNUSED void *data)
+{
+	if (gtk_toggle_button_get_active(button))
+		gtk_widget_grab_focus(GTK_WIDGET(gui.searchentry));
+	else
+		gtk_entry_set_text(GTK_ENTRY(gui.searchentry), "");
+}
+
+static void on_searchentry_stop_search(G_GNUC_UNUSED GtkSearchEntry *entry, G_GNUC_UNUSED void *data)
+{
+	gtk_toggle_button_set_active(gui.togglebutton_search, false);
 }
 
 static void on_action_win_hash(G_GNUC_UNUSED GSimpleAction *action, G_GNUC_UNUSED GVariant *param,
@@ -662,11 +682,13 @@ void callbacks_init(void)
 	CON(gui.treeview,                      "drag-data-received",       on_treeview_drag_data_received);
 	CON(gui.treeview,                      "start-interactive-search", on_treeview_start_interactive_search);
 	CON(gui.searchentry,                   "search-changed",           list_refilter);
+	CON(gui.searchentry,                   "stop-search",              on_searchentry_stop_search);
 	CON(gui.togglebutton_filter_all,       "toggled",                  on_togglebutton_filter_toggled);
 	CON(gui.togglebutton_filter_pending,   "toggled",                  on_togglebutton_filter_toggled);
 	CON(gui.togglebutton_filter_match,     "toggled",                  on_togglebutton_filter_toggled);
 	CON(gui.togglebutton_filter_mismatch,  "toggled",                  on_togglebutton_filter_toggled);
 	CON(gui.togglebutton_filter_error,     "toggled",                  on_togglebutton_filter_toggled);
+	CON(gui.togglebutton_search,           "toggled",                  on_togglebutton_search_toggled);
 	CON(gui.dialog,                        "delete-event",             on_dialog_delete_event);
 	CON(gui.dialog_togglebutton_show_hmac, "toggled",                  gui_update);
 	CON(gui.dialog_combobox,               "changed",                  on_dialog_combobox_changed);
