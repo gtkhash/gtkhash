@@ -4,25 +4,26 @@
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2014.
 # Milo Ivir <mail@milotype.de>, 2020, 2023.
 # Tristan Heaven <tristan@tristanheaven.net>, 2026.
+# Milo Ivir <milotype@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: gtkhash\n"
 "Report-Msgid-Bugs-To: https://hosted.weblate.org/projects/gtkhash/translations/\n"
 "POT-Creation-Date: 2026-12-10 08:35+0000\n"
-"PO-Revision-Date: 2026-11-04 17:52+0000\n"
-"Last-Translator: Tristan Heaven <tristan@tristanheaven.net>\n"
+"PO-Revision-Date: 2026-12-10 13:51+0000\n"
+"Last-Translator: Milo Ivir <milotype@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Croatian <https://hosted.weblate.org/projects/gtkhash/translations/hr/>\n"
 "Language: hr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.11.1.dev0\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 "X-Launchpad-Export-Date: 2014-04-23 05:49+0000\n"
 
 #: data/applications/org.gtkhash.gtkhash.desktop.in:2
 msgid "GtkHash"
-msgstr ""
+msgstr "GtkHash"
 
 #: data/applications/org.gtkhash.gtkhash.desktop.in:3
 msgid "Checksum Calculator"
@@ -32,11 +33,11 @@ msgstr "Kalkulator kontrolne sume"
 #: data/metainfo/org.gtkhash.gtkhash.metainfo.xml.in.in:5
 #: src/extensions/nemo/module.c:72
 msgid "Compute and verify file checksums"
-msgstr ""
+msgstr "Izračunaj i provjeri kontrolne zbrojeve datoteka"
 
 #: data/applications/org.gtkhash.gtkhash.desktop.in:5
 msgid "hash;checksum;digest;verify;md5;sha1;sha256;sha512;sha3;blake2;crc32;sfv;"
-msgstr ""
+msgstr "hash;checksum;kontrolni zbroj;digest;verify;potvrdi;md5;sha1;sha256;sha512;sha3;blake2;crc32;sfv;"
 
 #: data/extensions/caja/libgtkhash-caja.desktop.in.in:3
 #: src/extensions/caja/module.c:58 src/extensions/nautilus/properties.c:160
@@ -46,38 +47,38 @@ msgstr "Kontrolni zbrojevi"
 
 #: data/metainfo/org.gtkhash.caja.metainfo.xml.in.in:4
 msgid "GtkHash for Caja"
-msgstr ""
+msgstr "GtkHash za Caja"
 
 #: data/metainfo/org.gtkhash.caja.metainfo.xml.in.in:5
 #: data/metainfo/org.gtkhash.nautilus.metainfo.xml.in.in:5
 #: data/metainfo/org.gtkhash.nemo.metainfo.xml.in.in:5
 #: data/metainfo/org.gtkhash.thunar.metainfo.xml.in.in:5
 msgid "Show checksums in file properties"
-msgstr ""
+msgstr "Prikaži kontrolne zbrojeve u svojstvima datoteke"
 
 #: data/metainfo/org.gtkhash.gtkhash.metainfo.xml.in.in:9
 msgid "GtkHash is a desktop utility for computing and verifying file checksums."
-msgstr ""
+msgstr "GtkHash je desktop uslužni program za izračunavanje i provjeru kontrolnih zbrojeva datoteka."
 
 #: data/metainfo/org.gtkhash.gtkhash.metainfo.xml.in.in:10
 msgid "Most well-known hash functions are supported, including MD5, SHA1, SHA256, SHA512, SHA3 and BLAKE2."
-msgstr ""
+msgstr "Podržane su većina poznatih hash funkcija, uključujući MD5, SHA1, SHA256, SHA512, SHA3 i BLAKE2."
 
 #: data/metainfo/org.gtkhash.nautilus.metainfo.xml.in.in:4
 msgid "GtkHash for Nautilus"
-msgstr ""
+msgstr "GtkHash za Nautilus"
 
 #: data/metainfo/org.gtkhash.nemo.metainfo.xml.in.in:4
 msgid "GtkHash for Nemo"
-msgstr ""
+msgstr "GtkHash za Nemo"
 
 #: data/metainfo/org.gtkhash.thunar.metainfo.xml.in.in:4
 msgid "GtkHash for Thunar"
-msgstr ""
+msgstr "GtkHash za Thunar"
 
 #: src/callbacks.c:72
 msgid "Open Checksum File"
-msgstr ""
+msgstr "Otvori datoteku kontrolnog zbroja"
 
 #: src/callbacks.c:73 src/callbacks.c:118 src/callbacks.c:245
 msgid "_Cancel"
@@ -89,7 +90,7 @@ msgstr "_Otvori"
 
 #: src/callbacks.c:117
 msgid "Save Checksum File"
-msgstr ""
+msgstr "Spremi datoteku kontrolnog zbroja"
 
 #: src/callbacks.c:118
 msgid "_Save"
@@ -112,23 +113,23 @@ msgstr "_Prikaži HMAC ključ"
 #: src/check.c:444
 #, c-format
 msgid "%s: No valid checksums found"
-msgstr ""
+msgstr "%s: Nije pronađen nijedan valjan kontrolni zbroj"
 
 #: src/check.c:447
 #, c-format
 msgid "%s: Ignored %lu invalid line"
 msgid_plural "%s: Ignored %lu invalid lines"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "%s: Zanemaren je %lu nevaljan redak"
+msgstr[1] "%s: Zanemarena su %lu nevaljana retka"
+msgstr[2] "%s: Zanemareno je %lu nevaljanih redaka"
 
 #: src/extensions/common/ui/properties.ui:12 src/ui/window.ui:127
 msgid "_Copy"
-msgstr ""
+msgstr "_Kopiraj"
 
 #: src/extensions/common/ui/properties.ui:27
 msgid "Show _disabled hash functions"
-msgstr ""
+msgstr "Prikaži _deaktivirane hash funkcije"
 
 #: src/extensions/common/ui/properties.ui:84
 msgid "Hash Function"
@@ -145,7 +146,7 @@ msgstr "Provjera:"
 #: src/extensions/common/ui/properties.ui:152 src/ui/window.ui:419
 #: src/ui/window.ui:438
 msgid "Paste checksum"
-msgstr ""
+msgstr "Umetni kontrolni zbroj"
 
 #: src/extensions/common/ui/properties.ui:181 src/ui/window.ui:455
 #: src/ui/window.ui:480
@@ -155,21 +156,21 @@ msgstr "HMAC ključ:"
 #: src/extensions/common/ui/properties.ui:275 src/ui/gtk/help-overlay.ui:44
 #: src/ui/window.ui:879
 msgid "Stop"
-msgstr ""
+msgstr "Zaustavi"
 
 #. Alternatively: 'Compute', 'Calculate', 'Start'
 #: src/extensions/common/ui/properties.ui:312 src/ui/gtk/help-overlay.ui:37
 #: src/ui/window.ui:845
 msgid "Hash"
-msgstr ""
+msgstr "Izračunaj"
 
 #: src/gui.c:342
 msgid "Discarding invalid characters from digest"
-msgstr ""
+msgstr "Odbacivanje nevažećih znakova iz sažetka"
 
 #: src/gui.c:989
 msgid "Checksum Files (*.sha256, *.sfv, …)"
-msgstr ""
+msgstr "Datoteke kontrolnih zbrojeva (*.sha256, *.sfv, …)"
 
 #: src/gui.c:1001
 msgid "All Files"
@@ -183,32 +184,32 @@ msgstr "Nepoznato ime hash funkcije „%s”"
 #: src/list.c:209
 #, c-format
 msgid "All (%u)"
-msgstr ""
+msgstr "Sve (%u)"
 
 #: src/list.c:213
 #, c-format
 msgid "Pending (%u)"
-msgstr ""
+msgstr "Na čekanju (%u)"
 
 #: src/list.c:217
 #, c-format
 msgid "Match (%u)"
-msgstr ""
+msgstr "Podudaranja (%u)"
 
 #: src/list.c:221
 #, c-format
 msgid "Mismatch (%u)"
-msgstr ""
+msgstr "Nepodudaranja (%u)"
 
 #: src/list.c:225
 #, c-format
 msgid "Error (%u)"
-msgstr ""
+msgstr "Greška (%u)"
 
 #: src/opts.c:70
 msgctxt " --help"
 msgid "Check against the specified digest or checksum"
-msgstr "Provjeri određeni sažetak ili kontrolni zbroj"
+msgstr "Provjeri prema navedenom sažetku ili kontrolnim zbrojem"
 
 #: src/opts.c:71
 msgctxt " --help"
@@ -218,7 +219,7 @@ msgstr "SAŽETAK"
 #: src/opts.c:75
 msgctxt " --help"
 msgid "Read and verify checksums from the specified file"
-msgstr ""
+msgstr "Čitaj i provjeri kontrolne zbrojeve iz navedene datoteke"
 
 #: src/opts.c:76
 msgctxt " --help"
@@ -228,22 +229,22 @@ msgstr "DATOTEKA|URI"
 #: src/opts.c:80
 msgctxt " --help"
 msgid "Do not automatically detect checksum files"
-msgstr ""
+msgstr "Nemoj automatski otkrivati datoteke kontrolnog zbroja"
 
 #: src/opts.c:84
 msgctxt " --help"
 msgid "Enable or disable the specified hash function"
-msgstr ""
+msgstr "Aktiviraj ili deaktiviraj navedenu hash funkciju"
 
 #: src/opts.c:85
 msgctxt " --help"
 msgid "[+-]FUNCTION"
-msgstr ""
+msgstr "[+-]FUNKCIJA"
 
 #: src/opts.c:89
 msgctxt " --help"
 msgid "Hash the specified text"
-msgstr "Izračunaj kontrolni zbroj određenog teksta"
+msgstr "Izračunaj kontrolni zbroj navedenog teksta"
 
 #: src/opts.c:90
 msgctxt " --help"
@@ -262,55 +263,55 @@ msgstr "[DATOTEKA|URI …]"
 
 #: src/ui/gtk/help-overlay.ui:12 src/ui/window.ui:277
 msgid "File List"
-msgstr ""
+msgstr "Popis datoteka"
 
 #: src/ui/gtk/help-overlay.ui:17 src/ui/window.ui:762
 msgid "Search"
-msgstr ""
+msgstr "Traži"
 
 #: src/ui/gtk/help-overlay.ui:24
 msgid "Remove selected files"
-msgstr ""
+msgstr "Ukloni odabrane datoteke"
 
 #: src/ui/gtk/help-overlay.ui:32
 msgid "General"
-msgstr ""
+msgstr "Općenito"
 
 #: src/ui/gtk/help-overlay.ui:51
 msgid "Next view"
-msgstr ""
+msgstr "Sljedeći prikaz"
 
 #: src/ui/gtk/help-overlay.ui:58
 msgid "Previous view"
-msgstr ""
+msgstr "Prethodni prikaz"
 
 #: src/ui/gtk/help-overlay.ui:65
 msgid "Menu"
-msgstr ""
+msgstr "Izbornik"
 
 #: src/ui/gtk/help-overlay.ui:72
 msgid "Open checksum file"
-msgstr ""
+msgstr "Otvori datoteku kontrolnog zbroja"
 
 #: src/ui/gtk/help-overlay.ui:79
 msgid "Save checksum file"
-msgstr ""
+msgstr "Spremi datoteku kontrolnog zbroja"
 
 #: src/ui/gtk/help-overlay.ui:86 src/ui/window.ui:921
 msgid "Preferences"
-msgstr ""
+msgstr "Postavke"
 
 #: src/ui/gtk/help-overlay.ui:93
 msgid "Shortcuts"
-msgstr ""
+msgstr "Prečaci"
 
 #: src/ui/gtk/help-overlay.ui:100
 msgid "Close window"
-msgstr ""
+msgstr "Zatvori prozor"
 
 #: src/ui/gtk/help-overlay.ui:107
 msgid "Quit application"
-msgstr ""
+msgstr "Zatvori aplikaciju"
 
 #: src/ui/window.ui:14
 msgid "Lowercase Hexadecimal"
@@ -322,35 +323,35 @@ msgstr "Velika slova, heksadecimalno"
 
 #: src/ui/window.ui:44
 msgid "_Add"
-msgstr ""
+msgstr "_Dodaj"
 
 #: src/ui/window.ui:71
 msgid "_Remove"
-msgstr ""
+msgstr "_Ukloni"
 
 #: src/ui/window.ui:98
 msgid "Clear"
-msgstr ""
+msgstr "Izbriši"
 
 #: src/ui/window.ui:148
 msgid "_Open Checksum File…"
-msgstr ""
+msgstr "_Otvori datoteku kontrolnog zbroja …"
 
 #: src/ui/window.ui:153
 msgid "_Save Checksum File…"
-msgstr ""
+msgstr "_Spremi datoteku kontrolnog zbroja …"
 
 #: src/ui/window.ui:160
 msgid "_Preferences"
-msgstr ""
+msgstr "_Postavke"
 
 #: src/ui/window.ui:165
 msgid "_Keyboard Shortcuts"
-msgstr ""
+msgstr "_Tipkovni prečaci"
 
 #: src/ui/window.ui:170
 msgid "_About"
-msgstr ""
+msgstr "_Informacije"
 
 #: src/ui/window.ui:264 src/ui/window.ui:648
 msgid "File"
@@ -358,7 +359,7 @@ msgstr "Datoteka"
 
 #: src/ui/window.ui:290
 msgid "Text"
-msgstr ""
+msgstr "Tekst"
 
 #: src/ui/window.ui:343
 msgid "File:"
@@ -378,7 +379,7 @@ msgstr "MAC funkcije"
 
 #: src/ui/window.ui:990
 msgid "Output Format:"
-msgstr ""
+msgstr "Izlazni format:"
 
 #: src/util/util.c:38
 #, c-format
@@ -405,7 +406,7 @@ msgstr[2] "preostalo %u sekundi"
 #: src/util/util.c:71
 #, c-format
 msgid "%1$s of %2$s - %3$s (%4$s/s)"
-msgstr ""
+msgstr "%1$s od %2$s – %3$s (%4$s/s)"
 
 #. Translators: This text is displayed while processing data.
 #. %1$s is the amount of data processed so far (e.g. "41.9 MB"), and
@@ -414,4 +415,4 @@ msgstr ""
 #: src/util/util.c:96
 #, c-format
 msgid "%1$s read (%2$s/s)"
-msgstr ""
+msgstr "%1$s obrađeno (%2$s/s)"
