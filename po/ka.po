@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gtkhash 1.4\n"
 "Report-Msgid-Bugs-To: https://hosted.weblate.org/projects/gtkhash/translations/\n"
-"POT-Creation-Date: 2026-12-09 19:15+0100\n"
+"POT-Creation-Date: 2026-12-10 08:35+0000\n"
 "PO-Revision-Date: 2026-10-20 06:51+0000\n"
 "Last-Translator: Temuri Doghonadze <norwayfun@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Georgian <https://hosted.weblate.org/projects/gtkhash/translations/ka/>\n"
@@ -78,11 +78,11 @@ msgstr ""
 msgid "Open Checksum File"
 msgstr ""
 
-#: src/callbacks.c:73 src/callbacks.c:118 src/callbacks.c:240
+#: src/callbacks.c:73 src/callbacks.c:118 src/callbacks.c:245
 msgid "_Cancel"
 msgstr "გაუ_ქმება"
 
-#: src/callbacks.c:74 src/callbacks.c:241
+#: src/callbacks.c:74 src/callbacks.c:246
 msgid "_Open"
 msgstr "_გახსნა"
 
@@ -94,15 +94,15 @@ msgstr ""
 msgid "_Save"
 msgstr "_შენახვა"
 
-#: src/callbacks.c:212
+#: src/callbacks.c:217
 msgid "translator-credits"
 msgstr "ეკატერინე პაპავა"
 
-#: src/callbacks.c:239
+#: src/callbacks.c:244
 msgid "Select Files"
 msgstr "მონიშნეთ ფაილები"
 
-#: src/callbacks.c:542 src/extensions/common/properties.c:239
+#: src/callbacks.c:562 src/extensions/common/properties.c:239
 msgid "_Show HMAC Key"
 msgstr "HMAC გასაღები_ს ჩვენება"
 
@@ -149,25 +149,25 @@ msgid "HMAC Key:"
 msgstr "HMAC გასაღები:"
 
 #: src/extensions/common/ui/properties.ui:275 src/ui/gtk/help-overlay.ui:44
-#: src/ui/window.ui:855
+#: src/ui/window.ui:879
 msgid "Stop"
 msgstr ""
 
 #. Alternatively: 'Compute', 'Calculate', 'Start'
 #: src/extensions/common/ui/properties.ui:312 src/ui/gtk/help-overlay.ui:37
-#: src/ui/window.ui:821
+#: src/ui/window.ui:845
 msgid "Hash"
 msgstr ""
 
-#: src/gui.c:338
+#: src/gui.c:342
 msgid "Discarding invalid characters from digest"
 msgstr ""
 
-#: src/gui.c:985
+#: src/gui.c:989
 msgid "Checksum Files (*.sha256, *.sfv, …)"
 msgstr ""
 
-#: src/gui.c:997
+#: src/gui.c:1001
 msgid "All Files"
 msgstr "ყველა ფაილი"
 
@@ -260,7 +260,7 @@ msgstr "[ფაილი|URI...]"
 msgid "File List"
 msgstr "ფაილების სია"
 
-#: src/ui/gtk/help-overlay.ui:17
+#: src/ui/gtk/help-overlay.ui:17 src/ui/window.ui:762
 msgid "Search"
 msgstr ""
 
@@ -292,7 +292,7 @@ msgstr ""
 msgid "Save checksum file"
 msgstr ""
 
-#: src/ui/gtk/help-overlay.ui:86 src/ui/window.ui:897
+#: src/ui/gtk/help-overlay.ui:86 src/ui/window.ui:921
 msgid "Preferences"
 msgstr "მორგება"
 
@@ -348,7 +348,7 @@ msgstr ""
 msgid "_About"
 msgstr ""
 
-#: src/ui/window.ui:264 src/ui/window.ui:650
+#: src/ui/window.ui:264 src/ui/window.ui:648
 msgid "File"
 msgstr "ფაილი"
 
@@ -364,15 +364,15 @@ msgstr "ფაილი:"
 msgid "Text:"
 msgstr "ტექსტი:"
 
-#: src/ui/window.ui:918
+#: src/ui/window.ui:942
 msgid "Hash Functions"
 msgstr "ჰეშის ფუნქციები"
 
-#: src/ui/window.ui:946
+#: src/ui/window.ui:970
 msgid "MAC Functions"
 msgstr "MAC-ის ფუნქციები"
 
-#: src/ui/window.ui:966
+#: src/ui/window.ui:990
 msgid "Output Format:"
 msgstr ""
 
