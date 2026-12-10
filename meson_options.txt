@@ -1,3 +1,6 @@
+# Note for packagers: It is not recommended to enable every library option.
+# Extra libraries will be ignored at runtime if they don't provide additional hash functions.
+# See the "Hash functions" table in the `meson setup` output.
 option('blake2',         type: 'boolean', value: true,  description: 'Use libb2')
 option('blake3',         type: 'boolean', value: true,  description: 'Use libblake3')
 option('gcrypt',         type: 'boolean', value: true,  description: 'Use Libgcrypt')
