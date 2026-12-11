@@ -5,6 +5,7 @@ Released: 0001-01-01
 Features:
   * Added Keyboard Shortcuts help
   * Added optional support for libsodium
+  * Extended checksum filtering to automatically remove "sha256:" prefix
 
 Misc:
   * Added a search toggle button to reduce the required screen width

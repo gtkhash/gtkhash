@@ -101,10 +101,15 @@ char *gtkhash_format_progress_unknown(const goffset total_read, const double ela
 	return text;
 }
 
-char *gtkhash_filter_digest_chars(const char *text, const size_t len)
+char *gtkhash_filter_digest_chars(const char *text, size_t len)
 {
 	if (!text)
 		return NULL;
+
+	if ((len >= 7) && (g_ascii_strncasecmp(text, "sha256:", 7) == 0)) {
+		text += 7;
+		len -= 7;
+	}
 
 	char *filtered = g_malloc(len + 1);
 	size_t filtered_len = 0;
