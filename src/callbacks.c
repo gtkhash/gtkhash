@@ -355,7 +355,7 @@ static gboolean on_treeview_query_tooltip(GtkTreeView *treeview, int x, int y,
 	if (!gtk_tree_view_get_tooltip_context(treeview, &x, &y, keyboard_mode, NULL, NULL, &filter_iter))
 		return GDK_EVENT_PROPAGATE;
 
-	char *text = list_get_error(&filter_iter);
+	char *text = list_get_tooltip(&filter_iter);
 	if (!text)
 		return GDK_EVENT_PROPAGATE;
 

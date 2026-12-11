@@ -571,17 +571,53 @@ void list_set_error(GtkTreeIter *store_iter, const char * const message, const c
 		-1);
 }
 
-char *list_get_error(GtkTreeIter *filter_iter)
+char *list_get_tooltip(GtkTreeIter *filter_iter)
 {
 	GtkTreeIter store_iter;
 	gtk_tree_model_filter_convert_iter_to_child_iter(list_priv.treemodelfilter,
 		&store_iter, filter_iter);
 
 	char *error;
-	gtk_tree_model_get(GTK_TREE_MODEL(gui.liststore), &store_iter,
-		COL_ERROR, &error, -1);
+	gtk_tree_model_get(GTK_TREE_MODEL(gui.liststore), &store_iter, COL_ERROR, &error, -1);
+	if (error)
+		return error;
 
-	return error;
+	GValue check_value = G_VALUE_INIT;
+	gtk_tree_model_get_value(GTK_TREE_MODEL(gui.liststore), &store_iter, COL_CHECK, &check_value);
+	const char *check = g_value_get_string(&check_value);
+
+	char *text = NULL;
+
+	if (check) {
+		const enum digest_format_e format = gui_get_digest_format();
+		GPtrArray *names = g_ptr_array_new();
+
+		for (int i = 0; i < HASH_FUNCS_N; i++) {
+			if (!hash.funcs[i].enabled)
+				continue;
+
+			GValue digest_value = G_VALUE_INIT;
+			gtk_tree_model_get_value(GTK_TREE_MODEL(gui.liststore), &store_iter,
+				list_priv.hash_cols[i], &digest_value);
+			const char *digest = g_value_get_string(&digest_value);
+			const bool match = digest && gtkhash_digest_format_compare(digest, check, format);
+			g_value_unset(&digest_value);
+
+			if (match)
+				g_ptr_array_add(names, (void *)hash.funcs[i].name);
+		}
+
+		if (names->len > 0) {
+			g_ptr_array_add(names, NULL);
+			text = g_strjoinv(", ", (char **)names->pdata);
+		}
+
+		g_ptr_array_free(names, true);
+	}
+
+	g_value_unset(&check_value);
+
+	return text;
 }
 
 char *list_get_digest(GtkTreeIter *store_iter, const enum hash_func_e id)

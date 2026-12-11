@@ -47,7 +47,7 @@ void list_remove_selection(void);
 char *list_get_uri(GtkTreeIter *store_iter);
 char *list_get_basename(GtkTreeIter *store_iter);
 void list_set_error(GtkTreeIter *store_iter, const char *message, const char *icon);
-char *list_get_error(GtkTreeIter *filter_iter);
+char *list_get_tooltip(GtkTreeIter *filter_iter);
 GPtrArray *list_get_store_iters(void);
 GPtrArray *list_get_visible_iters(void);
 void list_set_digests(GtkTreeIter *store_iter, const char * const *digests);
