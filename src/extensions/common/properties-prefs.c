@@ -102,6 +102,5 @@ void gtkhash_properties_prefs_deinit(struct page_s *page)
 
 	gtkhash_properties_prefs_save(page);
 
-	g_object_unref(page->settings);
-	page->settings = NULL;
+	g_clear_object(&page->settings);
 }

@@ -240,8 +240,7 @@ void gtkhash_hash_func_deinit(struct hash_func_s *func)
 {
 	g_assert(func);
 
-	gtkhash_digest_free(func->digest);
-	func->digest = NULL;
+	g_clear_pointer(&func->digest, gtkhash_digest_free);
 }
 
 void gtkhash_hash_func_deinit_all(struct hash_func_s *funcs)

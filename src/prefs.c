@@ -231,6 +231,5 @@ void prefs_deinit(void)
 
 	prefs_save();
 
-	g_object_unref(prefs_priv.settings);
-	prefs_priv.settings = NULL;
+	g_clear_object(&prefs_priv.settings);
 }

@@ -551,10 +551,6 @@ void check_init(void)
 
 void check_deinit(void)
 {
-	for (enum check_format_e i = 0; i < CHECK_FORMATS_N; i++) {
-		if (check_priv.regex[i]) {
-			g_regex_unref(check_priv.regex[i]);
-			check_priv.regex[i] = NULL;
-		}
-	}
+	for (enum check_format_e i = 0; i < CHECK_FORMATS_N; i++)
+		g_clear_pointer(&check_priv.regex[i], g_regex_unref);
 }

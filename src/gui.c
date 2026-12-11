@@ -383,12 +383,12 @@ void gui_deinit(void)
 {
 	list_deinit();
 	gtk_widget_destroy(GTK_WIDGET(gui.window));
-	g_object_unref(gui.menu_treeview);
+	g_clear_object(&gui.menu_treeview);
 
 	while (g_main_context_pending(NULL))
 		g_main_context_iteration(NULL, false);
 
-	g_object_unref(gui.application);
+	g_clear_object(&gui.application);
 }
 
 void gui_set_view(const enum gui_view_e view)

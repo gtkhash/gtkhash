@@ -263,14 +263,11 @@ void hash_funcs_enable_strv(const char **funcs)
 void hash_init(void)
 {
 	gtkhash_hash_func_init_all(hash.funcs);
-
 	hash_priv.hfile = gtkhash_hash_file_new(hash.funcs);
 }
 
 void hash_deinit(void)
 {
-	gtkhash_hash_file_free(hash_priv.hfile);
-	hash_priv.hfile = NULL;
-
+	g_clear_pointer(&hash_priv.hfile, gtkhash_hash_file_free);
 	gtkhash_hash_func_deinit_all(hash.funcs);
 }
