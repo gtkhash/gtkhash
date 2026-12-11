@@ -101,20 +101,18 @@ char *gtkhash_digest_get_data(struct digest_s *digest,
 // Resets a digest_s structure back to its original state
 void gtkhash_digest_free_data(struct digest_s *digest)
 {
-	g_assert(digest);
+	if (!digest)
+		return;
 
-	if (digest->bin) {
-		g_free(digest->bin);
-		digest->bin = NULL;
-	}
-
+	g_clear_pointer(&digest->bin, g_free);
 	digest->size = 0;
 }
 
 // Frees a digest_s structure
 void gtkhash_digest_free(struct digest_s *digest)
 {
-	g_assert(digest);
+	if (!digest)
+		return;
 
 	gtkhash_digest_free_data(digest);
 	g_free(digest);

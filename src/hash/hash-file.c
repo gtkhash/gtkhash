@@ -644,7 +644,8 @@ struct hash_file_s *gtkhash_hash_file_new(struct hash_func_s *funcs)
 
 void gtkhash_hash_file_free(struct hash_file_s *data)
 {
-	g_assert(data);
+	if (!data)
+		return;
 
 	// Shouldn't still be running
 	g_assert(data->state == HASH_FILE_STATE_IDLE);

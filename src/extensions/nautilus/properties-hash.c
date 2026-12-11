@@ -98,14 +98,11 @@ void gtkhash_properties_hash_stop(struct model_s *model)
 void gtkhash_properties_hash_init(struct model_s *model)
 {
 	gtkhash_hash_func_init_all(model->funcs);
-
 	model->hfile = gtkhash_hash_file_new(model->funcs);
 }
 
 void gtkhash_properties_hash_deinit(struct model_s *model)
 {
-	gtkhash_hash_file_free(model->hfile);
-	model->hfile = NULL;
-
+	g_clear_pointer(&model->hfile, gtkhash_hash_file_free);
 	gtkhash_hash_func_deinit_all(model->funcs);
 }

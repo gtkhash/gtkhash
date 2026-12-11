@@ -116,14 +116,11 @@ void gtkhash_properties_hash_stop(struct page_s *page)
 void gtkhash_properties_hash_init(struct page_s *page)
 {
 	gtkhash_hash_func_init_all(page->funcs);
-
 	page->hfile = gtkhash_hash_file_new(page->funcs);
 }
 
 void gtkhash_properties_hash_deinit(struct page_s *page)
 {
-	gtkhash_hash_file_free(page->hfile);
-	page->hfile = NULL;
-
+	g_clear_pointer(&page->hfile, gtkhash_hash_file_free);
 	gtkhash_hash_func_deinit_all(page->funcs);
 }
