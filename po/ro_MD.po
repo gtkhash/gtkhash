@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gtkhash 1.4\n"
 "Report-Msgid-Bugs-To: https://hosted.weblate.org/projects/gtkhash/translations/\n"
-"POT-Creation-Date: 2026-12-11 12:22+0100\n"
+"POT-Creation-Date: 2026-12-12 16:17+0100\n"
 "PO-Revision-Date: 2026-11-04 17:53+0000\n"
 "Last-Translator: Tristan Heaven <tristan@tristanheaven.net>\n"
 "Language-Team: Moldavian <https://hosted.weblate.org/projects/gtkhash/translations/ro_MD/>\n"
@@ -119,43 +119,43 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-#: src/extensions/common/ui/properties.ui:12 src/ui/window.ui:127
+#: src/extensions/common/ui/properties.ui:10 src/ui/window.ui:127
 msgid "_Copy"
 msgstr ""
 
-#: src/extensions/common/ui/properties.ui:27
+#: src/extensions/common/ui/properties.ui:23
 msgid "Show _disabled hash functions"
 msgstr ""
 
-#: src/extensions/common/ui/properties.ui:84
+#: src/extensions/common/ui/properties.ui:77
 msgid "Hash Function"
 msgstr ""
 
-#: src/extensions/common/ui/properties.ui:97
+#: src/extensions/common/ui/properties.ui:90
 msgid "Digest"
 msgstr ""
 
-#: src/extensions/common/ui/properties.ui:137 src/ui/window.ui:367
+#: src/extensions/common/ui/properties.ui:120 src/ui/window.ui:367
 msgid "Check:"
 msgstr "Компарацие:"
 
-#: src/extensions/common/ui/properties.ui:152 src/ui/window.ui:419
+#: src/extensions/common/ui/properties.ui:133 src/ui/window.ui:419
 #: src/ui/window.ui:438
 msgid "Paste checksum"
 msgstr ""
 
-#: src/extensions/common/ui/properties.ui:181 src/ui/window.ui:455
+#: src/extensions/common/ui/properties.ui:158 src/ui/window.ui:455
 #: src/ui/window.ui:480
 msgid "HMAC Key:"
 msgstr "Кее HMAC:"
 
-#: src/extensions/common/ui/properties.ui:275 src/ui/gtk/help-overlay.ui:44
+#: src/extensions/common/ui/properties.ui:227 src/ui/gtk/help-overlay.ui:44
 #: src/ui/window.ui:879
 msgid "Stop"
 msgstr ""
 
 #. Alternatively: 'Compute', 'Calculate', 'Start'
-#: src/extensions/common/ui/properties.ui:312 src/ui/gtk/help-overlay.ui:37
+#: src/extensions/common/ui/properties.ui:260 src/ui/gtk/help-overlay.ui:37
 #: src/ui/window.ui:845
 msgid "Hash"
 msgstr ""
