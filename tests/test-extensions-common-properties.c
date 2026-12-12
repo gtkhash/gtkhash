@@ -55,7 +55,7 @@ static void fx_setup(struct fixture_s *fx, G_GNUC_UNUSED const void *data)
 	char *uri = g_filename_to_uri(filename, NULL, NULL);
 	g_assert_nonnull(uri);
 
-	fx->page = gtkhash_properties_new_page(uri);
+	fx->page = gtkhash_properties_new_page(uri, 8);
 	g_assert_nonnull(fx->page);
 
 	fx->window = gtk_window_new(GTK_WINDOW_TOPLEVEL);

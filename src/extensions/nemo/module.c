@@ -51,7 +51,7 @@ static GList *gtkhash_properties_get_pages(G_GNUC_UNUSED NemoPropertyPageProvide
 		return NULL;
 	}
 
-	struct page_s *page = gtkhash_properties_new_page(uri);
+	struct page_s *page = gtkhash_properties_new_page(uri, 0);
 	if (!page)
 		return NULL;
 

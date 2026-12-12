@@ -48,7 +48,7 @@ struct page_s {
 	bool busy;
 };
 
-struct page_s *gtkhash_properties_new_page(char *uri);
+struct page_s *gtkhash_properties_new_page(char *uri, int margin);
 void gtkhash_properties_idle(struct page_s *page);
 
 #endif

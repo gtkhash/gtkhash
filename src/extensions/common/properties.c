@@ -388,7 +388,15 @@ static void gtkhash_properties_connect_signals(struct page_s *page)
 		G_CALLBACK(gtkhash_properties_on_button_stop_clicked), page);
 }
 
-struct page_s *gtkhash_properties_new_page(char *uri)
+static void gtkhash_properties_set_margin(GtkWidget *widget, const int margin)
+{
+	gtk_widget_set_margin_top(widget, margin);
+	gtk_widget_set_margin_bottom(widget, margin);
+	gtk_widget_set_margin_start(widget, margin);
+	gtk_widget_set_margin_end(widget, margin);
+}
+
+struct page_s *gtkhash_properties_new_page(char *uri, const int margin)
 {
 	GtkBuilder *builder = gtk_builder_new();
 	GError *error = NULL;
@@ -417,6 +425,7 @@ struct page_s *gtkhash_properties_new_page(char *uri)
 	}
 
 	gtkhash_properties_init_objects(page, builder);
+	gtkhash_properties_set_margin(page->box, margin);
 	g_object_unref(builder);
 
 	gtkhash_properties_prefs_init(page);
