@@ -41,19 +41,19 @@
 static void on_application_activate(G_GNUC_UNUSED GApplication *application,
 	G_GNUC_UNUSED void *data)
 {
-	gtk_widget_show_now(GTK_WIDGET(gui.window));
+	gtk_window_present(GTK_WINDOW(gui.window));
 }
 
 static void on_action_app_quit(G_GNUC_UNUSED GSimpleAction *action, G_GNUC_UNUSED GVariant *param,
 	G_GNUC_UNUSED void *data)
 {
-	gtk_widget_hide(GTK_WIDGET(gui.window));
+	gtk_widget_set_visible(GTK_WIDGET(gui.window), false);
 	g_application_quit(G_APPLICATION(gui.application));
 }
 
 static gboolean on_window_delete_event(void)
 {
-	gtk_widget_hide(GTK_WIDGET(gui.window));
+	gtk_widget_set_visible(GTK_WIDGET(gui.window), false);
 	g_application_quit(G_APPLICATION(gui.application));
 
 	return GDK_EVENT_STOP;
@@ -152,7 +152,7 @@ static void on_action_win_stop(G_GNUC_UNUSED GSimpleAction *action, G_GNUC_UNUSE
 static void on_action_app_prefs(G_GNUC_UNUSED GSimpleAction *action, G_GNUC_UNUSED GVariant *param,
 	G_GNUC_UNUSED void *data)
 {
-	gtk_widget_show(GTK_WIDGET(gui.dialog));
+	gtk_window_present(GTK_WINDOW(gui.dialog));
 }
 
 static void on_action_win_view_next(G_GNUC_UNUSED GSimpleAction *action, G_GNUC_UNUSED GVariant *param,
@@ -556,14 +556,14 @@ static void on_entry_hmac_populate_popup(GtkEntry *entry, GtkMenu *menu)
 
 	// Add separator
 	item = gtk_separator_menu_item_new();
-	gtk_widget_show(item);
+	gtk_widget_set_visible(item, true);
 	gtk_menu_shell_append(GTK_MENU_SHELL(menu), item);
 
 	item = gtk_check_menu_item_new_with_mnemonic(_("_Show HMAC Key"));
 	// Add checkbutton
 	gtk_check_menu_item_set_active(GTK_CHECK_MENU_ITEM(item),
 		gtk_entry_get_visibility(entry));
-	gtk_widget_show(item);
+	gtk_widget_set_visible(item, true);
 	gtk_menu_shell_append(GTK_MENU_SHELL(menu), item);
 	g_signal_connect(item, "toggled",
 		G_CALLBACK(on_menuitem_show_hmac_key_toggled), entry);
@@ -571,7 +571,7 @@ static void on_entry_hmac_populate_popup(GtkEntry *entry, GtkMenu *menu)
 
 static gboolean on_dialog_delete_event(void)
 {
-	gtk_widget_hide(GTK_WIDGET(gui.dialog));
+	gtk_widget_set_visible(GTK_WIDGET(gui.dialog), false);
 
 	return GDK_EVENT_STOP;
 }

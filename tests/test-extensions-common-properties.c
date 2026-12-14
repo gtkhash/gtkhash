@@ -62,7 +62,7 @@ static void fx_setup(struct fixture_s *fx, G_GNUC_UNUSED const void *data)
 	g_object_ref_sink(fx->window);
 	gtk_widget_set_sensitive(fx->window, false);
 	gtk_container_add(GTK_CONTAINER(fx->window), fx->page->box);
-	gtk_widget_show_all(fx->window);
+	gtk_window_present(GTK_WINDOW(fx->window));
 
 	g_assert_true(fx->page->busy);
 
