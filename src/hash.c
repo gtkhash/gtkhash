@@ -60,7 +60,7 @@ static void hash_queue_start(void)
 	GtkTreeIter *store_iter = hash_queue_peek();
 
 	// Remains hidden for small files so progress doesn't appear stuck at 0%
-	gtk_widget_hide(GTK_WIDGET(gui.progressbar));
+	gtk_widget_set_visible(GTK_WIDGET(gui.progressbar), false);
 	gtk_progress_bar_set_fraction(gui.progressbar, 0.0);
 	gtk_progress_bar_set_text(gui.progressbar, " ");
 
@@ -102,7 +102,7 @@ void gtkhash_hash_file_report_cb(G_GNUC_UNUSED void *data, const goffset file_si
 	gtk_progress_bar_set_fraction(gui.progressbar, (double)total_read / (double)file_size);
 
 	if (gui.view == GUI_VIEW_FILE_LIST)
-		gtk_widget_show(GTK_WIDGET(gui.progressbar));
+		gtk_widget_set_visible(GTK_WIDGET(gui.progressbar), true);
 
 	const double elapsed = g_timer_elapsed(timer, NULL);
 
@@ -119,7 +119,7 @@ void gtkhash_hash_file_report_unknown_cb(G_GNUC_UNUSED void *data, const goffset
 	gtk_progress_bar_pulse(gui.progressbar);
 
 	if (gui.view == GUI_VIEW_FILE_LIST)
-		gtk_widget_show(GTK_WIDGET(gui.progressbar));
+		gtk_widget_set_visible(GTK_WIDGET(gui.progressbar), true);
 
 	const double elapsed = g_timer_elapsed(timer, NULL);
 

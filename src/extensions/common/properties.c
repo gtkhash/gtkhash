@@ -56,15 +56,15 @@ static void gtkhash_properties_busy(struct page_s *page)
 	// Reset progress bar
 	gtk_progress_bar_set_fraction(page->progressbar, 0.0);
 	gtk_progress_bar_set_text(page->progressbar, " ");
-	gtk_widget_show(GTK_WIDGET(page->progressbar));
+	gtk_widget_set_visible(GTK_WIDGET(page->progressbar), true);
 
 	// Hash button
-	gtk_widget_hide(GTK_WIDGET(page->button_hash));
+	gtk_widget_set_visible(GTK_WIDGET(page->button_hash), false);
 	gtk_widget_set_sensitive(GTK_WIDGET(page->button_hash), false);
 
 	// Stop button
 	gtk_widget_set_sensitive(GTK_WIDGET(page->button_stop), true);
-	gtk_widget_show(GTK_WIDGET(page->button_stop));
+	gtk_widget_set_visible(GTK_WIDGET(page->button_stop), true);
 }
 
 static void gtkhash_properties_button_hash_set_sensitive(struct page_s *page)
@@ -85,15 +85,15 @@ void gtkhash_properties_idle(struct page_s *page)
 {
 	page->busy = false;
 
-	gtk_widget_hide(GTK_WIDGET(page->progressbar));
+	gtk_widget_set_visible(GTK_WIDGET(page->progressbar), false);
 
 	// Stop button
-	gtk_widget_hide(GTK_WIDGET(page->button_stop));
+	gtk_widget_set_visible(GTK_WIDGET(page->button_stop), false);
 	gtk_widget_set_sensitive(GTK_WIDGET(page->button_stop), false);
 
 	// Hash button
 	gtkhash_properties_button_hash_set_sensitive(page);
-	gtk_widget_show(GTK_WIDGET(page->button_hash));
+	gtk_widget_set_visible(GTK_WIDGET(page->button_hash), true);
 
 	gtk_widget_set_sensitive(GTK_WIDGET(page->treeview), true);
 	gtk_widget_set_sensitive(GTK_WIDGET(page->hbox_hmac), true);
@@ -233,13 +233,13 @@ static void gtkhash_properties_on_entry_hmac_populate_popup(GtkEntry *entry, Gtk
 
 	// Add separator
 	item = gtk_separator_menu_item_new();
-	gtk_widget_show(item);
+	gtk_widget_set_visible(item, true);
 	gtk_menu_shell_append(GTK_MENU_SHELL(menu), item);
 
 	item = gtk_check_menu_item_new_with_mnemonic(_("_Show HMAC Key"));
 	// Add checkbutton
 	gtk_check_menu_item_set_active(GTK_CHECK_MENU_ITEM(item), gtk_entry_get_visibility(entry));
-	gtk_widget_show(item);
+	gtk_widget_set_visible(item, true);
 	gtk_menu_shell_append(GTK_MENU_SHELL(menu), item);
 	g_signal_connect(item, "toggled", G_CALLBACK(
 		gtkhash_properties_on_menuitem_show_hmac_key_toggled), entry);

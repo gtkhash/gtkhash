@@ -971,8 +971,8 @@ int main(int argc, char **argv)
 	gtk_widget_set_sensitive(GTK_WIDGET(gui.window), false);
 	gtk_widget_set_sensitive(GTK_WIDGET(gui.dialog), false);
 
-	gtk_widget_show_now(GTK_WIDGET(gui.window));
-	gtk_widget_show_now(GTK_WIDGET(gui.dialog));
+	gtk_window_present(GTK_WINDOW(gui.window));
+	gtk_window_present(GTK_WINDOW(gui.dialog));
 
 	callbacks_init();
 	add_tests();

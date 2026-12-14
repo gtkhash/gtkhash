@@ -82,7 +82,7 @@ void gtkhash_hash_file_error_cb(void *data, const GError * const error)
 
 	gtk_progress_bar_set_fraction(page->progressbar, 0.0);
 	gtk_progress_bar_set_text(page->progressbar, error->message);
-	gtk_widget_show(GTK_WIDGET(page->progressbar));
+	gtk_widget_set_visible(GTK_WIDGET(page->progressbar), true);
 }
 
 void gtkhash_hash_file_stop_cb(void *data)

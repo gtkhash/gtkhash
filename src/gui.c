@@ -225,7 +225,7 @@ static void gui_init_hash_funcs(void)
 			supported / 3, // row
 			1, 1); // width, height
 
-		gtk_widget_show(GTK_WIDGET(gui.hash_widgets[i].button));
+		gtk_widget_set_visible(GTK_WIDGET(gui.hash_widgets[i].button), true);
 
 		supported++;
 	}
@@ -575,8 +575,8 @@ static void gui_update_hmac(void)
 
 	switch (gui.view) {
 		case GUI_VIEW_FILE:
-			gtk_widget_hide(GTK_WIDGET(gui.entry_hmac_text));
-			gtk_widget_hide(GTK_WIDGET(gui.togglebutton_hmac_text));
+			gtk_widget_set_visible(GTK_WIDGET(gui.entry_hmac_text), false);
+			gtk_widget_set_visible(GTK_WIDGET(gui.togglebutton_hmac_text), false);
 			gtk_widget_set_visible(GTK_WIDGET(gui.entry_hmac_file), enabled);
 			gtk_widget_set_visible(GTK_WIDGET(gui.togglebutton_hmac_file), enabled);
 
@@ -589,8 +589,8 @@ static void gui_update_hmac(void)
 			}
 			break;
 		case GUI_VIEW_TEXT:
-			gtk_widget_hide(GTK_WIDGET(gui.entry_hmac_file));
-			gtk_widget_hide(GTK_WIDGET(gui.togglebutton_hmac_file));
+			gtk_widget_set_visible(GTK_WIDGET(gui.entry_hmac_file), false);
+			gtk_widget_set_visible(GTK_WIDGET(gui.togglebutton_hmac_file), false);
 			gtk_widget_set_visible(GTK_WIDGET(gui.entry_hmac_text), enabled);
 			gtk_widget_set_visible(GTK_WIDGET(gui.togglebutton_hmac_text), enabled);
 
