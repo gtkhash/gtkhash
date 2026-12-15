@@ -3,7 +3,7 @@ adopt-info: gtkhash
 version: git
 license: GPL-2.0+
 grade: stable
-base: core24
+base: core26
 confinement: strict
 
 apps:
@@ -23,16 +23,17 @@ parts:
     plugin: meson
     build-packages:
       - libb2-dev
+      - libblake3-dev
       - libgcrypt20-dev
       - libgtk-3-dev
       - libxxhash-dev
     stage-packages:
       - libb2-1
+      - libblake3-0
       - libgcrypt20
       - libgtk-3-0
       - libxxhash0
     meson-parameters:
-      - -Dblake3=false
       - -Dprefix=/usr
       - -Dstrip=true
     override-build: |
