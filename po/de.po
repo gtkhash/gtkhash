@@ -15,7 +15,7 @@ msgstr ""
 "Project-Id-Version: gtkhash\n"
 "Report-Msgid-Bugs-To: https://hosted.weblate.org/projects/gtkhash/translations/\n"
 "POT-Creation-Date: 2026-12-15 11:18+0100\n"
-"PO-Revision-Date: 2026-12-15 14:51+0000\n"
+"PO-Revision-Date: 2026-12-15 16:51+0000\n"
 "Last-Translator: FasteryXD <fasteryxd@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/gtkhash/translations/de/>\n"
 "Language: de\n"
@@ -42,7 +42,7 @@ msgstr "Dateiprüfsummen berechnen und überprüfen"
 
 #: data/applications/org.gtkhash.gtkhash.desktop.in:5
 msgid "hash;checksum;digest;verify;md5;sha1;sha256;sha512;sha3;blake2;crc32;sfv;"
-msgstr ""
+msgstr "Hash;Prüfsumme;Digest;überprüfen;MD5;SHA-1;SHA-256;SHA-512;SHA-3;BLAKE2;CRC32;SFV;"
 
 #: data/extensions/caja/libgtkhash-caja.desktop.in.in:3
 #: src/extensions/caja/module.c:58 src/extensions/nautilus/properties.c:160
@@ -118,12 +118,12 @@ msgstr "Dateien auswählen"
 
 #: src/callbacks.c:562 src/extensions/common/properties.c:239
 msgid "_Show HMAC Key"
-msgstr "_Zeige HMAC Schlüssel"
+msgstr "_HMAC-Schlüssel anzeigen"
 
 #: src/check.c:444
 #, c-format
 msgid "%s: No valid checksums found"
-msgstr "%s: Keine gültigen Prüfsummen gefunden."
+msgstr "%s: Keine gültigen Prüfsummen gefunden"
 
 #: src/check.c:447
 #, c-format
@@ -160,7 +160,7 @@ msgstr "Prüfsumme einfügen"
 #: src/extensions/common/ui/properties.ui:158 src/ui/window.ui:455
 #: src/ui/window.ui:480
 msgid "HMAC Key:"
-msgstr "HMAC Schlüssel:"
+msgstr "HMAC-Schlüssel:"
 
 #: src/extensions/common/ui/properties.ui:227 src/ui/gtk/help-overlay.ui:44
 #: src/ui/window.ui:879
@@ -288,23 +288,23 @@ msgstr "Allgemein"
 
 #: src/ui/gtk/help-overlay.ui:51
 msgid "Next view"
-msgstr ""
+msgstr "Nächste Ansicht"
 
 #: src/ui/gtk/help-overlay.ui:58
 msgid "Previous view"
-msgstr ""
+msgstr "Vorherige Ansicht"
 
 #: src/ui/gtk/help-overlay.ui:65
 msgid "Menu"
-msgstr ""
+msgstr "Menü"
 
 #: src/ui/gtk/help-overlay.ui:72
 msgid "Open checksum file"
-msgstr ""
+msgstr "Prüfsummendatei öffnen"
 
 #: src/ui/gtk/help-overlay.ui:79
 msgid "Save checksum file"
-msgstr ""
+msgstr "Prüfsummendatei speichern"
 
 #: src/ui/gtk/help-overlay.ui:86 src/ui/window.ui:921
 msgid "Preferences"
@@ -312,15 +312,15 @@ msgstr "Einstellungen"
 
 #: src/ui/gtk/help-overlay.ui:93
 msgid "Shortcuts"
-msgstr ""
+msgstr "Kurzbefehle"
 
 #: src/ui/gtk/help-overlay.ui:100
 msgid "Close window"
-msgstr ""
+msgstr "Fenster schließen"
 
 #: src/ui/gtk/help-overlay.ui:107
 msgid "Quit application"
-msgstr ""
+msgstr "Anwendung beenden"
 
 #: src/ui/window.ui:14
 msgid "Lowercase Hexadecimal"
@@ -340,15 +340,15 @@ msgstr "_Entfernen"
 
 #: src/ui/window.ui:98
 msgid "Clear"
-msgstr ""
+msgstr "Leeren"
 
 #: src/ui/window.ui:148
 msgid "_Open Checksum File…"
-msgstr ""
+msgstr "_Prüfsummendatei öffnen…"
 
 #: src/ui/window.ui:153
 msgid "_Save Checksum File…"
-msgstr ""
+msgstr "_Prüfsummendatei speichern…"
 
 #: src/ui/window.ui:160
 msgid "_Preferences"
@@ -356,7 +356,7 @@ msgstr "_Einstellungen"
 
 #: src/ui/window.ui:165
 msgid "_Keyboard Shortcuts"
-msgstr ""
+msgstr "_Tastenkürzel"
 
 #: src/ui/window.ui:170
 msgid "_About"
@@ -388,7 +388,7 @@ msgstr "MAC-Funktionen"
 
 #: src/ui/window.ui:990
 msgid "Output Format:"
-msgstr ""
+msgstr "Ausgabeformat:"
 
 #: src/util/util.c:38
 #, c-format
