@@ -42,6 +42,7 @@
 #include "util/util.h"
 
 #define GUI_RESOURCE_INFOBAR "/org/gtkhash/gtkhash/infobar.ui"
+#define GUI_RESOURCE_PREFS "/org/gtkhash/gtkhash/prefs.ui"
 #define GUI_RESOURCE_WINDOW "/org/gtkhash/gtkhash/window.ui"
 
 #define GUI_MESSAGES_MAX 5
@@ -161,15 +162,18 @@ static void gui_init_objects(GtkBuilder *builder)
 	gui.progressbar_list = GTK_PROGRESS_BAR(gui_get_object(builder,
 		"progressbar_list"));
 
-	// Preferences Dialog
-	gui.dialog = GTK_DIALOG(gui_get_object(builder,
-		"dialog"));
-	gui.dialog_grid = GTK_GRID(gui_get_object(builder,
-		"dialog_grid"));
-	gui.dialog_togglebutton_show_hmac = GTK_TOGGLE_BUTTON(gui_get_object(builder,
-		"dialog_togglebutton_show_hmac"));
-	gui.dialog_combobox = GTK_COMBO_BOX(gui_get_object(builder,
-		"dialog_combobox"));
+	// Preferences
+	gui.prefs.window = GTK_WINDOW(gui_get_object(builder,
+		"prefs_window"));
+	gui.prefs.eventcontrollerkey = GTK_EVENT_CONTROLLER_KEY(gui_get_object(builder,
+		"prefs_eventcontrollerkey"));
+	g_object_ref(gui.prefs.eventcontrollerkey);
+	gui.prefs.grid = GTK_GRID(gui_get_object(builder,
+		"prefs_grid"));
+	gui.prefs.togglebutton_show_hmac = GTK_TOGGLE_BUTTON(gui_get_object(builder,
+		"prefs_togglebutton_show_hmac"));
+	gui.prefs.combobox_format = GTK_COMBO_BOX(gui_get_object(builder,
+		"prefs_combobox_format"));
 }
 
 static void gui_init_hash_funcs(void)
@@ -216,10 +220,10 @@ static void gui_init_hash_funcs(void)
 		gtk_menu_shell_append(GTK_MENU_SHELL(gui.menu_treeview_copy),
 			GTK_WIDGET(gui.hash_widgets[i].menuitem_treeview_copy));
 
-		// Dialog checkbuttons
+		// Prefs checkbuttons
 		gui.hash_widgets[i].button = GTK_TOGGLE_BUTTON(
 			gtk_check_button_new_with_label(hash.funcs[i].name));
-		gtk_grid_attach(gui.dialog_grid,
+		gtk_grid_attach(gui.prefs.grid,
 			GTK_WIDGET(gui.hash_widgets[i].button),
 			supported % 3, // column
 			supported / 3, // row
@@ -272,14 +276,20 @@ void gui_init(void)
 	gui.application = gtk_application_new(APPLICATION_ID, G_APPLICATION_NON_UNIQUE);
 
 	GError *error = NULL;
+
 	if (!g_application_register(G_APPLICATION(gui.application), NULL, &error))
 		g_error("%s", error->message);
 
-	GtkBuilder *builder = gtk_builder_new_from_resource(GUI_RESOURCE_WINDOW);
+	GtkBuilder *builder = gtk_builder_new();
+	if (!gtk_builder_add_from_resource(builder, GUI_RESOURCE_WINDOW, &error))
+		g_error("%s", error->message);
+	if (!gtk_builder_add_from_resource(builder, GUI_RESOURCE_PREFS, &error))
+		g_error("%s", error->message);
 	gui_init_objects(builder);
 	g_object_unref(builder);
 
 	gtk_window_set_application(GTK_WINDOW(gui.window), gui.application);
+	gtk_window_set_transient_for(gui.prefs.window, GTK_WINDOW(gui.window));
 
 	gui_init_bind_view_visible();
 	gui_init_hash_funcs();
@@ -384,6 +394,7 @@ void gui_deinit(void)
 	list_deinit();
 	gtk_widget_destroy(GTK_WIDGET(gui.window));
 	g_clear_object(&gui.menu_treeview);
+	g_clear_object(&gui.prefs.eventcontrollerkey);
 
 	while (g_main_context_pending(NULL))
 		g_main_context_iteration(NULL, false);
@@ -419,12 +430,12 @@ void gui_set_digest_format(const enum digest_format_e format)
 {
 	g_assert(DIGEST_FORMAT_IS_VALID(format));
 
-	gtk_combo_box_set_active(gui.dialog_combobox, format);
+	gtk_combo_box_set_active(gui.prefs.combobox_format, format);
 }
 
 enum digest_format_e gui_get_digest_format(void)
 {
-	enum digest_format_e format = gtk_combo_box_get_active(gui.dialog_combobox);
+	enum digest_format_e format = gtk_combo_box_get_active(gui.prefs.combobox_format);
 	g_assert(DIGEST_FORMAT_IS_VALID(format));
 
 	return format;
@@ -570,7 +581,7 @@ void gui_update_hash_funcs(void)
 
 static void gui_update_hmac(void)
 {
-	bool enabled = gtk_toggle_button_get_active(gui.dialog_togglebutton_show_hmac);
+	bool enabled = gtk_toggle_button_get_active(gui.prefs.togglebutton_show_hmac);
 	bool active = false;
 
 	switch (gui.view) {
@@ -810,9 +821,9 @@ void gui_set_state(const enum gui_state_e state)
 	g_simple_action_set_enabled(gui.action_win_view_next, !busy);
 	g_simple_action_set_enabled(gui.action_win_view_prev, !busy);
 
-	gtk_widget_set_sensitive(GTK_WIDGET(gui.dialog_grid), !busy);
-	gtk_widget_set_sensitive(GTK_WIDGET(gui.dialog_togglebutton_show_hmac), !busy);
-	gtk_widget_set_sensitive(GTK_WIDGET(gui.dialog_combobox), !busy);
+	gtk_widget_set_sensitive(GTK_WIDGET(gui.prefs.grid), !busy);
+	gtk_widget_set_sensitive(GTK_WIDGET(gui.prefs.togglebutton_show_hmac), !busy);
+	gtk_widget_set_sensitive(GTK_WIDGET(gui.prefs.combobox_format), !busy);
 
 	if (busy)
 		gtk_window_set_default(GTK_WINDOW(gui.window), GTK_WIDGET(gui.button_stop));
