@@ -708,8 +708,6 @@
                         </child>
                         <child>
                           <object class="GtkToggleButton" id="togglebutton_search">
-                            <property name="has-tooltip">True</property>
-                            <property name="tooltip-text" translatable="yes">Search</property>
                             <property name="visible">True</property>
                             <child>
                               <object class="GtkImage">
