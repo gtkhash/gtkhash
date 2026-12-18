@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gtkhash\n"
 "Report-Msgid-Bugs-To: https://hosted.weblate.org/projects/gtkhash/translations/\n"
-"POT-Creation-Date: 2026-12-15 11:18+0100\n"
+"POT-Creation-Date: 2026-12-18 23:25+0000\n"
 "PO-Revision-Date: 2026-11-30 16:51+0000\n"
 "Last-Translator: GoodMirek <goodmirek@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/gtkhash/translations/cs/>\n"
@@ -77,27 +77,27 @@ msgstr "GtkHash pro Nemo"
 msgid "GtkHash for Thunar"
 msgstr "GtkHash pro Thunar"
 
-#: src/callbacks.c:72
+#: src/callbacks.c:73
 msgid "Open Checksum File"
 msgstr "Otevřít soubor s kontrolními součty"
 
-#: src/callbacks.c:73 src/callbacks.c:118 src/callbacks.c:245
+#: src/callbacks.c:74 src/callbacks.c:119 src/callbacks.c:246
 msgid "_Cancel"
 msgstr "_Storno"
 
-#: src/callbacks.c:74 src/callbacks.c:246
+#: src/callbacks.c:75 src/callbacks.c:247
 msgid "_Open"
 msgstr "_Otevřít"
 
-#: src/callbacks.c:117
+#: src/callbacks.c:118
 msgid "Save Checksum File"
 msgstr "Uložit soubor s kontrolními součty"
 
-#: src/callbacks.c:118
+#: src/callbacks.c:119
 msgid "_Save"
 msgstr "_Uložit"
 
-#: src/callbacks.c:217
+#: src/callbacks.c:218
 msgid "translator-credits"
 msgstr ""
 "Jakub Žáček https://launchpad.net/~dawon\n"
@@ -105,11 +105,11 @@ msgstr ""
 "Martin \"sachy\" Šácha https://launchpad.net/~sachy\n"
 "Zbyněk Schwarz https://launchpad.net/~tsbook"
 
-#: src/callbacks.c:244
+#: src/callbacks.c:245
 msgid "Select Files"
 msgstr "Vyberte soubory"
 
-#: src/callbacks.c:562 src/extensions/common/properties.c:239
+#: src/callbacks.c:563 src/extensions/common/properties.c:239
 msgid "_Show HMAC Key"
 msgstr "_Zobrazit HMAC klíč"
 
@@ -126,7 +126,7 @@ msgstr[0] "%s: ignorován %lu neplatný řádek"
 msgstr[1] "%s: ignorovány %lu neplatné řádky"
 msgstr[2] "%s: ignorováno %lu neplatných řádků"
 
-#: src/extensions/common/ui/properties.ui:10 src/ui/window.ui:127
+#: src/extensions/common/ui/properties.ui:10 src/ui/window.ui:110
 msgid "_Copy"
 msgstr "Kopírovat"
 
@@ -142,40 +142,40 @@ msgstr "Funkce pro vytváření otisku"
 msgid "Digest"
 msgstr "Digest"
 
-#: src/extensions/common/ui/properties.ui:120 src/ui/window.ui:367
+#: src/extensions/common/ui/properties.ui:120 src/ui/window.ui:341
 msgid "Check:"
 msgstr "Kontrola:"
 
-#: src/extensions/common/ui/properties.ui:133 src/ui/window.ui:419
-#: src/ui/window.ui:438
+#: src/extensions/common/ui/properties.ui:133 src/ui/window.ui:389
+#: src/ui/window.ui:407
 msgid "Paste checksum"
 msgstr "Vložit kontrolní součet"
 
-#: src/extensions/common/ui/properties.ui:158 src/ui/window.ui:455
-#: src/ui/window.ui:480
+#: src/extensions/common/ui/properties.ui:158 src/ui/window.ui:423
+#: src/ui/window.ui:446
 msgid "HMAC Key:"
 msgstr "HMAC klíč:"
 
 #: src/extensions/common/ui/properties.ui:227 src/ui/gtk/help-overlay.ui:44
-#: src/ui/window.ui:879
+#: src/ui/window.ui:824
 msgid "Stop"
 msgstr ""
 
 #. Alternatively: 'Compute', 'Calculate', 'Start'
 #: src/extensions/common/ui/properties.ui:260 src/ui/gtk/help-overlay.ui:37
-#: src/ui/window.ui:845
+#: src/ui/window.ui:791
 msgid "Hash"
 msgstr ""
 
-#: src/gui.c:342
+#: src/gui.c:352
 msgid "Discarding invalid characters from digest"
 msgstr "Zahazování neplatných znaků z výtahu (digest)"
 
-#: src/gui.c:989
+#: src/gui.c:1000
 msgid "Checksum Files (*.sha256, *.sfv, …)"
 msgstr "Soubory s kontrolními součty (*.sha256, *.sfv, ...)"
 
-#: src/gui.c:1001
+#: src/gui.c:1012
 msgid "All Files"
 msgstr "Všechny soubory"
 
@@ -264,11 +264,11 @@ msgctxt " --help"
 msgid "[FILE|URI...]"
 msgstr "[FILE|URI…]"
 
-#: src/ui/gtk/help-overlay.ui:12 src/ui/window.ui:277
+#: src/ui/gtk/help-overlay.ui:12 src/ui/window.ui:256
 msgid "File List"
 msgstr "Seznam souborů"
 
-#: src/ui/gtk/help-overlay.ui:17 src/ui/window.ui:762
+#: src/ui/gtk/help-overlay.ui:17 src/ui/window.ui:712
 msgid "Search"
 msgstr ""
 
@@ -300,7 +300,7 @@ msgstr ""
 msgid "Save checksum file"
 msgstr ""
 
-#: src/ui/gtk/help-overlay.ui:86 src/ui/window.ui:921
+#: src/ui/gtk/help-overlay.ui:86 src/ui/prefs.ui:26
 msgid "Preferences"
 msgstr "Předvolby"
 
@@ -316,73 +316,73 @@ msgstr ""
 msgid "Quit application"
 msgstr ""
 
-#: src/ui/window.ui:14
+#: src/ui/prefs.ui:14
 msgid "Lowercase Hexadecimal"
 msgstr "Šestnáctkové (hexadecimální) malými písmeny"
 
-#: src/ui/window.ui:17
+#: src/ui/prefs.ui:17
 msgid "Uppercase Hexadecimal"
 msgstr "Šestnáctkové (hexadecimální) velkými písmeny"
 
-#: src/ui/window.ui:44
-msgid "_Add"
-msgstr "Přid_at"
-
-#: src/ui/window.ui:71
-msgid "_Remove"
-msgstr "Odeb_rat"
-
-#: src/ui/window.ui:98
-msgid "Clear"
-msgstr "Vymazat"
-
-#: src/ui/window.ui:148
-msgid "_Open Checksum File…"
-msgstr "Otevřít soubor s kontrolními součty …"
-
-#: src/ui/window.ui:153
-msgid "_Save Checksum File…"
-msgstr "Uložit soubor s kontrolními součty …"
-
-#: src/ui/window.ui:160
-msgid "_Preferences"
-msgstr "_Předvolby"
-
-#: src/ui/window.ui:165
-msgid "_Keyboard Shortcuts"
-msgstr ""
-
-#: src/ui/window.ui:170
-msgid "_About"
-msgstr "O _aplikaci"
-
-#: src/ui/window.ui:264 src/ui/window.ui:648
-msgid "File"
-msgstr "Soubor"
-
-#: src/ui/window.ui:290
-msgid "Text"
-msgstr "Text"
-
-#: src/ui/window.ui:343
-msgid "File:"
-msgstr "Soubor:"
-
-#: src/ui/window.ui:355
-msgid "Text:"
-msgstr "Text:"
-
-#: src/ui/window.ui:942
+#: src/ui/prefs.ui:46
 msgid "Hash Functions"
 msgstr "Funkce pro vytváření otisku"
 
-#: src/ui/window.ui:970
+#: src/ui/prefs.ui:73
 msgid "MAC Functions"
 msgstr "MAC funkce"
 
-#: src/ui/window.ui:990
+#: src/ui/prefs.ui:92
 msgid "Output Format:"
 msgstr "Výstupní formát:"
+
+#: src/ui/window.ui:27
+msgid "_Add"
+msgstr "Přid_at"
+
+#: src/ui/window.ui:54
+msgid "_Remove"
+msgstr "Odeb_rat"
+
+#: src/ui/window.ui:81
+msgid "Clear"
+msgstr "Vymazat"
+
+#: src/ui/window.ui:131
+msgid "_Open Checksum File…"
+msgstr "Otevřít soubor s kontrolními součty …"
+
+#: src/ui/window.ui:136
+msgid "_Save Checksum File…"
+msgstr "Uložit soubor s kontrolními součty …"
+
+#: src/ui/window.ui:143
+msgid "_Preferences"
+msgstr "_Předvolby"
+
+#: src/ui/window.ui:148
+msgid "_Keyboard Shortcuts"
+msgstr ""
+
+#: src/ui/window.ui:153
+msgid "_About"
+msgstr "O _aplikaci"
+
+#: src/ui/window.ui:244 src/ui/window.ui:604
+msgid "File"
+msgstr "Soubor"
+
+#: src/ui/window.ui:268
+msgid "Text"
+msgstr "Text"
+
+#: src/ui/window.ui:319
+msgid "File:"
+msgstr "Soubor:"
+
+#: src/ui/window.ui:330
+msgid "Text:"
+msgstr "Text:"
 
 #: src/util/util.c:38
 #, c-format

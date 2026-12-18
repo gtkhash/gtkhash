@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gtkhash\n"
 "Report-Msgid-Bugs-To: https://hosted.weblate.org/projects/gtkhash/translations/\n"
-"POT-Creation-Date: 2026-12-15 11:18+0100\n"
+"POT-Creation-Date: 2026-12-18 23:25+0000\n"
 "PO-Revision-Date: 2026-12-07 07:51+0000\n"
 "Last-Translator: Matthaiks <kityn@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Polish <https://hosted.weblate.org/projects/gtkhash/translations/pl/>\n"
@@ -75,37 +75,37 @@ msgstr "GtkHash dla Nemo"
 msgid "GtkHash for Thunar"
 msgstr "GtkHash dla Thunara"
 
-#: src/callbacks.c:72
+#: src/callbacks.c:73
 msgid "Open Checksum File"
 msgstr "Otwórz plik sumy kontrolnej"
 
-#: src/callbacks.c:73 src/callbacks.c:118 src/callbacks.c:245
+#: src/callbacks.c:74 src/callbacks.c:119 src/callbacks.c:246
 msgid "_Cancel"
 msgstr "_Anuluj"
 
-#: src/callbacks.c:74 src/callbacks.c:246
+#: src/callbacks.c:75 src/callbacks.c:247
 msgid "_Open"
 msgstr "_Otwórz"
 
-#: src/callbacks.c:117
+#: src/callbacks.c:118
 msgid "Save Checksum File"
 msgstr "Zapisz plik sumy kontrolnej"
 
-#: src/callbacks.c:118
+#: src/callbacks.c:119
 msgid "_Save"
 msgstr "_Zapisz"
 
-#: src/callbacks.c:217
+#: src/callbacks.c:218
 msgid "translator-credits"
 msgstr ""
 "Łukasz Szeremeta <https://launchpad.net/~l-szeremeta>, 2011\n"
 "Piotr Drąg <piotrdrag@gmail.com>, 2017-2019"
 
-#: src/callbacks.c:244
+#: src/callbacks.c:245
 msgid "Select Files"
 msgstr "Wybór plików"
 
-#: src/callbacks.c:562 src/extensions/common/properties.c:239
+#: src/callbacks.c:563 src/extensions/common/properties.c:239
 msgid "_Show HMAC Key"
 msgstr "_Klucz HMAC"
 
@@ -122,7 +122,7 @@ msgstr[0] "%s: zignorowano %lu niepoprawny wiersz"
 msgstr[1] "%s: zignorowano %lu niepoprawne wiersze"
 msgstr[2] "%s: zignorowano %lu niepoprawnych wierszy"
 
-#: src/extensions/common/ui/properties.ui:10 src/ui/window.ui:127
+#: src/extensions/common/ui/properties.ui:10 src/ui/window.ui:110
 msgid "_Copy"
 msgstr "_Skopiuj"
 
@@ -138,40 +138,40 @@ msgstr "Funkcja sum kontrolnych"
 msgid "Digest"
 msgstr "Skrót"
 
-#: src/extensions/common/ui/properties.ui:120 src/ui/window.ui:367
+#: src/extensions/common/ui/properties.ui:120 src/ui/window.ui:341
 msgid "Check:"
 msgstr "Sprawdzanie:"
 
-#: src/extensions/common/ui/properties.ui:133 src/ui/window.ui:419
-#: src/ui/window.ui:438
+#: src/extensions/common/ui/properties.ui:133 src/ui/window.ui:389
+#: src/ui/window.ui:407
 msgid "Paste checksum"
 msgstr "Wklej sumę kontrolną"
 
-#: src/extensions/common/ui/properties.ui:158 src/ui/window.ui:455
-#: src/ui/window.ui:480
+#: src/extensions/common/ui/properties.ui:158 src/ui/window.ui:423
+#: src/ui/window.ui:446
 msgid "HMAC Key:"
 msgstr "Klucz HMAC:"
 
 #: src/extensions/common/ui/properties.ui:227 src/ui/gtk/help-overlay.ui:44
-#: src/ui/window.ui:879
+#: src/ui/window.ui:824
 msgid "Stop"
 msgstr "Zatrzymaj"
 
 #. Alternatively: 'Compute', 'Calculate', 'Start'
 #: src/extensions/common/ui/properties.ui:260 src/ui/gtk/help-overlay.ui:37
-#: src/ui/window.ui:845
+#: src/ui/window.ui:791
 msgid "Hash"
 msgstr "Oblicz"
 
-#: src/gui.c:342
+#: src/gui.c:352
 msgid "Discarding invalid characters from digest"
 msgstr "Usuwanie nieprawidłowych znaków ze skrótów"
 
-#: src/gui.c:989
+#: src/gui.c:1000
 msgid "Checksum Files (*.sha256, *.sfv, …)"
 msgstr "Pliki sum kontrolnych (*.sha256, *.sfv, …)"
 
-#: src/gui.c:1001
+#: src/gui.c:1012
 msgid "All Files"
 msgstr "Wszystkie pliki"
 
@@ -260,11 +260,11 @@ msgctxt " --help"
 msgid "[FILE|URI...]"
 msgstr "[PLIK|URI…]"
 
-#: src/ui/gtk/help-overlay.ui:12 src/ui/window.ui:277
+#: src/ui/gtk/help-overlay.ui:12 src/ui/window.ui:256
 msgid "File List"
 msgstr "Lista plików"
 
-#: src/ui/gtk/help-overlay.ui:17 src/ui/window.ui:762
+#: src/ui/gtk/help-overlay.ui:17 src/ui/window.ui:712
 msgid "Search"
 msgstr "Szukaj"
 
@@ -296,7 +296,7 @@ msgstr "Otwórz plik sumy kontrolnej"
 msgid "Save checksum file"
 msgstr "Zapisz plik sumy kontrolnej"
 
-#: src/ui/gtk/help-overlay.ui:86 src/ui/window.ui:921
+#: src/ui/gtk/help-overlay.ui:86 src/ui/prefs.ui:26
 msgid "Preferences"
 msgstr "Preferencje"
 
@@ -312,73 +312,73 @@ msgstr "Zamknij okno"
 msgid "Quit application"
 msgstr "Zamknij program"
 
-#: src/ui/window.ui:14
+#: src/ui/prefs.ui:14
 msgid "Lowercase Hexadecimal"
 msgstr "Szesnastkowy małymi znakami"
 
-#: src/ui/window.ui:17
+#: src/ui/prefs.ui:17
 msgid "Uppercase Hexadecimal"
 msgstr "Szesnastkowy wielkimi znakami"
 
-#: src/ui/window.ui:44
-msgid "_Add"
-msgstr "_Dodaj"
-
-#: src/ui/window.ui:71
-msgid "_Remove"
-msgstr "_Usuń"
-
-#: src/ui/window.ui:98
-msgid "Clear"
-msgstr "Wyczyść"
-
-#: src/ui/window.ui:148
-msgid "_Open Checksum File…"
-msgstr "_Otwórz plik sumy kontrolnej…"
-
-#: src/ui/window.ui:153
-msgid "_Save Checksum File…"
-msgstr "_Zapisz plik sumy kontrolnej…"
-
-#: src/ui/window.ui:160
-msgid "_Preferences"
-msgstr "_Preferencje"
-
-#: src/ui/window.ui:165
-msgid "_Keyboard Shortcuts"
-msgstr "Skróty _klawiszowe"
-
-#: src/ui/window.ui:170
-msgid "_About"
-msgstr "_Informacje"
-
-#: src/ui/window.ui:264 src/ui/window.ui:648
-msgid "File"
-msgstr "Plik"
-
-#: src/ui/window.ui:290
-msgid "Text"
-msgstr "Tekst"
-
-#: src/ui/window.ui:343
-msgid "File:"
-msgstr "Plik:"
-
-#: src/ui/window.ui:355
-msgid "Text:"
-msgstr "Tekst:"
-
-#: src/ui/window.ui:942
+#: src/ui/prefs.ui:46
 msgid "Hash Functions"
 msgstr "Funkcje sum kontrolnych"
 
-#: src/ui/window.ui:970
+#: src/ui/prefs.ui:73
 msgid "MAC Functions"
 msgstr "Funkcje MAC"
 
-#: src/ui/window.ui:990
+#: src/ui/prefs.ui:92
 msgid "Output Format:"
 msgstr "Format wyjściowy:"
+
+#: src/ui/window.ui:27
+msgid "_Add"
+msgstr "_Dodaj"
+
+#: src/ui/window.ui:54
+msgid "_Remove"
+msgstr "_Usuń"
+
+#: src/ui/window.ui:81
+msgid "Clear"
+msgstr "Wyczyść"
+
+#: src/ui/window.ui:131
+msgid "_Open Checksum File…"
+msgstr "_Otwórz plik sumy kontrolnej…"
+
+#: src/ui/window.ui:136
+msgid "_Save Checksum File…"
+msgstr "_Zapisz plik sumy kontrolnej…"
+
+#: src/ui/window.ui:143
+msgid "_Preferences"
+msgstr "_Preferencje"
+
+#: src/ui/window.ui:148
+msgid "_Keyboard Shortcuts"
+msgstr "Skróty _klawiszowe"
+
+#: src/ui/window.ui:153
+msgid "_About"
+msgstr "_Informacje"
+
+#: src/ui/window.ui:244 src/ui/window.ui:604
+msgid "File"
+msgstr "Plik"
+
+#: src/ui/window.ui:268
+msgid "Text"
+msgstr "Tekst"
+
+#: src/ui/window.ui:319
+msgid "File:"
+msgstr "Plik:"
+
+#: src/ui/window.ui:330
+msgid "Text:"
+msgstr "Tekst:"
 
 #: src/util/util.c:38
 #, c-format
