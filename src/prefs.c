@@ -62,8 +62,7 @@ static void default_hash_funcs(void)
 
 static void default_show_widgets(void)
 {
-	gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(
-		gui.dialog_togglebutton_show_hmac), false);
+	gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(gui.prefs.togglebutton_show_hmac), false);
 }
 
 static void prefs_default(void)
@@ -120,7 +119,7 @@ static void load_view(void)
 static void load_show_widgets(void)
 {
 	g_settings_bind(prefs_priv.settings, PREFS_KEY_SHOW_HMAC,
-		gui.dialog_togglebutton_show_hmac, "active", PREFS_BIND_FLAGS);
+		gui.prefs.togglebutton_show_hmac, "active", PREFS_BIND_FLAGS);
 }
 
 static void load_window_size(void)

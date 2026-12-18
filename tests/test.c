@@ -85,11 +85,11 @@ static void check_hash_func_digest(const enum hash_func_e id, const char *text,
 	gtk_entry_set_text(gui.entry_text, text);
 
 	if (hmac) {
-		gtk_toggle_button_set_active(gui.dialog_togglebutton_show_hmac, true);
+		gtk_toggle_button_set_active(gui.prefs.togglebutton_show_hmac, true);
 		gtk_toggle_button_set_active(gui.togglebutton_hmac_text, true);
 		gtk_entry_set_text(gui.entry_hmac_text, hmac);
 	} else {
-		gtk_toggle_button_set_active(gui.dialog_togglebutton_show_hmac, false);
+		gtk_toggle_button_set_active(gui.prefs.togglebutton_show_hmac, false);
 		gtk_toggle_button_set_active(gui.togglebutton_hmac_text, false);
 		gtk_entry_set_text(gui.entry_hmac_text, "");
 	}
@@ -712,7 +712,7 @@ static void check_hash_file_md5(const char *uri, const char *hmac, const char *d
 
 		if (hmac) {
 			select_gui_view(GUI_VIEW_FILE);
-			gtk_toggle_button_set_active(gui.dialog_togglebutton_show_hmac, true);
+			gtk_toggle_button_set_active(gui.prefs.togglebutton_show_hmac, true);
 			gtk_toggle_button_set_active(gui.togglebutton_hmac_file, true);
 			gtk_entry_set_text(gui.entry_hmac_file, hmac);
 			delay();
@@ -969,10 +969,10 @@ int main(int argc, char **argv)
 
 	// Ignore user input during testing
 	gtk_widget_set_sensitive(GTK_WIDGET(gui.window), false);
-	gtk_widget_set_sensitive(GTK_WIDGET(gui.dialog), false);
+	gtk_widget_set_sensitive(GTK_WIDGET(gui.prefs.window), false);
 
 	gtk_window_present(GTK_WINDOW(gui.window));
-	gtk_window_present(GTK_WINDOW(gui.dialog));
+	gtk_window_present(gui.prefs.window);
 
 	callbacks_init();
 	add_tests();

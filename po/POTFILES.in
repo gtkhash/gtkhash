@@ -28,6 +28,7 @@ src/opts.c
 src/prefs.c
 src/ui/gtk/help-overlay.ui
 src/ui/infobar.ui
+src/ui/prefs.ui
 src/ui/window.ui
 src/uri-digest.c
 src/util/util.c

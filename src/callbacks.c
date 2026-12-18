@@ -51,9 +51,10 @@ static void on_action_app_quit(G_GNUC_UNUSED GSimpleAction *action, G_GNUC_UNUSE
 	g_application_quit(G_APPLICATION(gui.application));
 }
 
-static gboolean on_window_delete_event(void)
+static gboolean on_window_delete_event(GtkWidget *widget, G_GNUC_UNUSED GdkEvent *event,
+	G_GNUC_UNUSED void *data)
 {
-	gtk_widget_set_visible(GTK_WIDGET(gui.window), false);
+	gtk_widget_set_visible(widget, false);
 	g_application_quit(G_APPLICATION(gui.application));
 
 	return GDK_EVENT_STOP;
@@ -152,7 +153,7 @@ static void on_action_win_stop(G_GNUC_UNUSED GSimpleAction *action, G_GNUC_UNUSE
 static void on_action_app_prefs(G_GNUC_UNUSED GSimpleAction *action, G_GNUC_UNUSED GVariant *param,
 	G_GNUC_UNUSED void *data)
 {
-	gtk_window_present(GTK_WINDOW(gui.dialog));
+	gtk_window_present(gui.prefs.window);
 }
 
 static void on_action_win_view_next(G_GNUC_UNUSED GSimpleAction *action, G_GNUC_UNUSED GVariant *param,
@@ -569,14 +570,20 @@ static void on_entry_hmac_populate_popup(GtkEntry *entry, GtkMenu *menu)
 		G_CALLBACK(on_menuitem_show_hmac_key_toggled), entry);
 }
 
-static gboolean on_dialog_delete_event(void)
+static gboolean on_prefs_window_key_pressed(G_GNUC_UNUSED GtkEventControllerKey *controller,
+	unsigned int keyval, G_GNUC_UNUSED unsigned int keycode, GdkModifierType state,
+	G_GNUC_UNUSED void *data)
 {
-	gtk_widget_set_visible(GTK_WIDGET(gui.dialog), false);
+	if ((keyval == GDK_KEY_Escape) && ((state & gtk_accelerator_get_default_mod_mask()) == 0)) {
+		gtk_window_close(gui.prefs.window);
+		return GDK_EVENT_STOP;
+	}
 
-	return GDK_EVENT_STOP;
+	return GDK_EVENT_PROPAGATE;
 }
 
-static void on_dialog_combobox_changed(void)
+static void on_prefs_combobox_format_changed(G_GNUC_UNUSED GtkComboBox *widget,
+	G_GNUC_UNUSED void *data)
 {
 	gui_clear_all_digests();
 
@@ -689,9 +696,10 @@ void callbacks_init(void)
 	CON(gui.togglebutton_filter_mismatch,  "toggled",                  on_togglebutton_filter_toggled);
 	CON(gui.togglebutton_filter_error,     "toggled",                  on_togglebutton_filter_toggled);
 	CON(gui.togglebutton_search,           "toggled",                  on_togglebutton_search_toggled);
-	CON(gui.dialog,                        "delete-event",             on_dialog_delete_event);
-	CON(gui.dialog_togglebutton_show_hmac, "toggled",                  gui_update);
-	CON(gui.dialog_combobox,               "changed",                  on_dialog_combobox_changed);
+	CON(gui.prefs.window,                  "delete-event",             gtk_widget_hide_on_delete);
+	CON(gui.prefs.eventcontrollerkey,      "key-pressed",              on_prefs_window_key_pressed);
+	CON(gui.prefs.togglebutton_show_hmac,  "toggled",                  gui_update);
+	CON(gui.prefs.combobox_format,         "changed",                  on_prefs_combobox_format_changed);
 
 	for (int i = 0; i < HASH_FUNCS_N; i++) {
 		if (!hash.funcs[i].supported)

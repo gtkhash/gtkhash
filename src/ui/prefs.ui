@@ -1,0 +1,133 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- Created with Cambalache 1.2.0 -->
+<interface domain="gtkhash">
+  <!-- interface-name prefs.ui -->
+  <requires lib="gio" version="2.0"/>
+  <requires lib="gtk+" version="3.24"/>
+  <object class="GtkListStore" id="prefs_liststore">
+    <columns>
+      <!-- column-name name -->
+      <column type="gchararray"/>
+    </columns>
+    <data>
+      <row>
+        <col id="0" translatable="yes">Lowercase Hexadecimal</col>
+      </row>
+      <row>
+        <col id="0" translatable="yes">Uppercase Hexadecimal</col>
+      </row>
+      <row>
+        <col id="0">Base64</col>
+      </row>
+    </data>
+  </object>
+  <object class="GtkWindow" id="prefs_window">
+    <property name="destroy-with-parent">True</property>
+    <property name="title" translatable="yes">Preferences</property>
+    <child>
+      <object class="GtkBox">
+        <property name="margin">6</property>
+        <property name="orientation">vertical</property>
+        <property name="spacing">6</property>
+        <property name="visible">True</property>
+        <child>
+          <object class="GtkFrame">
+            <property name="label-xalign">0</property>
+            <property name="visible">True</property>
+            <child>
+              <object class="GtkGrid" id="prefs_grid">
+                <property name="column-homogeneous">True</property>
+                <property name="row-homogeneous">True</property>
+                <property name="visible">True</property>
+              </object>
+            </child>
+            <child type="label">
+              <object class="GtkLabel">
+                <property name="label" translatable="yes">Hash Functions</property>
+                <property name="visible">True</property>
+                <attributes>
+                  <attribute name="weight" value="bold"/>
+                </attributes>
+              </object>
+            </child>
+          </object>
+          <packing>
+            <property name="expand">False</property>
+            <property name="fill">True</property>
+          </packing>
+        </child>
+        <child>
+          <object class="GtkFrame">
+            <property name="label-xalign">0</property>
+            <property name="visible">True</property>
+            <child>
+              <object class="GtkCheckButton" id="prefs_togglebutton_show_hmac">
+                <property name="draw-indicator">True</property>
+                <property name="label">HMAC</property>
+                <property name="receives-default">False</property>
+                <property name="visible">True</property>
+              </object>
+            </child>
+            <child type="label">
+              <object class="GtkLabel">
+                <property name="label" translatable="yes">MAC Functions</property>
+                <property name="visible">True</property>
+                <attributes>
+                  <attribute name="weight" value="bold"/>
+                </attributes>
+              </object>
+            </child>
+          </object>
+          <packing>
+            <property name="expand">False</property>
+            <property name="fill">True</property>
+          </packing>
+        </child>
+        <child>
+          <object class="GtkBox">
+            <property name="spacing">6</property>
+            <property name="visible">True</property>
+            <child>
+              <object class="GtkLabel">
+                <property name="label" translatable="yes">Output Format:</property>
+                <property name="visible">True</property>
+                <attributes>
+                  <attribute name="weight" value="bold"/>
+                </attributes>
+              </object>
+              <packing>
+                <property name="expand">False</property>
+                <property name="fill">True</property>
+              </packing>
+            </child>
+            <child>
+              <object class="GtkComboBox" id="prefs_combobox_format">
+                <property name="active">0</property>
+                <property name="model">prefs_liststore</property>
+                <property name="visible">True</property>
+                <child>
+                  <object class="GtkCellRendererText"/>
+                  <!-- Custom child fragments -->
+                  <attributes>
+                    <attribute name="text">0</attribute>
+                  </attributes>
+                </child>
+              </object>
+              <packing>
+                <property name="expand">True</property>
+                <property name="fill">True</property>
+              </packing>
+            </child>
+          </object>
+          <packing>
+            <property name="expand">False</property>
+            <property name="fill">True</property>
+          </packing>
+        </child>
+      </object>
+    </child>
+  </object>
+  <object class="GtkEventControllerKey" id="prefs_eventcontrollerkey">
+    <property name="widget">prefs_window</property>
+  </object>
+</interface>

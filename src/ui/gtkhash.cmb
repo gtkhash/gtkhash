@@ -4,5 +4,6 @@
 <cambalache-project version="1.0.0" target_tk="gtk+-3.0">
   <ui filename="gtk/help-overlay.ui"/>
   <ui filename="infobar.ui"/>
+  <ui filename="prefs.ui"/>
   <ui filename="window.ui"/>
 </cambalache-project>

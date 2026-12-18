@@ -82,12 +82,13 @@ extern struct gui_s {
 	GtkProgressBar *progressbar, *progressbar_list;
 	GtkBox *box_messages;
 	GtkButton *button_hash, *button_stop;
-	GtkDialog *dialog;
-	GtkGrid *dialog_grid;
-	GtkToggleButton *dialog_togglebutton_show_hmac;
-	GtkComboBox *dialog_combobox;
-	enum gui_view_e view;
-	enum gui_state_e state;
+	struct {
+		GtkWindow *window;
+		GtkEventControllerKey *eventcontrollerkey;
+		GtkGrid *grid;
+		GtkToggleButton *togglebutton_show_hmac;
+		GtkComboBox *combobox_format;
+	} prefs;
 	struct {
 		GtkToggleButton *button;
 		GtkModelButton *label_file;
@@ -95,6 +96,8 @@ extern struct gui_s {
 		GtkEntry *entry_file, *entry_text;
 		GtkMenuItem *menuitem_treeview_copy;
 	} hash_widgets[HASH_FUNCS_N];
+	enum gui_view_e view;
+	enum gui_state_e state;
 } gui;
 
 void gui_init(void);

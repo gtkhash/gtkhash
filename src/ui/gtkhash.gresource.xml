@@ -3,6 +3,7 @@
   <gresource prefix="/org/gtkhash/gtkhash">
     <file compressed="true" preprocess="xml-stripblanks">gtk/help-overlay.ui</file>
     <file compressed="true" preprocess="xml-stripblanks">infobar.ui</file>
+    <file compressed="true" preprocess="xml-stripblanks">prefs.ui</file>
     <file compressed="true" preprocess="xml-stripblanks">window.ui</file>
   </gresource>
 </gresources>
