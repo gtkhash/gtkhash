@@ -470,14 +470,14 @@ void check_file_save(GFile *file, GPtrArray *errors)
 
 		switch (gui.view) {
 			case GUI_VIEW_FILE: {
+				if (!gui.chooser.uri)
+					continue;
+
 				const char *digest = gtk_entry_get_text(gui.hash_widgets[i].entry_file);
 				if (!*digest)
 					continue;
 
-				GFile *f = gtk_file_chooser_get_file(GTK_FILE_CHOOSER(gui.filechooserbutton));
-				if (!f)
-					continue;
-
+				GFile *f = g_file_new_for_uri(gui.chooser.uri);
 				char *basename = g_file_get_basename(f);
 				g_object_unref(f);
 				if (!basename)

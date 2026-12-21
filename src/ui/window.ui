@@ -359,9 +359,27 @@
                         <property name="spacing">3</property>
                         <property name="visible">True</property>
                         <child>
-                          <object class="GtkFileChooserButton" id="filechooserbutton">
-                            <property name="local-only">False</property>
+                          <object class="GtkButton" id="button_chooser">
+                            <property name="action-name">win.select-file</property>
                             <property name="visible">True</property>
+                            <child>
+                              <object class="GtkBox">
+                                <property name="spacing">6</property>
+                                <property name="visible">True</property>
+                                <child>
+                                  <object class="GtkImage" id="image_chooser">
+                                    <property name="icon-name">folder-open-symbolic</property>
+                                    <property name="visible">True</property>
+                                  </object>
+                                </child>
+                                <child>
+                                  <object class="GtkLabel" id="label_chooser">
+                                    <property name="ellipsize">middle</property>
+                                    <property name="visible">True</property>
+                                  </object>
+                                </child>
+                              </object>
+                            </child>
                           </object>
                           <packing>
                             <property name="expand">True</property>
