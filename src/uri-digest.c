@@ -45,16 +45,6 @@ static void uri_digest_free_full(struct uri_digest_s *ud)
 	g_free(ud);
 }
 
-GSList *uri_digest_list_from_uri_list(GSList *uris)
-{
-	GSList *ud_list = NULL;
-
-	for (; uris; uris = uris->next)
-		ud_list = g_slist_prepend(ud_list, uri_digest_new(g_strdup(uris->data), NULL));
-
-	return g_slist_reverse(ud_list);
-}
-
 void uri_digest_list_free_full(GSList *ud_list)
 {
 	g_slist_free_full(ud_list, (GDestroyNotify)uri_digest_free_full);
