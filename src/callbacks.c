@@ -223,17 +223,43 @@ static void on_action_app_about(G_GNUC_UNUSED GSimpleAction *action, G_GNUC_UNUS
 	g_free(version);
 }
 
-static void on_filechooserbutton_selection_changed(GtkFileChooser *chooser, G_GNUC_UNUSED void *data)
+static void on_action_win_select_file_response(GtkFileChooser *chooser, const int response_id,
+	G_GNUC_UNUSED void *data)
 {
-	const bool enabled = gtkhash_hash_func_count_enabled(hash.funcs);
-	char *uri = gtk_file_chooser_get_uri(chooser);
+	if (response_id == GTK_RESPONSE_ACCEPT) {
+		GFile *file = gtk_file_chooser_get_file(chooser);
+		if (file) {
+			gui_chooser_set_file(file);
+			g_object_unref(file);
+		}
+	}
 
-	gui_action_win_hash_set_enabled(enabled && uri);
+	gtk_widget_destroy(GTK_WIDGET(chooser));
+}
 
-	g_free(uri);
+static void on_action_win_select_file(G_GNUC_UNUSED GSimpleAction *action, G_GNUC_UNUSED GVariant *param,
+	G_GNUC_UNUSED void *data)
+{
+	g_assert(gui.view == GUI_VIEW_FILE);
 
-	gui_clear_messages(GTK_MESSAGE_ERROR);
-	gui_clear_digests();
+	GtkFileChooser *chooser = GTK_FILE_CHOOSER(gtk_file_chooser_dialog_new(
+		_("Select a File"), GTK_WINDOW(gui.window), GTK_FILE_CHOOSER_ACTION_OPEN,
+		_("_Cancel"), GTK_RESPONSE_CANCEL,
+		_("_Open"), GTK_RESPONSE_ACCEPT,
+		NULL));
+
+	gtk_file_chooser_set_select_multiple(chooser, false);
+	gtk_file_chooser_set_local_only(chooser, false);
+
+	if (gui.chooser.uri) {
+		GFile *file = g_file_new_for_uri(gui.chooser.uri);
+		gtk_file_chooser_set_file(chooser, file, NULL);
+		g_object_unref(file);
+	}
+
+	g_signal_connect(chooser, "response", G_CALLBACK(on_action_win_select_file_response), NULL);
+	gtk_window_set_modal(GTK_WINDOW(chooser), true);
+	gtk_window_present(GTK_WINDOW(chooser));
 }
 
 static void on_action_win_add(G_GNUC_UNUSED GSimpleAction *action, G_GNUC_UNUSED GVariant *param,
@@ -609,18 +635,19 @@ static void callbacks_init_app_actions(GtkApplication *app)
 static void callbacks_init_win_actions(GtkApplication *app, GtkApplicationWindow *win)
 {
 	static const GActionEntry entries[] = {
-		{ .name = "close",     .activate = on_action_win_close },
-		{ .name = "view-next", .activate = on_action_win_view_next },
-		{ .name = "view-prev", .activate = on_action_win_view_prev },
-		{ .name = "menu",      .activate = on_action_win_menu },
-		{ .name = "open",      .activate = on_action_win_open },
-		{ .name = "save-as",   .activate = on_action_win_save_as },
-		{ .name = "add",       .activate = on_action_win_add },
-		{ .name = "remove",    .activate = on_action_win_remove },
-		{ .name = "clear",     .activate = on_action_win_clear },
-		{ .name = "search",    .activate = on_action_win_search },
-		{ .name = "hash",      .activate = on_action_win_hash },
-		{ .name = "stop",      .activate = on_action_win_stop },
+		{ .name = "close",       .activate = on_action_win_close },
+		{ .name = "view-next",   .activate = on_action_win_view_next },
+		{ .name = "view-prev",   .activate = on_action_win_view_prev },
+		{ .name = "menu",        .activate = on_action_win_menu },
+		{ .name = "open",        .activate = on_action_win_open },
+		{ .name = "save-as",     .activate = on_action_win_save_as },
+		{ .name = "select-file", .activate = on_action_win_select_file },
+		{ .name = "add",         .activate = on_action_win_add },
+		{ .name = "remove",      .activate = on_action_win_remove },
+		{ .name = "clear",       .activate = on_action_win_clear },
+		{ .name = "search",      .activate = on_action_win_search },
+		{ .name = "hash",        .activate = on_action_win_hash },
+		{ .name = "stop",        .activate = on_action_win_stop },
 	};
 	g_action_map_add_action_entries(G_ACTION_MAP(win), entries, G_N_ELEMENTS(entries), NULL);
 
@@ -639,6 +666,7 @@ static void callbacks_init_win_actions(GtkApplication *app, GtkApplicationWindow
 	gui.action_win_view_prev = G_SIMPLE_ACTION(g_action_map_lookup_action(G_ACTION_MAP(win), "view-prev"));
 	gui.action_win_open = G_SIMPLE_ACTION(g_action_map_lookup_action(G_ACTION_MAP(win), "open"));
 	gui.action_win_save_as = G_SIMPLE_ACTION(g_action_map_lookup_action(G_ACTION_MAP(win), "save-as"));
+	gui.action_win_select_file = G_SIMPLE_ACTION(g_action_map_lookup_action(G_ACTION_MAP(win), "select-file"));
 	gui.action_win_add = G_SIMPLE_ACTION(g_action_map_lookup_action(G_ACTION_MAP(win), "add"));
 	gui.action_win_remove = G_SIMPLE_ACTION(g_action_map_lookup_action(G_ACTION_MAP(win), "remove"));
 	gui.action_win_clear = G_SIMPLE_ACTION(g_action_map_lookup_action(G_ACTION_MAP(win), "clear"));
@@ -665,7 +693,6 @@ void callbacks_init(void)
 	CON(gui.togglebutton_view_file,        "toggled",                  on_togglebutton_view_toggled);
 	CON(gui.togglebutton_view_file_list,   "toggled",                  on_togglebutton_view_toggled);
 	CON(gui.togglebutton_view_text,        "toggled",                  on_togglebutton_view_toggled);
-	CON(gui.filechooserbutton,             "selection-changed",        on_filechooserbutton_selection_changed);
 	CON(gui.entry_text,                    "changed",                  hash_string);
 	CON(gui.togglebutton_hmac_file,        "toggled",                  on_togglebutton_hmac_file_toggled);
 	CON(gui.togglebutton_hmac_text,        "toggled",                  on_togglebutton_hmac_text_toggled);

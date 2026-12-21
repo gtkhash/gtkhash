@@ -54,6 +54,7 @@ extern struct gui_s {
 	GtkApplicationWindow *window;
 	GSimpleAction *action_win_view_next, *action_win_view_prev;
 	GSimpleAction *action_win_open, *action_win_save_as;
+	GSimpleAction *action_win_select_file;
 	GSimpleAction *action_win_add, *action_win_remove, *action_win_clear;
 	GSimpleAction *action_win_hash, *action_win_stop;
 	GtkBox *box_buttons;
@@ -63,7 +64,6 @@ extern struct gui_s {
 	GtkBox *hbox_output, *vbox_outputlabels, *vbox_digests_file, *vbox_digests_text;
 	GtkEntry *entry_text, *entry_check_file, *entry_check_text;
 	GtkEntry *entry_hmac_file, *entry_hmac_text;
-	GtkFileChooserButton *filechooserbutton;
 	GtkToggleButton *togglebutton_hmac_file, *togglebutton_hmac_text;
 	GtkLabel *label_file, *label_text;
 	GtkTreeView *treeview;
@@ -83,6 +83,12 @@ extern struct gui_s {
 	GtkBox *box_messages;
 	GtkButton *button_hash, *button_stop;
 	struct {
+		char *uri;
+		GtkButton *button;
+		GtkImage *image;
+		GtkLabel *label;
+	} chooser;
+	struct {
 		GtkWindow *window;
 		GtkEventControllerKey *eventcontrollerkey;
 		GtkGrid *grid;
@@ -101,6 +107,7 @@ extern struct gui_s {
 } gui;
 
 void gui_init(void);
+void gui_chooser_set_file(GFile *file);
 unsigned int gui_add_ud_list(GSList *ud_list, enum gui_view_e view, GPtrArray *warnings);
 void gui_add_check(const char *check);
 void gui_add_text(const char *text);

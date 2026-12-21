@@ -100,8 +100,12 @@ static void gui_init_objects(GtkBuilder *builder)
 		"vbox_digests_text"));
 
 	// Inputs
-	gui.filechooserbutton = GTK_FILE_CHOOSER_BUTTON(gui_get_object(builder,
-		"filechooserbutton"));
+	gui.chooser.button = GTK_BUTTON(gui_get_object(builder,
+		"button_chooser"));
+	gui.chooser.image = GTK_IMAGE(gui_get_object(builder,
+		"image_chooser"));
+	gui.chooser.label = GTK_LABEL(gui_get_object(builder,
+		"label_chooser"));
 	gui.entry_text = GTK_ENTRY(gui_get_object(builder,
 		"entry_text"));
 	gui.entry_check_file = GTK_ENTRY(gui_get_object(builder,
@@ -243,7 +247,7 @@ static void gui_init_bind_view_visible(void)
 		const bool invert;
 	} bindings[] = {
 		{ gui.togglebutton_view_file, GTK_WIDGET(gui.label_file), false },
-		{ gui.togglebutton_view_file, GTK_WIDGET(gui.filechooserbutton), false },
+		{ gui.togglebutton_view_file, GTK_WIDGET(gui.chooser.button), false },
 		{ gui.togglebutton_view_file, GTK_WIDGET(gui.entry_check_file), false },
 		{ gui.togglebutton_view_file, GTK_WIDGET(gui.vbox_digests_file), false },
 
@@ -299,6 +303,42 @@ void gui_init(void)
 	gui_set_state(GUI_STATE_IDLE);
 }
 
+void gui_chooser_set_file(GFile *file)
+{
+	g_free(gui.chooser.uri);
+	gui.chooser.uri = g_file_get_uri(file);
+
+	GError *error = NULL;
+	GFileInfo *info = g_file_query_info(file,
+		G_FILE_ATTRIBUTE_STANDARD_DISPLAY_NAME "," G_FILE_ATTRIBUTE_STANDARD_ICON,
+		G_FILE_QUERY_INFO_NONE, NULL, &error);
+	if (info) {
+		gtk_label_set_text(gui.chooser.label, g_file_info_get_display_name(info));
+		gtk_image_set_from_gicon(gui.chooser.image, g_file_info_get_icon(info), GTK_ICON_SIZE_BUTTON);
+		g_object_unref(info);
+	} else {
+		char *pname = g_file_get_parse_name(file);
+		const char *icon_name = g_error_matches(error, G_IO_ERROR, G_IO_ERROR_NOT_FOUND) ?
+			GUI_ICON_FILE_MISSING : GUI_ICON_FILE_ERROR;
+		gtk_label_set_text(gui.chooser.label, pname);
+		gtk_image_set_from_icon_name(gui.chooser.image, icon_name, GTK_ICON_SIZE_BUTTON);
+		g_free(pname);
+		g_clear_error(&error);
+	}
+
+	gui_clear_messages(GTK_MESSAGE_ERROR);
+	gui_clear_digests();
+
+	gui_action_win_hash_set_enabled(gtkhash_hash_func_count_enabled(hash.funcs));
+}
+
+static void gui_chooser_set_uri(const char *uri)
+{
+	GFile *file = g_file_new_for_uri(uri);
+	gui_chooser_set_file(file);
+	g_object_unref(file);
+}
+
 unsigned int gui_add_ud_list(GSList *ud_list, const enum gui_view_e view, GPtrArray *warnings)
 {
 	g_assert(ud_list || warnings);
@@ -320,11 +360,11 @@ unsigned int gui_add_ud_list(GSList *ud_list, const enum gui_view_e view, GPtrAr
 		if (!GUI_VIEW_IS_VALID(view))
 			gui_set_view(GUI_VIEW_FILE);
 
-		if (gtk_file_chooser_set_uri(GTK_FILE_CHOOSER(gui.filechooserbutton), ud->uri)) {
-			if (ud->digest)
-				gtk_entry_set_text(gui.entry_check_file, ud->digest);
-			added_n = 1;
-		}
+		gui_chooser_set_uri(ud->uri);
+		added_n = 1;
+
+		if (ud->digest)
+			gtk_entry_set_text(gui.entry_check_file, ud->digest);
 	} else {
 		if (!GUI_VIEW_IS_VALID(view))
 			gui_set_view(GUI_VIEW_FILE_LIST);
@@ -400,6 +440,7 @@ void gui_deinit(void)
 		g_main_context_iteration(NULL, false);
 
 	g_clear_object(&gui.application);
+	g_clear_pointer(&gui.chooser.uri, g_free);
 }
 
 void gui_set_view(const enum gui_view_e view)
@@ -653,13 +694,12 @@ void gui_update(void)
 		g_simple_action_set_enabled(gui.action_win_clear, false);
 	}
 
+	g_simple_action_set_enabled(gui.action_win_select_file, gui.view == GUI_VIEW_FILE);
+
 	switch (gui.view) {
-		case GUI_VIEW_FILE: {
-			char *uri = gtk_file_chooser_get_uri(GTK_FILE_CHOOSER(gui.filechooserbutton));
-			gui_action_win_hash_set_enabled(uri && funcs_enabled);
-			g_free(uri);
+		case GUI_VIEW_FILE:
+			gui_action_win_hash_set_enabled(gui.chooser.uri && funcs_enabled);
 			break;
-		}
 		case GUI_VIEW_TEXT:
 			gui_action_win_hash_set_enabled(false);
 			g_simple_action_set_enabled(gui.action_win_stop, false);
@@ -795,9 +835,8 @@ void gui_set_state(const enum gui_state_e state)
 
 	gtk_widget_set_visible(GTK_WIDGET(gui.button_hash), !busy);
 	if (gui.view == GUI_VIEW_FILE) {
-		char *uri = gtk_file_chooser_get_uri(GTK_FILE_CHOOSER(gui.filechooserbutton));
-		gui_action_win_hash_set_enabled(uri && gtkhash_hash_func_count_enabled(hash.funcs));
-		g_free(uri);
+		const bool funcs_enabled = gtkhash_hash_func_count_enabled(hash.funcs);
+		gui_action_win_hash_set_enabled(gui.chooser.uri && funcs_enabled);
 	} else if (gui.view == GUI_VIEW_TEXT)
 		gui_action_win_hash_set_enabled(false);
 
@@ -808,7 +847,7 @@ void gui_set_state(const enum gui_state_e state)
 	gtk_widget_set_visible(GTK_WIDGET(gui.progressbar_list), busy && gui.view == GUI_VIEW_FILE_LIST);
 
 	gtk_widget_set_sensitive(GTK_WIDGET(gui.label_file), !busy);
-	gtk_widget_set_sensitive(GTK_WIDGET(gui.filechooserbutton), !busy);
+	g_simple_action_set_enabled(gui.action_win_select_file, !busy && gui.view == GUI_VIEW_FILE);
 	gtk_widget_set_sensitive(GTK_WIDGET(gui.togglebutton_hmac_file), !busy);
 	gtk_widget_set_sensitive(GTK_WIDGET(gui.entry_hmac_file), !busy &&
 		gtk_toggle_button_get_active(gui.togglebutton_hmac_file));
@@ -948,15 +987,12 @@ void gui_start_hash(void)
 		return;
 
 	switch (gui.view) {
-		case GUI_VIEW_FILE: {
-			char *uri = gtk_file_chooser_get_uri(GTK_FILE_CHOOSER(gui.filechooserbutton));
-			if (!uri)
+		case GUI_VIEW_FILE:
+			if (!gui.chooser.uri)
 				return;
 			gui_set_state(GUI_STATE_BUSY);
-			hash_file_start(uri);
-			g_free(uri);
+			hash_file_start(gui.chooser.uri);
 			break;
-		}
 		case GUI_VIEW_FILE_LIST: {
 			GPtrArray *iters = list_get_visible_iters();
 			if (!iters->len) {
