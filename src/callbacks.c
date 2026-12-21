@@ -66,31 +66,18 @@ static void on_action_win_close(G_GNUC_UNUSED GSimpleAction *action, G_GNUC_UNUS
 	gtk_window_close(GTK_WINDOW(gui.window));
 }
 
-static void on_action_win_open(G_GNUC_UNUSED GSimpleAction *action, G_GNUC_UNUSED GVariant *param,
+static void on_action_win_open_response(GtkFileChooser *chooser, const int response_id,
 	G_GNUC_UNUSED void *data)
 {
-	GtkFileChooser *chooser = GTK_FILE_CHOOSER(gtk_file_chooser_dialog_new(
-		_("Open Checksum File"), GTK_WINDOW(gui.window), GTK_FILE_CHOOSER_ACTION_OPEN,
-		_("_Cancel"), GTK_RESPONSE_CANCEL,
-		_("_Open"), GTK_RESPONSE_ACCEPT,
-		NULL));
-
-	gtk_file_chooser_set_select_multiple(chooser, true);
-	gtk_file_chooser_set_local_only(chooser, false);
-
-	gui_add_file_chooser_filters(chooser);
-
-	if (gtk_dialog_run(GTK_DIALOG(chooser)) == GTK_RESPONSE_ACCEPT) {
+	if (response_id == GTK_RESPONSE_ACCEPT) {
 		GSList *files = gtk_file_chooser_get_files(chooser);
 		GSList *ud_list = NULL;
 		GPtrArray *warnings = g_ptr_array_new_with_free_func(g_free);
 
 		for (GSList *p = files; p; p = p->next) {
-			if (p->data) {
-				enum hash_func_e hint_id = HASH_FUNC_INVALID;
-				check_file_type_match(p->data, &hint_id);
-				ud_list = check_file_load(ud_list, p->data, hint_id, warnings);
-			}
+			enum hash_func_e hint_id = HASH_FUNC_INVALID;
+			check_file_type_match(p->data, &hint_id);
+			ud_list = check_file_load(ud_list, p->data, hint_id, warnings);
 		}
 
 		ud_list = g_slist_reverse(ud_list);
@@ -111,19 +98,29 @@ static void on_action_win_open(G_GNUC_UNUSED GSimpleAction *action, G_GNUC_UNUSE
 	gtk_widget_destroy(GTK_WIDGET(chooser));
 }
 
-static void on_action_win_save_as(G_GNUC_UNUSED GSimpleAction *action, G_GNUC_UNUSED GVariant *param,
+static void on_action_win_open(G_GNUC_UNUSED GSimpleAction *action, G_GNUC_UNUSED GVariant *param,
 	G_GNUC_UNUSED void *data)
 {
-	GtkFileChooser *chooser = GTK_FILE_CHOOSER(gtk_file_chooser_native_new(
-		_("Save Checksum File"), GTK_WINDOW(gui.window), GTK_FILE_CHOOSER_ACTION_SAVE,
-		_("_Save"), _("_Cancel")));
+	GtkFileChooser *chooser = GTK_FILE_CHOOSER(gtk_file_chooser_dialog_new(
+		_("Open Checksum File"), GTK_WINDOW(gui.window), GTK_FILE_CHOOSER_ACTION_OPEN,
+		_("_Cancel"), GTK_RESPONSE_CANCEL,
+		_("_Open"), GTK_RESPONSE_ACCEPT,
+		NULL));
 
+	gtk_file_chooser_set_select_multiple(chooser, true);
 	gtk_file_chooser_set_local_only(chooser, false);
-	gtk_file_chooser_set_do_overwrite_confirmation(chooser, true);
 
 	gui_add_file_chooser_filters(chooser);
 
-	if (gtk_native_dialog_run(GTK_NATIVE_DIALOG(chooser)) == GTK_RESPONSE_ACCEPT) {
+	g_signal_connect(chooser, "response", G_CALLBACK(on_action_win_open_response), NULL);
+	gtk_window_set_modal(GTK_WINDOW(chooser), true);
+	gtk_window_present(GTK_WINDOW(chooser));
+}
+
+static void on_action_win_save_as_response(GtkFileChooser *chooser, const int response_id,
+	G_GNUC_UNUSED void *data)
+{
+	if (response_id == GTK_RESPONSE_ACCEPT) {
 		GFile *file = gtk_file_chooser_get_file(chooser);
 		if (file) {
 			GPtrArray *errors = g_ptr_array_new_with_free_func(g_free);
@@ -137,6 +134,23 @@ static void on_action_win_save_as(G_GNUC_UNUSED GSimpleAction *action, G_GNUC_UN
 	}
 
 	g_object_unref(chooser);
+}
+
+static void on_action_win_save_as(G_GNUC_UNUSED GSimpleAction *action, G_GNUC_UNUSED GVariant *param,
+	G_GNUC_UNUSED void *data)
+{
+	GtkFileChooser *chooser = GTK_FILE_CHOOSER(gtk_file_chooser_native_new(
+		_("Save Checksum File"), GTK_WINDOW(gui.window), GTK_FILE_CHOOSER_ACTION_SAVE,
+		_("_Save"), _("_Cancel")));
+
+	gtk_file_chooser_set_local_only(chooser, false);
+	gtk_file_chooser_set_do_overwrite_confirmation(chooser, true);
+
+	gui_add_file_chooser_filters(chooser);
+
+	g_signal_connect(chooser, "response", G_CALLBACK(on_action_win_save_as_response), NULL);
+	gtk_native_dialog_set_modal(GTK_NATIVE_DIALOG(chooser), true);
+	gtk_native_dialog_show(GTK_NATIVE_DIALOG(chooser));
 }
 
 static void on_action_win_stop(G_GNUC_UNUSED GSimpleAction *action, G_GNUC_UNUSED GVariant *param,
@@ -262,6 +276,30 @@ static void on_action_win_select_file(G_GNUC_UNUSED GSimpleAction *action, G_GNU
 	gtk_window_present(GTK_WINDOW(chooser));
 }
 
+static void on_action_win_add_response(GtkFileChooser *chooser, const int response_id,
+	G_GNUC_UNUSED void *data)
+{
+	if (response_id == GTK_RESPONSE_ACCEPT) {
+		GSList *files = gtk_file_chooser_get_files(chooser);
+		GSList *ud_list = NULL;
+
+		for (GSList *p = files; p; p = p->next) {
+			char *uri = g_file_get_uri(p->data);
+			ud_list = g_slist_prepend(ud_list, uri_digest_new(uri, NULL));
+		}
+
+		if (ud_list) {
+			ud_list = g_slist_reverse(ud_list);
+			gui_add_ud_list(ud_list, GUI_VIEW_FILE_LIST, NULL);
+			uri_digest_list_free_full(ud_list);
+		}
+
+		g_slist_free_full(files, g_object_unref);
+	}
+
+	gtk_widget_destroy(GTK_WIDGET(chooser));
+}
+
 static void on_action_win_add(G_GNUC_UNUSED GSimpleAction *action, G_GNUC_UNUSED GVariant *param,
 	G_GNUC_UNUSED void *data)
 {
@@ -276,19 +314,9 @@ static void on_action_win_add(G_GNUC_UNUSED GSimpleAction *action, G_GNUC_UNUSED
 	gtk_file_chooser_set_select_multiple(chooser, true);
 	gtk_file_chooser_set_local_only(chooser, false);
 
-	if (gtk_dialog_run(GTK_DIALOG(chooser)) == GTK_RESPONSE_ACCEPT) {
-		GSList *uris = gtk_file_chooser_get_uris(chooser);
-		GSList *ud_list = uri_digest_list_from_uri_list(uris);
-
-		if (ud_list) {
-			gui_add_ud_list(ud_list, GUI_VIEW_FILE_LIST, NULL);
-			uri_digest_list_free_full(ud_list);
-		}
-
-		g_slist_free_full(uris, g_free);
-	}
-
-	gtk_widget_destroy(GTK_WIDGET(chooser));
+	g_signal_connect(chooser, "response", G_CALLBACK(on_action_win_add_response), NULL);
+	gtk_window_set_modal(GTK_WINDOW(chooser), true);
+	gtk_window_present(GTK_WINDOW(chooser));
 }
 
 static void on_action_win_remove(G_GNUC_UNUSED GSimpleAction *action, G_GNUC_UNUSED GVariant *param,
