@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gtkhash\n"
 "Report-Msgid-Bugs-To: https://hosted.weblate.org/projects/gtkhash/translations/\n"
-"POT-Creation-Date: 2026-12-18 23:25+0000\n"
+"POT-Creation-Date: 2026-12-21 17:22+0100\n"
 "PO-Revision-Date: 2026-12-15 16:51+0000\n"
 "Last-Translator: FasteryXD <fasteryxd@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/gtkhash/translations/de/>\n"
@@ -85,11 +85,12 @@ msgstr "GtkHash für Thunar"
 msgid "Open Checksum File"
 msgstr "Prüfsummendatei öffnen"
 
-#: src/callbacks.c:74 src/callbacks.c:119 src/callbacks.c:246
+#: src/callbacks.c:74 src/callbacks.c:119 src/callbacks.c:247
+#: src/callbacks.c:272
 msgid "_Cancel"
 msgstr "_Abbrechen"
 
-#: src/callbacks.c:75 src/callbacks.c:247
+#: src/callbacks.c:75 src/callbacks.c:248 src/callbacks.c:273
 msgid "_Open"
 msgstr "_Öffnen"
 
@@ -112,11 +113,15 @@ msgstr ""
 "u2ix https://launchpad.net/~u2ix\n"
 "FasteryXD https://github.com/FasteryXD"
 
-#: src/callbacks.c:245
+#: src/callbacks.c:246
+msgid "Select a File"
+msgstr ""
+
+#: src/callbacks.c:271
 msgid "Select Files"
 msgstr "Dateien auswählen"
 
-#: src/callbacks.c:563 src/extensions/common/properties.c:239
+#: src/callbacks.c:589 src/extensions/common/properties.c:239
 msgid "_Show HMAC Key"
 msgstr "_HMAC-Schlüssel anzeigen"
 
@@ -152,36 +157,36 @@ msgstr "Digest"
 msgid "Check:"
 msgstr "Prüfung:"
 
-#: src/extensions/common/ui/properties.ui:133 src/ui/window.ui:389
-#: src/ui/window.ui:407
+#: src/extensions/common/ui/properties.ui:133 src/ui/window.ui:407
+#: src/ui/window.ui:425
 msgid "Paste checksum"
 msgstr "Prüfsumme einfügen"
 
-#: src/extensions/common/ui/properties.ui:158 src/ui/window.ui:423
-#: src/ui/window.ui:446
+#: src/extensions/common/ui/properties.ui:158 src/ui/window.ui:441
+#: src/ui/window.ui:464
 msgid "HMAC Key:"
 msgstr "HMAC-Schlüssel:"
 
 #: src/extensions/common/ui/properties.ui:227 src/ui/gtk/help-overlay.ui:44
-#: src/ui/window.ui:824
+#: src/ui/window.ui:840
 msgid "Stop"
 msgstr "Abbrechen"
 
 #. Alternatively: 'Compute', 'Calculate', 'Start'
 #: src/extensions/common/ui/properties.ui:260 src/ui/gtk/help-overlay.ui:37
-#: src/ui/window.ui:791
+#: src/ui/window.ui:807
 msgid "Hash"
 msgstr "Hash"
 
-#: src/gui.c:352
+#: src/gui.c:392
 msgid "Discarding invalid characters from digest"
 msgstr "Ungültige Zeichen aus dem Digest entfernen"
 
-#: src/gui.c:1000
+#: src/gui.c:1036
 msgid "Checksum Files (*.sha256, *.sfv, …)"
 msgstr "Prüfsummendateien (*.sha256, *.sfv, …)"
 
-#: src/gui.c:1012
+#: src/gui.c:1048
 msgid "All Files"
 msgstr "Alle Dateien"
 
@@ -274,7 +279,7 @@ msgstr "[DATEI|URI...]"
 msgid "File List"
 msgstr "Dateiliste"
 
-#: src/ui/gtk/help-overlay.ui:17 src/ui/window.ui:712
+#: src/ui/gtk/help-overlay.ui:17
 msgid "Search"
 msgstr "Suche"
 
@@ -374,7 +379,7 @@ msgstr "_Tastenkürzel"
 msgid "_About"
 msgstr "_Über"
 
-#: src/ui/window.ui:244 src/ui/window.ui:604
+#: src/ui/window.ui:244 src/ui/window.ui:622
 msgid "File"
 msgstr "Datei"
 

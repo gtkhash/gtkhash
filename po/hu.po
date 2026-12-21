@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: https://hosted.weblate.org/projects/gtkhash/translations/\n"
-"POT-Creation-Date: 2026-12-18 23:25+0000\n"
+"POT-Creation-Date: 2026-12-21 17:22+0100\n"
 "PO-Revision-Date: 2026-12-07 02:51+0000\n"
 "Last-Translator: Szia Tomi <sziatomi@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Hungarian <https://hosted.weblate.org/projects/gtkhash/translations/hu/>\n"
@@ -81,11 +81,12 @@ msgstr "GtkHash a Thunarhoz"
 msgid "Open Checksum File"
 msgstr "Ellenőrzőösszeg-fájl megnyitása"
 
-#: src/callbacks.c:74 src/callbacks.c:119 src/callbacks.c:246
+#: src/callbacks.c:74 src/callbacks.c:119 src/callbacks.c:247
+#: src/callbacks.c:272
 msgid "_Cancel"
 msgstr "Megs_zakítás"
 
-#: src/callbacks.c:75 src/callbacks.c:247
+#: src/callbacks.c:75 src/callbacks.c:248 src/callbacks.c:273
 msgid "_Open"
 msgstr "Meg_nyitás"
 
@@ -101,11 +102,15 @@ msgstr "Menté_s"
 msgid "translator-credits"
 msgstr "sziatomi <sziatomi01@gmail.com>"
 
-#: src/callbacks.c:245
+#: src/callbacks.c:246
+msgid "Select a File"
+msgstr ""
+
+#: src/callbacks.c:271
 msgid "Select Files"
 msgstr "Fájlok kiválasztása"
 
-#: src/callbacks.c:563 src/extensions/common/properties.c:239
+#: src/callbacks.c:589 src/extensions/common/properties.c:239
 msgid "_Show HMAC Key"
 msgstr "HMAC kulcs _megjelenítése"
 
@@ -141,36 +146,36 @@ msgstr "Kivonat"
 msgid "Check:"
 msgstr "Ellenőrzés:"
 
-#: src/extensions/common/ui/properties.ui:133 src/ui/window.ui:389
-#: src/ui/window.ui:407
+#: src/extensions/common/ui/properties.ui:133 src/ui/window.ui:407
+#: src/ui/window.ui:425
 msgid "Paste checksum"
 msgstr "Ellenőrzőösszeg beillesztése"
 
-#: src/extensions/common/ui/properties.ui:158 src/ui/window.ui:423
-#: src/ui/window.ui:446
+#: src/extensions/common/ui/properties.ui:158 src/ui/window.ui:441
+#: src/ui/window.ui:464
 msgid "HMAC Key:"
 msgstr "HMAC kulcs:"
 
 #: src/extensions/common/ui/properties.ui:227 src/ui/gtk/help-overlay.ui:44
-#: src/ui/window.ui:824
+#: src/ui/window.ui:840
 msgid "Stop"
 msgstr "Állj"
 
 #. Alternatively: 'Compute', 'Calculate', 'Start'
 #: src/extensions/common/ui/properties.ui:260 src/ui/gtk/help-overlay.ui:37
-#: src/ui/window.ui:791
+#: src/ui/window.ui:807
 msgid "Hash"
 msgstr "Indítás"
 
-#: src/gui.c:352
+#: src/gui.c:392
 msgid "Discarding invalid characters from digest"
 msgstr "Érvénytelen karakterek eltávolítása a kivonatból"
 
-#: src/gui.c:1000
+#: src/gui.c:1036
 msgid "Checksum Files (*.sha256, *.sfv, …)"
 msgstr "Ellenőrzőösszeg-fájlok (*.sha256, *.sfv, …)"
 
-#: src/gui.c:1012
+#: src/gui.c:1048
 msgid "All Files"
 msgstr "Minden fájl"
 
@@ -263,7 +268,7 @@ msgstr "[FÁJL|URI...]"
 msgid "File List"
 msgstr "Fájllista"
 
-#: src/ui/gtk/help-overlay.ui:17 src/ui/window.ui:712
+#: src/ui/gtk/help-overlay.ui:17
 msgid "Search"
 msgstr "Keresés"
 
@@ -363,7 +368,7 @@ msgstr "_Billentyűkombinációk"
 msgid "_About"
 msgstr "_Névjegy"
 
-#: src/ui/window.ui:244 src/ui/window.ui:604
+#: src/ui/window.ui:244 src/ui/window.ui:622
 msgid "File"
 msgstr "Fájl"
 
