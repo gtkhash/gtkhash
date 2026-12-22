@@ -108,6 +108,7 @@ extern struct gui_s {
 
 void gui_init(void);
 void gui_chooser_set_file(GFile *file);
+void gui_chooser_set_uri(const char *uri);
 unsigned int gui_add_ud_list(GSList *ud_list, enum gui_view_e view, GPtrArray *warnings);
 void gui_add_check(const char *check);
 void gui_add_text(const char *text);

@@ -295,6 +295,12 @@ void gui_init(void)
 	gtk_window_set_application(GTK_WINDOW(gui.window), gui.application);
 	gtk_window_set_transient_for(gui.prefs.window, GTK_WINDOW(gui.window));
 
+	const GtkTargetEntry targets[] = {
+		{ (char *)"text/uri-list", 0, 0 }
+	};
+	gtk_drag_dest_set(GTK_WIDGET(gui.chooser.button), GTK_DEST_DEFAULT_ALL, targets,
+		G_N_ELEMENTS(targets), GDK_ACTION_COPY);
+
 	gui_init_bind_view_visible();
 	gui_init_hash_funcs();
 	callbacks_actions_init();
@@ -313,16 +319,30 @@ void gui_chooser_set_file(GFile *file)
 		G_FILE_ATTRIBUTE_STANDARD_DISPLAY_NAME "," G_FILE_ATTRIBUTE_STANDARD_ICON,
 		G_FILE_QUERY_INFO_NONE, NULL, &error);
 	if (info) {
-		gtk_label_set_text(gui.chooser.label, g_file_info_get_display_name(info));
-		gtk_image_set_from_gicon(gui.chooser.image, g_file_info_get_icon(info), GTK_ICON_SIZE_BUTTON);
+		if (g_file_info_has_attribute(info, G_FILE_ATTRIBUTE_STANDARD_DISPLAY_NAME) &&
+			g_file_info_has_attribute(info, G_FILE_ATTRIBUTE_STANDARD_ICON))
+		{
+			gtk_label_set_text(gui.chooser.label, g_file_info_get_display_name(info));
+			gtk_image_set_from_gicon(gui.chooser.image, g_file_info_get_icon(info),
+				GTK_ICON_SIZE_BUTTON);
+		} else {
+			char *pname = g_file_get_parse_name(file);
+			gtk_label_set_text(gui.chooser.label, pname);
+			g_free(pname);
+
+			GIcon *icon = g_content_type_get_icon("application/octet-stream");
+			gtk_image_set_from_gicon(gui.chooser.image, icon, GTK_ICON_SIZE_BUTTON);
+			g_object_unref(icon);
+		}
 		g_object_unref(info);
 	} else {
 		char *pname = g_file_get_parse_name(file);
+		gtk_label_set_text(gui.chooser.label, pname);
+		g_free(pname);
+
 		const char *icon_name = g_error_matches(error, G_IO_ERROR, G_IO_ERROR_NOT_FOUND) ?
 			GUI_ICON_FILE_MISSING : GUI_ICON_FILE_ERROR;
-		gtk_label_set_text(gui.chooser.label, pname);
 		gtk_image_set_from_icon_name(gui.chooser.image, icon_name, GTK_ICON_SIZE_BUTTON);
-		g_free(pname);
 		g_clear_error(&error);
 	}
 
@@ -332,7 +352,7 @@ void gui_chooser_set_file(GFile *file)
 	gui_action_win_hash_set_enabled(gtkhash_hash_func_count_enabled(hash.funcs));
 }
 
-static void gui_chooser_set_uri(const char *uri)
+void gui_chooser_set_uri(const char *uri)
 {
 	GFile *file = g_file_new_for_uri(uri);
 	gui_chooser_set_file(file);

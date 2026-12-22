@@ -237,6 +237,22 @@ static void on_action_app_about(G_GNUC_UNUSED GSimpleAction *action, G_GNUC_UNUS
 	g_free(version);
 }
 
+static void on_chooser_button_drag_data_received(G_GNUC_UNUSED GtkWidget *widget,
+	GdkDragContext *context, G_GNUC_UNUSED int x, G_GNUC_UNUSED int y, GtkSelectionData *selection,
+	G_GNUC_UNUSED unsigned int info, unsigned int t, G_GNUC_UNUSED void *data)
+{
+	char **uris = gtk_selection_data_get_uris(selection);
+	if (!uris || !uris[0]) {
+		g_strfreev(uris);
+		gtk_drag_finish(context, false, false, t);
+		return;
+	}
+
+	gui_chooser_set_uri(uris[0]);
+	g_strfreev(uris);
+	gtk_drag_finish(context, true, false, t);
+}
+
 static void on_action_win_select_file_response(GtkFileChooser *chooser, const int response_id,
 	G_GNUC_UNUSED void *data)
 {
@@ -430,7 +446,7 @@ static void on_treeview_drag_data_received(GtkWidget *widget, GdkDragContext *co
 
 	char **uris = gtk_selection_data_get_uris(selection);
 	if (!uris) {
-		gtk_drag_finish(context, false, true, t);
+		gtk_drag_finish(context, false, false, t);
 		return;
 	}
 
@@ -454,7 +470,7 @@ static void on_treeview_drag_data_received(GtkWidget *widget, GdkDragContext *co
 	g_strfreev(uris);
 	g_ptr_array_free(warnings, true);
 
-	gtk_drag_finish(context, true, true, t);
+	gtk_drag_finish(context, true, false, t);
 }
 
 static void on_action_win_search(G_GNUC_UNUSED GSimpleAction *action, G_GNUC_UNUSED GVariant *param,
@@ -721,6 +737,7 @@ void callbacks_init(void)
 	CON(gui.togglebutton_view_file,        "toggled",                  on_togglebutton_view_toggled);
 	CON(gui.togglebutton_view_file_list,   "toggled",                  on_togglebutton_view_toggled);
 	CON(gui.togglebutton_view_text,        "toggled",                  on_togglebutton_view_toggled);
+	CON(gui.chooser.button,                "drag-data-received",       on_chooser_button_drag_data_received);
 	CON(gui.entry_text,                    "changed",                  hash_string);
 	CON(gui.togglebutton_hmac_file,        "toggled",                  on_togglebutton_hmac_file_toggled);
 	CON(gui.togglebutton_hmac_text,        "toggled",                  on_togglebutton_hmac_text_toggled);
