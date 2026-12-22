@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gtkhash\n"
 "Report-Msgid-Bugs-To: https://hosted.weblate.org/projects/gtkhash/translations/\n"
-"POT-Creation-Date: 2026-12-21 17:22+0100\n"
+"POT-Creation-Date: 2026-12-22 09:26+0100\n"
 "PO-Revision-Date: 2026-12-15 16:51+0000\n"
 "Last-Translator: FasteryXD <fasteryxd@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/gtkhash/translations/de/>\n"
@@ -81,28 +81,28 @@ msgstr "GtkHash für Nemo"
 msgid "GtkHash for Thunar"
 msgstr "GtkHash für Thunar"
 
-#: src/callbacks.c:73
+#: src/callbacks.c:105
 msgid "Open Checksum File"
 msgstr "Prüfsummendatei öffnen"
 
-#: src/callbacks.c:74 src/callbacks.c:119 src/callbacks.c:247
-#: src/callbacks.c:272
+#: src/callbacks.c:106 src/callbacks.c:144 src/callbacks.c:261
+#: src/callbacks.c:310
 msgid "_Cancel"
 msgstr "_Abbrechen"
 
-#: src/callbacks.c:75 src/callbacks.c:248 src/callbacks.c:273
+#: src/callbacks.c:107 src/callbacks.c:262 src/callbacks.c:311
 msgid "_Open"
 msgstr "_Öffnen"
 
-#: src/callbacks.c:118
+#: src/callbacks.c:143
 msgid "Save Checksum File"
 msgstr "Prüfsummendatei speichern"
 
-#: src/callbacks.c:119
+#: src/callbacks.c:144
 msgid "_Save"
 msgstr "_Speichern"
 
-#: src/callbacks.c:218
+#: src/callbacks.c:232
 msgid "translator-credits"
 msgstr ""
 "Daniel Winzen https://launchpad.net/~q-d\n"
@@ -113,15 +113,15 @@ msgstr ""
 "u2ix https://launchpad.net/~u2ix\n"
 "FasteryXD https://github.com/FasteryXD"
 
-#: src/callbacks.c:246
+#: src/callbacks.c:260
 msgid "Select a File"
 msgstr ""
 
-#: src/callbacks.c:271
+#: src/callbacks.c:309
 msgid "Select Files"
 msgstr "Dateien auswählen"
 
-#: src/callbacks.c:589 src/extensions/common/properties.c:239
+#: src/callbacks.c:617 src/extensions/common/properties.c:239
 msgid "_Show HMAC Key"
 msgstr "_HMAC-Schlüssel anzeigen"
 
