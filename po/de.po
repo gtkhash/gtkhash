@@ -15,7 +15,7 @@ msgstr ""
 "Project-Id-Version: gtkhash\n"
 "Report-Msgid-Bugs-To: https://hosted.weblate.org/projects/gtkhash/translations/\n"
 "POT-Creation-Date: 2026-12-22 09:26+0100\n"
-"PO-Revision-Date: 2026-12-15 16:51+0000\n"
+"PO-Revision-Date: 2026-12-23 22:51+0000\n"
 "Last-Translator: FasteryXD <fasteryxd@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/gtkhash/translations/de/>\n"
 "Language: de\n"
@@ -115,7 +115,7 @@ msgstr ""
 
 #: src/callbacks.c:260
 msgid "Select a File"
-msgstr ""
+msgstr "Datei auswählen"
 
 #: src/callbacks.c:309
 msgid "Select Files"
